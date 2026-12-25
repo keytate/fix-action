@@ -25,19 +25,43 @@ inputs:
     description: "Only these fix categories in PR mode, comma separated: pq-key-exchange, weak-cipher (pq-kex is accepted as the old name of pq-key-exchange)."
     default: ""
   advisory:
-    description: "Also list Advisory findings outside the post-quantum scope (weak hashes, randomness, TLS verification bypasses, JWT, RSA key sizes) in the CBOM, SARIF (as notes) and findings JSON. Informational only: never graded, never fixed, never fails the job."
+    description: "Also list Advisory findings outside the post-quantum scope (weak hashes, randomness, TLS verification bypasses, JWT, RSA key sizes) in the CBOM, SARIF (as notes) and findings JSON. Informational only: never counted, never fixed, never fails the job."
     default: "false"
   license:
     description: Keytate Fix license key (KFX1...). Needed for PR mode only. Store it as a secret.
     default: ""
+  record:
+    description: Also start the service with docker (compose file or Dockerfile), handshake each published port on localhost as a browser would, and record what it negotiates. Off by default.
+    default: "false"
+  record-base:
+    description: Path to a checkout of the base branch. Recorded first, so the pull request comment shows before and after.
+    default: ""
+  record-timeout:
+    description: Seconds the started service has to answer on its ports.
+    default: "120"
+  record-comment:
+    description: On pull_request runs, post or update one comment with what each port negotiates (needs pull-requests write).
+    default: "true"
+  record-upload:
+    description: "Send the recorder results to the Keytate app at this address (for example https://fix.keytate.com), signed by the run's OIDC token. Needs `permissions: id-token: write`. Empty to skip (the default)."
+    default: ""
+  record-artifact:
+    description: Name of the artifact holding the recorder results JSON. Empty to skip.
+    default: keytate-recorder
   token:
     description: Token for PR mode. The workflow's GITHUB_TOKEN is enough (contents, pull-requests and issues write).
     default: ${{ github.token }}
 
 outputs:
-  grade:
-    description: Repository grade, A to F.
-    value: ${{ steps.scan.outputs.grade }}
+  broken:
+    description: Broken findings (attackable today).
+    value: ${{ steps.scan.outputs.broken }}
+  exposed:
+    description: Exposed findings (one bug or leak away from broken).
+    value: ${{ steps.scan.outputs.exposed }}
+  quantum:
+    description: Quantum findings (safe today, breakable by a future quantum computer).
+    value: ${{ steps.scan.outputs.quantum }}
   findings:
     description: Number of findings that are not informational.
     value: ${{ steps.scan.outputs.findings }}
@@ -72,7 +96,7 @@ runs:
         code=$?
         set -e
         if [ "$code" -ge 2 ]; then echo "::error::Keytate Fix scan failed (exit $code)"; exit "$code"; fi
-        node -e 'const d=require(process.argv[1]); const n=d.findings.filter(f=>f.severity!=="info").length; console.log(`grade=${d.grade}\nfindings=${n}`)' "$out/keytate-findings.json" >> "$GITHUB_OUTPUT"
+        node -e 'const d=require(process.argv[1]); const n=d.findings.filter(f=>f.severity!=="info").length; console.log(`broken=${d.counts.broken}\nexposed=${d.counts.exposed}\nquantum=${d.counts.quantum}\nfindings=${n}`)' "$out/keytate-findings.json" >> "$GITHUB_OUTPUT"
         echo "sarif-file=$out/keytate.sarif" >> "$GITHUB_OUTPUT"
         echo "cbom-file=$out/keytate-cbom.json" >> "$GITHUB_OUTPUT"
         echo "exit-code=$code" >> "$GITHUB_OUTPUT"
@@ -101,6 +125,38 @@ runs:
         KEYTATE_FIX_LICENSE: ${{ inputs.license }}
         KF_CATEGORIES: ${{ inputs.categories }}
       run: node "$GITHUB_ACTION_PATH/dist/keytate-fix.mjs" pr --repo "$GITHUB_REPOSITORY" ${KF_CATEGORIES:+--categories "$KF_CATEGORIES"}
+
+    - id: record
+      if: inputs.record == 'true'
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        KF_PATH: ${{ inputs.path }}
+        KF_RECORD_BASE: ${{ inputs.record-base }}
+        KF_RECORD_TIMEOUT: ${{ inputs.record-timeout }}
+        KF_RECORD_COMMENT: ${{ inputs.record-comment }}
+        KF_RECORD_ARTIFACT: ${{ inputs.record-artifact }}
+        KF_RECORD_UPLOAD: ${{ inputs.record-upload }}
+      run: |
+        out="$RUNNER_TEMP/keytate-recorder"
+        mkdir -p "$out"
+        node "$GITHUB_ACTION_PATH/dist/keytate-fix.mjs" record "$KF_PATH" --out "$out/keytate-recorder.json" \
+          --timeout "$KF_RECORD_TIMEOUT" --summary "$GITHUB_STEP_SUMMARY" ${KF_RECORD_BASE:+--base "$KF_RECORD_BASE"} \
+          ${KF_RECORD_ARTIFACT:+--artifact "$KF_RECORD_ARTIFACT"} ${KF_RECORD_UPLOAD:+--upload "$KF_RECORD_UPLOAD"} $( [ "$KF_RECORD_COMMENT" = "true" ] && echo --comment )
+
+    - if: always() && inputs.record == 'true'
+      shell: bash
+      run: |
+        # Anything the recorder started and a cancelled run left behind.
+        docker ps -aq --filter name=keytate-rec- | xargs -r docker rm -f -v >/dev/null 2>&1 || true
+        docker network ls -q --filter name=keytate-rec- | xargs -r docker network rm >/dev/null 2>&1 || true
+
+    - if: always() && inputs.record == 'true' && inputs.record-artifact != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.record-artifact }}
+        path: ${{ runner.temp }}/keytate-recorder/
+        if-no-files-found: ignore
 
     - if: steps.scan.outputs.exit-code == '1'
       shell: bash

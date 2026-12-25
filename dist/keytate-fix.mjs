@@ -6,8 +6,8 @@ var __esm = (fn, res) => function __init() {
   return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
 };
 var __export = (target, all2) => {
-  for (var name in all2)
-    __defProp(target, name, { get: all2[name], enumerable: true });
+  for (var name2 in all2)
+    __defProp(target, name2, { get: all2[name2], enumerable: true });
 };
 
 // node_modules/@babel/parser/lib/index.js
@@ -19,8 +19,8 @@ function createPositionWithColumnOffset(position, columnOffset) {
   } = position;
   return new Position(line, column + columnOffset, index + columnOffset);
 }
-function defineHidden(obj, key, value) {
-  Object.defineProperty(obj, key, {
+function defineHidden(obj, key2, value) {
+  Object.defineProperty(obj, key2, {
     enumerable: false,
     configurable: true,
     value
@@ -134,8 +134,8 @@ function getOptions(opts) {
   if (opts.annexB != null && opts.annexB !== false) {
     throw new Error("The `annexB` option can only be set to `false`.");
   }
-  for (const key of Object.keys(options)) {
-    if (opts[key] != null) options[key] = opts[key];
+  for (const key2 of Object.keys(options)) {
+    if (opts[key2] != null) options[key2] = opts[key2];
   }
   if (options.startLine === 1) {
     if (opts.startIndex == null && options.startColumn > 0) {
@@ -159,32 +159,32 @@ function getOptions(opts) {
   }
   return options;
 }
-function createKeyword(name, options = {}) {
-  options.keyword = name;
-  const token = createToken(name, options);
-  keywords$1.set(name, token);
+function createKeyword(name2, options = {}) {
+  options.keyword = name2;
+  const token = createToken(name2, options);
+  keywords$1.set(name2, token);
   return token;
 }
-function createBinop(name, binop) {
-  return createToken(name, {
+function createBinop(name2, binop) {
+  return createToken(name2, {
     beforeExpr,
     binop
   });
 }
-function createToken(name, options = {}) {
+function createToken(name2, options = {}) {
   ++tokenTypeCounter;
-  tokenLabels.push(name);
+  tokenLabels.push(name2);
   tokenBinops.push(options.binop ?? -1);
   tokenBeforeExprs.push(options.beforeExpr ?? false);
   tokenStartsExprs.push(options.startsExpr ?? false);
   tokenPrefixes.push(options.prefix ?? false);
-  tokenTypes.push(new ExportedTokenType(name, options));
+  tokenTypes.push(new ExportedTokenType(name2, options));
   return tokenTypeCounter;
 }
-function createKeywordLike(name, options = {}) {
+function createKeywordLike(name2, options = {}) {
   ++tokenTypeCounter;
-  keywords$1.set(name, tokenTypeCounter);
-  tokenLabels.push(name);
+  keywords$1.set(name2, tokenTypeCounter);
+  tokenLabels.push(name2);
   tokenBinops.push(options.binop ?? -1);
   tokenBeforeExprs.push(options.beforeExpr ?? false);
   tokenStartsExprs.push(options.startsExpr ?? false);
@@ -284,26 +284,26 @@ function isIdentifierChar(code2) {
   }
   return !isNaN(code2) && code2 <= 1114111 && (bmpIdentifier.test(String.fromCodePoint(code2)) || isInSupplementarySet(code2, supplementaryIdentifierStartCodes) || isInSupplementarySet(code2, supplementaryIdentifierCodes));
 }
-function isReservedWord(word, inModule) {
-  return inModule && word === "await" || word === "enum";
+function isReservedWord(word2, inModule) {
+  return inModule && word2 === "await" || word2 === "enum";
 }
-function isStrictReservedWord(word, inModule) {
-  return isReservedWord(word, inModule) || reservedWordsStrictSet.has(word);
+function isStrictReservedWord(word2, inModule) {
+  return isReservedWord(word2, inModule) || reservedWordsStrictSet.has(word2);
 }
-function isStrictBindOnlyReservedWord(word) {
-  return reservedWordsStrictBindSet.has(word);
+function isStrictBindOnlyReservedWord(word2) {
+  return reservedWordsStrictBindSet.has(word2);
 }
-function isStrictBindReservedWord(word, inModule) {
-  return isStrictReservedWord(word, inModule) || isStrictBindOnlyReservedWord(word);
+function isStrictBindReservedWord(word2, inModule) {
+  return isStrictReservedWord(word2, inModule) || isStrictBindOnlyReservedWord(word2);
 }
-function isKeyword(word) {
-  return keywords.has(word);
+function isKeyword(word2) {
+  return keywords.has(word2);
 }
 function isIteratorStart(current, next, next2) {
   return current === 64 && next === 64 && isIdentifierStart(next2);
 }
-function canBeReservedWord(word) {
-  return reservedWordLikeSet.has(word);
+function canBeReservedWord(word2) {
+  return reservedWordLikeSet.has(word2);
 }
 function isEsModuleType(bodyElement) {
   return bodyElement.type === "DeclareExportAllDeclaration" || bodyElement.type === "DeclareExportDeclaration" && (!bodyElement.declaration || bodyElement.declaration.type !== "TypeAlias" && bodyElement.declaration.type !== "InterfaceDeclaration");
@@ -311,13 +311,13 @@ function isEsModuleType(bodyElement) {
 function hasTypeImportKind(node) {
   return node.importKind === "type" || node.importKind === "typeof";
 }
-function partition(list, test) {
+function partition(list2, test) {
   const list1 = [];
-  const list2 = [];
-  for (let i = 0; i < list.length; i++) {
-    (test(list[i], i, list) ? list1 : list2).push(list[i]);
+  const list22 = [];
+  for (let i = 0; i < list2.length; i++) {
+    (test(list2[i], i, list2) ? list1 : list22).push(list2[i]);
   }
-  return [list1, list2];
+  return [list1, list22];
 }
 function isNewLine(code2) {
   switch (code2) {
@@ -695,15 +695,15 @@ function readCodePoint(input, pos, lineStart2, curLine, throwOnInvalid, errors) 
 function buildPosition(pos, lineStart2, curLine) {
   return new Position(curLine, pos - lineStart2, pos);
 }
-function lookupKeyword(word, firstCode) {
+function lookupKeyword(word2, firstCode) {
   const {
     length
-  } = word;
+  } = word2;
   if (length > maxKeywordLength || firstCode >= 128) return void 0;
   const bucket = keywordBuckets[length << 7 | firstCode];
   if (bucket !== void 0) {
     for (let i = 0; i < bucket.length; i += 2) {
-      if (bucket[i] === word) return bucket[i + 1];
+      if (bucket[i] === word2) return bucket[i + 1];
     }
   }
   return void 0;
@@ -1022,14 +1022,14 @@ function getParser(options, input) {
   const pluginsMap = /* @__PURE__ */ new Map();
   if (options?.plugins) {
     for (const plugin of options.plugins) {
-      let name, opts;
+      let name2, opts;
       if (typeof plugin === "string") {
-        name = plugin;
+        name2 = plugin;
       } else {
-        [name, opts] = plugin;
+        [name2, opts] = plugin;
       }
-      if (!pluginsMap.has(name)) {
-        pluginsMap.set(name, opts || {});
+      if (!pluginsMap.has(name2)) {
+        pluginsMap.set(name2, opts || {});
       }
     }
     validatePlugins(pluginsMap);
@@ -1039,19 +1039,19 @@ function getParser(options, input) {
 }
 function getParserClass(pluginsMap) {
   const pluginList = [];
-  for (const name of mixinPluginNames) {
-    if (pluginsMap.has(name)) {
-      pluginList.push(name);
+  for (const name2 of mixinPluginNames) {
+    if (pluginsMap.has(name2)) {
+      pluginList.push(name2);
     }
   }
-  const key = pluginList.join("|");
-  let cls = parserClassCache.get(key);
+  const key2 = pluginList.join("|");
+  let cls = parserClassCache.get(key2);
   if (!cls) {
     cls = Parser;
     for (const plugin of pluginList) {
       cls = mixinPlugins[plugin](cls);
     }
-    parserClassCache.set(key, cls);
+    parserClassCache.set(key2, cls);
   }
   return cls;
 }
@@ -1164,8 +1164,8 @@ var init_lib = __esm({
 - Did you mean \`export ${typeModifierIn === "declaration" ? "type " : ""}{ ${typeModifierIn === "specifier" ? "type " : ""}'${localName}' as '${exportName}' } from 'some-module'\`?`,
       ExportDefaultFromAsIdentifier: "'from' is not allowed as an identifier after 'export default'.",
       FilteredNamespaceDuplicateName: ({
-        name
-      }) => `Duplicate name '${name}' in filtered namespace.`,
+        name: name2
+      }) => `Duplicate name '${name2}' in filtered namespace.`,
       FilteredNamespaceRename: "Names in a filtered namespace cannot be renamed using `as`.",
       FilteredNamespaceTypeModifier: "Names in a filtered namespace cannot have a type modifier.",
       ForInOfLoopInitializer: ({
@@ -1242,16 +1242,16 @@ var init_lib = __esm({
       MissingSemicolon: "Missing semicolon.",
       MissingPlugin: ({
         missingPlugin
-      }) => `This experimental syntax requires enabling the parser plugin: ${missingPlugin.map((name) => JSON.stringify(name)).join(", ")}.`,
+      }) => `This experimental syntax requires enabling the parser plugin: ${missingPlugin.map((name2) => JSON.stringify(name2)).join(", ")}.`,
       MissingOneOfPlugins: ({
         missingPlugin
-      }) => `This experimental syntax requires enabling one of the following parser plugin(s): ${missingPlugin.map((name) => JSON.stringify(name)).join(", ")}.`,
+      }) => `This experimental syntax requires enabling one of the following parser plugin(s): ${missingPlugin.map((name2) => JSON.stringify(name2)).join(", ")}.`,
       MissingUnicodeEscape: "Expecting Unicode escape sequence \\uXXXX.",
       MixingCoalesceWithLogical: "Nullish coalescing operator(??) requires parens when mixing with logical operators.",
       ModuleAttributeInvalidValue: "Only string literals are allowed as module attribute values.",
       ModuleAttributesWithDuplicateKeys: ({
-        key
-      }) => `Duplicate key "${key}" is not allowed in module attributes.`,
+        key: key2
+      }) => `Duplicate key "${key2}" is not allowed in module attributes.`,
       ModuleExportNameHasLoneSurrogate: ({
         surrogateCharCode
       }) => `An export name cannot include a lone surrogate, found '\\u${surrogateCharCode.toString(16)}'.`,
@@ -1507,9 +1507,9 @@ var init_lib = __esm({
         return this.convertPrivateNameToPrivateIdentifier(node);
       }
       convertPrivateNameToPrivateIdentifier(node) {
-        const name = super.getPrivateNameSV(node);
+        const name2 = super.getPrivateNameSV(node);
         delete node.id;
-        node.name = name;
+        node.name = name2;
         return this.castNodeTo(node, "PrivateIdentifier");
       }
       isPrivateName(node) {
@@ -1562,9 +1562,9 @@ var init_lib = __esm({
           return this.finishNode(node, "MethodDefinition");
         }
       }
-      nameIsConstructor(key) {
-        if (key.type === "Literal") return key.value === "constructor";
-        return super.nameIsConstructor(key);
+      nameIsConstructor(key2) {
+        if (key2.type === "Literal") return key2.value === "constructor";
+        return super.nameIsConstructor(key2);
       }
       parseClassProperty(...args) {
         const propertyNode = super.parseClassProperty(...args);
@@ -1620,11 +1620,11 @@ var init_lib = __esm({
       toAssignable(node, isLHS = false) {
         if (node != null && this.isObjectProperty(node)) {
           const {
-            key,
+            key: key2,
             value
           } = node;
-          if (this.isPrivateName(key)) {
-            this.classScope.usePrivateName(this.getPrivateNameSV(key), key.start);
+          if (this.isPrivateName(key2)) {
+            this.classScope.usePrivateName(this.getPrivateNameSV(key2), key2.start);
           }
           this.toAssignable(value, isLHS);
         } else {
@@ -2264,66 +2264,66 @@ var init_lib = __esm({
       treatFunctionsAsVarInScope(scope) {
         return !!(scope.flags & (2 | 128) || !this.parser.inModule && scope.flags & 1);
       }
-      declareName(name, bindingType, loc) {
+      declareName(name2, bindingType, loc) {
         let scope = this.currentScope();
         if (bindingType & 8 || bindingType & 16) {
-          this.checkRedeclarationInScope(scope, name, bindingType, loc);
-          let type = scope.names.get(name) || 0;
+          this.checkRedeclarationInScope(scope, name2, bindingType, loc);
+          let type = scope.names.get(name2) || 0;
           if (bindingType & 16) {
             type = type | 4;
           } else {
             if (!scope.firstLexicalName) {
-              scope.firstLexicalName = name;
+              scope.firstLexicalName = name2;
             }
             type = type | 2;
           }
-          scope.names.set(name, type);
+          scope.names.set(name2, type);
           if (bindingType & 8) {
-            this.maybeExportDefined(scope, name);
+            this.maybeExportDefined(scope, name2);
           }
         } else if (bindingType & 4) {
           for (let i = this.scopeStack.length - 1; i >= 0; --i) {
             scope = this.scopeStack[i];
-            this.checkRedeclarationInScope(scope, name, bindingType, loc);
-            scope.names.set(name, (scope.names.get(name) || 0) | 1);
-            this.maybeExportDefined(scope, name);
+            this.checkRedeclarationInScope(scope, name2, bindingType, loc);
+            scope.names.set(name2, (scope.names.get(name2) || 0) | 1);
+            this.maybeExportDefined(scope, name2);
             if (scope.flags & 3715) break;
           }
         }
         if (this.parser.inModule && scope.flags & 1) {
-          this.undefinedExports.delete(name);
+          this.undefinedExports.delete(name2);
         }
       }
-      maybeExportDefined(scope, name) {
+      maybeExportDefined(scope, name2) {
         if (this.parser.inModule && scope.flags & 1) {
-          this.undefinedExports.delete(name);
+          this.undefinedExports.delete(name2);
         }
       }
-      checkRedeclarationInScope(scope, name, bindingType, loc) {
-        if (this.isRedeclaredInScope(scope, name, bindingType)) {
+      checkRedeclarationInScope(scope, name2, bindingType, loc) {
+        if (this.isRedeclaredInScope(scope, name2, bindingType)) {
           this.parser.raise(Errors.VarRedeclaration, loc, {
-            identifierName: name
+            identifierName: name2
           });
         }
       }
-      isRedeclaredInScope(scope, name, bindingType) {
+      isRedeclaredInScope(scope, name2, bindingType) {
         if (!(bindingType & 1)) return false;
         if (bindingType & 8) {
-          return scope.names.has(name);
+          return scope.names.has(name2);
         }
-        const type = scope.names.get(name) || 0;
+        const type = scope.names.get(name2) || 0;
         if (bindingType & 16) {
           return (type & 2) > 0 || !this.treatFunctionsAsVarInScope(scope) && (type & 1) > 0;
         }
-        return (type & 2) > 0 && !(scope.flags & 8 && scope.firstLexicalName === name) || !this.treatFunctionsAsVarInScope(scope) && (type & 4) > 0;
+        return (type & 2) > 0 && !(scope.flags & 8 && scope.firstLexicalName === name2) || !this.treatFunctionsAsVarInScope(scope) && (type & 4) > 0;
       }
       checkLocalExport(id) {
         const {
-          name
+          name: name2
         } = id;
         const topLevelScope = this.scopeStack[0];
-        if (!topLevelScope.names.has(name)) {
-          this.undefinedExports.set(name, id.start);
+        if (!topLevelScope.names.has(name2)) {
+          this.undefinedExports.set(name2, id.start);
         }
       }
       currentScope() {
@@ -2357,20 +2357,20 @@ var init_lib = __esm({
       createScope(flags) {
         return new FlowScope(flags);
       }
-      declareName(name, bindingType, loc) {
+      declareName(name2, bindingType, loc) {
         const scope = this.currentScope();
         if (bindingType & 2048) {
-          this.checkRedeclarationInScope(scope, name, bindingType, loc);
-          this.maybeExportDefined(scope, name);
-          scope.declareFunctions.add(name);
+          this.checkRedeclarationInScope(scope, name2, bindingType, loc);
+          this.maybeExportDefined(scope, name2);
+          scope.declareFunctions.add(name2);
           return;
         }
-        super.declareName(name, bindingType, loc);
+        super.declareName(name2, bindingType, loc);
       }
-      isRedeclaredInScope(scope, name, bindingType) {
-        if (super.isRedeclaredInScope(scope, name, bindingType)) return true;
-        if (bindingType & 2048 && !scope.declareFunctions.has(name)) {
-          const type = scope.names.get(name);
+      isRedeclaredInScope(scope, name2, bindingType) {
+        if (super.isRedeclaredInScope(scope, name2, bindingType)) return true;
+        if (bindingType & 2048 && !scope.declareFunctions.has(name2)) {
+          const type = scope.names.get(name2);
           return (type & 4) > 0 || (type & 2) > 0;
         }
         return false;
@@ -2498,11 +2498,11 @@ var init_lib = __esm({
       }
       addComment(comment) {
         if (this.flowPragma === void 0) {
-          const matches = FLOW_PRAGMA_REGEX.exec(comment.value);
-          if (!matches) ;
-          else if (matches[1] === "flow") {
+          const matches2 = FLOW_PRAGMA_REGEX.exec(comment.value);
+          if (!matches2) ;
+          else if (matches2[1] === "flow") {
             this.flowPragma = "flow";
-          } else if (matches[1] === "noflow") {
+          } else if (matches2[1] === "noflow") {
             this.flowPragma = "noflow";
           } else {
             throw new Error("Unexpected flow pragma");
@@ -2773,15 +2773,15 @@ var init_lib = __esm({
         this.flowParseInterfaceish(node, false);
         return this.finishNode(node, "InterfaceDeclaration");
       }
-      checkNotUnderscore(word) {
-        if (word === "_") {
+      checkNotUnderscore(word2) {
+        if (word2 === "_") {
           this.raise(FlowErrors.UnexpectedReservedUnderscore, this.state.startLoc);
         }
       }
-      checkReservedType(word, startLoc, declaration) {
-        if (!reservedTypes.has(word)) return;
+      checkReservedType(word2, startLoc, declaration) {
+        if (!reservedTypes.has(word2)) return;
         this.raise(declaration ? FlowErrors.AssignReservedType : FlowErrors.UnexpectedReservedType, startLoc, {
-          reservedType: word
+          reservedType: word2
         });
       }
       flowParseRestrictedIdentifierName(liberal, declaration) {
@@ -2790,8 +2790,8 @@ var init_lib = __esm({
       }
       flowParseRestrictedIdentifier(liberal, declaration) {
         const node = this.startNode();
-        const name = this.flowParseRestrictedIdentifierName(liberal, declaration);
-        return this.createIdentifier(node, name);
+        const name2 = this.flowParseRestrictedIdentifierName(liberal, declaration);
+        return this.createIdentifier(node, name2);
       }
       flowParseTypeAlias(node) {
         node.id = this.flowParseRestrictedIdentifier(false, true);
@@ -3235,7 +3235,7 @@ var init_lib = __esm({
         return this.finishNode(node, "TupleTypeAnnotation");
       }
       flowParseFunctionTypeParam(first) {
-        let name = null;
+        let name2 = null;
         let optional = false;
         let typeAnnotation;
         const node = this.startNode();
@@ -3245,7 +3245,7 @@ var init_lib = __esm({
           if (isThis && !first) {
             this.raise(FlowErrors.ThisParamMustBeFirst, node);
           }
-          name = this.parseIdentifier(isThis);
+          name2 = this.parseIdentifier(isThis);
           if (this.eat(13)) {
             optional = true;
             if (isThis) {
@@ -3256,7 +3256,7 @@ var init_lib = __esm({
         } else {
           typeAnnotation = this.flowParseType();
         }
-        node.name = name;
+        node.name = name2;
         node.optional = optional;
         node.typeAnnotation = typeAnnotation;
         return this.finishNode(node, "FunctionTypeParam");
@@ -3536,11 +3536,11 @@ var init_lib = __esm({
       }
       flowParseTypeAnnotatableIdentifier() {
         const node = this.startNode();
-        const name = this.parseIdentifierName();
+        const name2 = this.parseIdentifierName();
         if (this.match(10)) {
           node.typeAnnotation = this.flowParseTypeAnnotation();
         }
-        return this.createIdentifier(node, name);
+        return this.createIdentifier(node, name2);
       }
       typeCastToParameter(node) {
         node.expression.typeAnnotation = node.typeAnnotation;
@@ -3852,13 +3852,13 @@ var init_lib = __esm({
           }
         }
       }
-      isIterator(word) {
-        return word === "iterator" || word === "asyncIterator";
+      isIterator(word2) {
+        return word2 === "iterator" || word2 === "asyncIterator";
       }
       readIterator() {
-        const word = super.readWord1();
-        const fullWord = "@@" + word;
-        if (!this.isIterator(word) || !this.state.inType) {
+        const word2 = super.readWord1();
+        const fullWord = "@@" + word2;
+        if (!this.isIterator(word2) || !this.state.inType) {
           this.raise(Errors.InvalidIdentifier, this.state.curPosition(), {
             identifierName: fullWord
           });
@@ -4428,35 +4428,35 @@ var init_lib = __esm({
         const endOfInit = () => this.match(8) || this.match(4);
         switch (this.state.type) {
           case 134: {
-            const literal = this.parseNumericLiteral(this.state.value);
+            const literal2 = this.parseNumericLiteral(this.state.value);
             if (endOfInit()) {
               return {
                 type: "number",
-                loc: literal.start,
-                value: literal
+                loc: literal2.start,
+                value: literal2
               };
             }
             break;
           }
           case 133: {
-            const literal = this.parseStringLiteral(this.state.value);
+            const literal2 = this.parseStringLiteral(this.state.value);
             if (endOfInit()) {
               return {
                 type: "string",
-                loc: literal.start,
-                value: literal
+                loc: literal2.start,
+                value: literal2
               };
             }
             break;
           }
           case 81:
           case 82: {
-            const literal = this.parseBooleanLiteral(this.match(81));
+            const literal2 = this.parseBooleanLiteral(this.match(81));
             if (endOfInit()) {
               return {
                 type: "boolean",
-                loc: literal.start,
-                value: literal
+                loc: literal2.start,
+                value: literal2
               };
             }
           }
@@ -5171,10 +5171,10 @@ var init_lib = __esm({
       }
       jsxParseNamespacedName() {
         const startLoc = this.state.startLoc;
-        const name = this.jsxParseIdentifier();
-        if (!this.eat(10)) return name;
+        const name2 = this.jsxParseIdentifier();
+        if (!this.eat(10)) return name2;
         const node = this.startNodeAt(startLoc);
-        node.namespace = name;
+        node.namespace = name2;
         node.name = this.jsxParseIdentifier();
         return this.finishNode(node, "JSXNamespacedName");
       }
@@ -5286,7 +5286,7 @@ var init_lib = __esm({
       }
       jsxParseElementAt(startLoc) {
         const node = this.startNodeAt(startLoc);
-        const children = [];
+        const children2 = [];
         const openingElement = this.jsxParseOpeningElementAt(startLoc);
         let closingElement = null;
         if (!openingElement.selfClosing) {
@@ -5299,19 +5299,19 @@ var init_lib = __esm({
                   closingElement = this.jsxParseClosingElementAt(startLoc);
                   break contents;
                 }
-                children.push(this.jsxParseElementAt(startLoc));
+                children2.push(this.jsxParseElementAt(startLoc));
                 break;
               case 140:
-                children.push(this.parseLiteral(this.state.value, "JSXText"));
+                children2.push(this.parseLiteral(this.state.value, "JSXText"));
                 break;
               case 2: {
                 const node2 = this.startNode();
                 this.setContext(types.brace);
                 this.next();
                 if (this.match(17)) {
-                  children.push(this.jsxParseSpreadChild(node2));
+                  children2.push(this.jsxParseSpreadChild(node2));
                 } else {
-                  children.push(this.jsxParseExpressionContainer(node2, types.j_expr));
+                  children2.push(this.jsxParseExpressionContainer(node2, types.j_expr));
                 }
                 break;
               }
@@ -5340,7 +5340,7 @@ var init_lib = __esm({
           node.openingElement = openingElement;
           node.closingElement = closingElement;
         }
-        node.children = children;
+        node.children = children2;
         if (this.match(43)) {
           throw this.raise(JsxErrors.UnwrappedAdjacentJSXElements, this.state.startLoc);
         }
@@ -5434,29 +5434,29 @@ var init_lib = __esm({
       createScope(flags) {
         return new TypeScriptScope(flags);
       }
-      declareName(name, bindingType, loc) {
+      declareName(name2, bindingType, loc) {
         const scope = this.currentScope();
-        let type = scope.tsNames.get(name) || 0;
+        let type = scope.tsNames.get(name2) || 0;
         if (bindingType & 4096) {
           if (type & 32) {
             this.parser.raise(Errors.VarRedeclaration, loc, {
-              identifierName: name
+              identifierName: name2
             });
           }
-          scope.tsNames.set(name, type | 32);
-          this.maybeExportDefined(scope, name);
+          scope.tsNames.set(name2, type | 32);
+          this.maybeExportDefined(scope, name2);
           return;
         }
         if (bindingType & 1024) {
-          this.maybeExportDefined(scope, name);
-          scope.tsNames.set(name, type | 16);
+          this.maybeExportDefined(scope, name2);
+          scope.tsNames.set(name2, type | 16);
           return;
         }
-        super.declareName(name, bindingType, loc);
+        super.declareName(name2, bindingType, loc);
         if (bindingType & 2) {
           if (!(bindingType & 1)) {
-            this.checkRedeclarationInScope(scope, name, bindingType, loc);
-            this.maybeExportDefined(scope, name);
+            this.checkRedeclarationInScope(scope, name2, bindingType, loc);
+            this.maybeExportDefined(scope, name2);
           }
           type = type | 1;
         }
@@ -5469,10 +5469,10 @@ var init_lib = __esm({
         if (bindingType & 128) {
           type = type | 8;
         }
-        if (type) scope.tsNames.set(name, type);
+        if (type) scope.tsNames.set(name2, type);
       }
-      isRedeclaredInScope(scope, name, bindingType) {
-        const type = scope.tsNames.get(name);
+      isRedeclaredInScope(scope, name2, bindingType) {
+        const type = scope.tsNames.get(name2);
         if ((type & 2) > 0) {
           if (bindingType & 256) {
             const isConst = (bindingType & 512) > 0;
@@ -5482,7 +5482,7 @@ var init_lib = __esm({
           return true;
         }
         if (bindingType & 128 && (type & 8) > 0) {
-          if (scope.names.get(name) & 2) {
+          if (scope.names.get(name2) & 2) {
             return !!(bindingType & 1);
           } else {
             return false;
@@ -5491,16 +5491,16 @@ var init_lib = __esm({
         if (bindingType & 2 && (type & 1) > 0) {
           return true;
         }
-        return super.isRedeclaredInScope(scope, name, bindingType);
+        return super.isRedeclaredInScope(scope, name2, bindingType);
       }
       checkLocalExport(id) {
         const {
-          name
+          name: name2
         } = id;
         const len = this.scopeStack.length;
         for (let i = len - 1; i >= 0; i--) {
           const scope = this.scopeStack[i];
-          const type = scope.tsNames.get(name);
+          const type = scope.tsNames.get(name2);
           if (type & (1 | 16 | 32)) {
             return;
           }
@@ -5528,16 +5528,16 @@ var init_lib = __esm({
             return false;
           }
           const actualOptions = this.plugins.get(pluginName);
-          for (const key of Object.keys(pluginOptions)) {
-            if (actualOptions?.[key] !== pluginOptions[key]) {
+          for (const key2 of Object.keys(pluginOptions)) {
+            if (actualOptions?.[key2] !== pluginOptions[key2]) {
               return false;
             }
           }
           return true;
         }
       }
-      getPluginOption(plugin, name) {
-        return this.plugins.get(plugin)?.[name];
+      getPluginOption(plugin, name2) {
+        return this.plugins.get(plugin)?.[name2];
       }
     };
     CommentsParser = class extends BaseParser {
@@ -5898,10 +5898,10 @@ var init_lib = __esm({
     }
     keywordBuckets = [];
     maxKeywordLength = 0;
-    keywords$1.forEach((type, word) => {
-      const index = word.length << 7 | word.charCodeAt(0);
-      (keywordBuckets[index] ??= []).push(word, type);
-      if (word.length > maxKeywordLength) maxKeywordLength = word.length;
+    keywords$1.forEach((type, word2) => {
+      const index = word2.length << 7 | word2.charCodeAt(0);
+      (keywordBuckets[index] ??= []).push(word2, type);
+      if (word2.length > maxKeywordLength) maxKeywordLength = word2.length;
     });
     Tokenizer = class extends CommentsParser {
       isLookahead;
@@ -6018,7 +6018,7 @@ var init_lib = __esm({
       setStrict(strict) {
         this.state.strict = strict;
         if (strict) {
-          this.state.strictErrors.forEach(([toParseError, at]) => this.raise(toParseError, at));
+          this.state.strictErrors.forEach(([toParseError, at2]) => this.raise(toParseError, at2));
           this.state.strictErrors.clear();
         }
       }
@@ -6770,18 +6770,18 @@ var init_lib = __esm({
           this.finishToken(21, firstInvalidLoc ? null : opening + str + "${");
         }
       }
-      recordStrictModeErrors(toParseError, at) {
+      recordStrictModeErrors(toParseError, at2) {
         if (this.isLookahead) return;
-        const index = at.index;
+        const index = at2.index;
         if (this.state.strict && !this.state.strictErrors.has(index)) {
-          this.raise(toParseError, at);
+          this.raise(toParseError, at2);
         } else {
-          this.state.strictErrors.set(index, [toParseError, at]);
+          this.state.strictErrors.set(index, [toParseError, at2]);
         }
       }
       readWord1(firstCode) {
         this.state.containsEsc = false;
-        let word = "";
+        let word2 = "";
         const start = this.state.pos;
         let chunkStart = start;
         const {
@@ -6801,7 +6801,7 @@ var init_lib = __esm({
             }
             if (ch !== 92) break;
             this.state.containsEsc = true;
-            word += input.slice(chunkStart, pos);
+            word2 += input.slice(chunkStart, pos);
             this.state.pos = pos;
             const escStart = this.state.curPosition();
             const identifierCheck = pos === start ? isIdentifierStart : isIdentifierChar;
@@ -6817,7 +6817,7 @@ var init_lib = __esm({
               if (!identifierCheck(esc3)) {
                 this.raise(Errors.EscapedCharNotAnIdentifier, escStart);
               }
-              word += String.fromCodePoint(esc3);
+              word2 += String.fromCodePoint(esc3);
             }
             chunkStart = pos = this.state.pos;
           } else {
@@ -6835,15 +6835,15 @@ var init_lib = __esm({
           }
         }
         this.state.pos = pos;
-        return word + input.slice(chunkStart, pos);
+        return word2 + input.slice(chunkStart, pos);
       }
       readWord(firstCode) {
-        const word = this.readWord1(firstCode);
-        const type = lookupKeyword(word, firstCode === void 0 ? word.charCodeAt(0) : firstCode);
+        const word2 = this.readWord1(firstCode);
+        const type = lookupKeyword(word2, firstCode === void 0 ? word2.charCodeAt(0) : firstCode);
         if (type !== void 0) {
           this.finishToken(type, tokenLabelName(type));
         } else {
-          this.finishToken(131, word);
+          this.finishToken(131, word2);
         }
       }
       checkKeywordEscapes() {
@@ -6856,17 +6856,17 @@ var init_lib = __esm({
           });
         }
       }
-      raise(toParseError, at, details = {}) {
-        const loc = at instanceof Position ? at : typeof at === "number" ? this.getLoc(at) : this.optionFlags & 256 ? at.loc.start : this.getLoc(at.start);
-        const pos = at instanceof Position ? loc.index : typeof at === "number" ? at : at.start;
+      raise(toParseError, at2, details = {}) {
+        const loc = at2 instanceof Position ? at2 : typeof at2 === "number" ? this.getLoc(at2) : this.optionFlags & 256 ? at2.loc.start : this.getLoc(at2.start);
+        const pos = at2 instanceof Position ? loc.index : typeof at2 === "number" ? at2 : at2.start;
         const error = toParseError(loc, pos, details);
         if (!(this.optionFlags & 4096)) throw error;
         if (!this.isLookahead) this.state.errors.push(error);
         return error;
       }
-      raiseOverwrite(toParseError, at, details = {}) {
-        const loc = at instanceof Position ? at : this.optionFlags & 256 ? at.loc.start : this.getLoc(at.start);
-        const pos = at instanceof Position ? loc.index : at.start;
+      raiseOverwrite(toParseError, at2, details = {}) {
+        const loc = at2 instanceof Position ? at2 : this.optionFlags & 256 ? at2.loc.start : this.getLoc(at2.start);
+        const pos = at2 instanceof Position ? loc.index : at2.start;
         const errors = this.state.errors;
         for (let i = errors.length - 1; i >= 0; i--) {
           const error = errors[i];
@@ -6893,7 +6893,7 @@ var init_lib = __esm({
         });
       }
       expectOnePlugin(pluginNames) {
-        if (!pluginNames.some((name) => this.hasPlugin(name))) {
+        if (!pluginNames.some((name2) => this.hasPlugin(name2))) {
           throw this.raise(Errors.MissingOneOfPlugins, this.state.startLoc, {
             missingPlugin: pluginNames
           });
@@ -6955,56 +6955,56 @@ var init_lib = __esm({
       exit() {
         const oldClassScope = this.stack.pop();
         const current = this.current();
-        for (const [name, loc] of Array.from(oldClassScope.undefinedPrivateNames)) {
+        for (const [name2, loc] of Array.from(oldClassScope.undefinedPrivateNames)) {
           if (current) {
-            if (!current.undefinedPrivateNames.has(name)) {
-              current.undefinedPrivateNames.set(name, loc);
+            if (!current.undefinedPrivateNames.has(name2)) {
+              current.undefinedPrivateNames.set(name2, loc);
             }
           } else {
             this.parser.raise(Errors.InvalidPrivateFieldResolution, loc, {
-              identifierName: name
+              identifierName: name2
             });
           }
         }
       }
-      declarePrivateName(name, elementType, loc) {
+      declarePrivateName(name2, elementType, loc) {
         const {
           privateNames,
           loneAccessors,
           undefinedPrivateNames
         } = this.current();
-        let redefined = privateNames.has(name);
+        let redefined = privateNames.has(name2);
         if (elementType & 3) {
-          const accessor = redefined && loneAccessors.get(name);
+          const accessor = redefined && loneAccessors.get(name2);
           if (accessor) {
             const oldStatic = accessor & 4;
             const newStatic = elementType & 4;
             const oldKind = accessor & 3;
             const newKind = elementType & 3;
             redefined = oldKind === newKind || oldStatic !== newStatic;
-            if (!redefined) loneAccessors.delete(name);
+            if (!redefined) loneAccessors.delete(name2);
           } else if (!redefined) {
-            loneAccessors.set(name, elementType);
+            loneAccessors.set(name2, elementType);
           }
         }
         if (redefined) {
           this.parser.raise(Errors.PrivateNameRedeclaration, loc, {
-            identifierName: name
+            identifierName: name2
           });
         }
-        privateNames.add(name);
-        undefinedPrivateNames.delete(name);
+        privateNames.add(name2);
+        undefinedPrivateNames.delete(name2);
       }
-      usePrivateName(name, loc) {
+      usePrivateName(name2, loc) {
         let classScope;
         for (classScope of this.stack) {
-          if (classScope.privateNames.has(name)) return;
+          if (classScope.privateNames.has(name2)) return;
         }
         if (classScope) {
-          classScope.undefinedPrivateNames.set(name, loc);
+          classScope.undefinedPrivateNames.set(name2, loc);
         } else {
           this.parser.raise(Errors.InvalidPrivateFieldResolution, loc, {
-            identifierName: name
+            identifierName: name2
           });
         }
       }
@@ -7084,7 +7084,7 @@ var init_lib = __esm({
           return;
         }
       }
-      recordAsyncArrowParametersError(at) {
+      recordAsyncArrowParametersError(at2) {
         const {
           stack
         } = this;
@@ -7092,7 +7092,7 @@ var init_lib = __esm({
           const scope = stack[i];
           if (scope.canBeArrowParameterDeclaration()) {
             if (scope.type === 2) {
-              scope.recordDeclarationError(Errors.AwaitBindingIdentifier, at);
+              scope.recordDeclarationError(Errors.AwaitBindingIdentifier, at2);
             }
           } else if (!scope.isInitializer()) {
             return;
@@ -7105,12 +7105,12 @@ var init_lib = __esm({
         } = this;
         const currentScope = stack[stack.length - 1];
         if (!currentScope.canBeArrowParameterDeclaration()) return;
-        currentScope.iterateErrors((toParseError, key) => {
-          this.parser.raise(toParseError, key);
+        currentScope.iterateErrors((toParseError, key2) => {
+          this.parser.raise(toParseError, key2);
           for (let i = stack.length - 2; ; i--) {
             const scope = stack[i];
             if (scope.canBeArrowParameterDeclaration()) {
-              scope.clearDeclarationError(key);
+              scope.clearDeclarationError(key2);
             } else if (!scope.isInitializer()) {
               break;
             }
@@ -7152,7 +7152,7 @@ var init_lib = __esm({
       }
     };
     UtilParser = class extends Tokenizer {
-      addExtra(node, key, value, enumerable = true) {
+      addExtra(node, key2, value, enumerable = true) {
         if (!node) return;
         let {
           extra
@@ -7162,9 +7162,9 @@ var init_lib = __esm({
           node.extra = extra;
         }
         if (enumerable) {
-          extra[key] = value;
+          extra[key2] = value;
         } else {
-          Object.defineProperty(extra, key, {
+          Object.defineProperty(extra, key2, {
             enumerable,
             value
           });
@@ -7173,16 +7173,16 @@ var init_lib = __esm({
       isContextual(token) {
         return this.state.type === token && !this.state.containsEsc;
       }
-      isUnparsedContextual(nameStart, name) {
-        if (this.input.startsWith(name, nameStart)) {
-          const nextCh = this.input.charCodeAt(nameStart + name.length);
+      isUnparsedContextual(nameStart, name2) {
+        if (this.input.startsWith(name2, nameStart)) {
+          const nextCh = this.input.charCodeAt(nameStart + name2.length);
           return !(isIdentifierChar(nextCh) || nextCh === 92 || (nextCh & 64512) === 55296);
         }
         return false;
       }
-      isLookaheadContextual(name) {
+      isLookaheadContextual(name2) {
         const next = this.nextTokenStart();
-        return this.isUnparsedContextual(next, name);
+        return this.isUnparsedContextual(next, name2);
       }
       eatContextual(token) {
         if (this.isContextual(token)) {
@@ -7523,7 +7523,7 @@ var init_lib = __esm({
           end,
           loc,
           range,
-          name
+          name: name2
         } = node;
         const cloned = Object.create(NodePrototype);
         cloned.type = type;
@@ -7531,7 +7531,7 @@ var init_lib = __esm({
         cloned.end = end;
         cloned.loc = loc;
         cloned.range = range;
-        cloned.name = name;
+        cloned.name = name2;
         if (node.extra) cloned.extra = node.extra;
         return cloned;
       }
@@ -7608,11 +7608,11 @@ var init_lib = __esm({
             break;
           case "ObjectProperty": {
             const {
-              key,
+              key: key2,
               value
             } = node;
-            if (this.isPrivateName(key)) {
-              this.classScope.usePrivateName(this.getPrivateNameSV(key), key.start);
+            if (this.isPrivateName(key2)) {
+              this.classScope.usePrivateName(this.getPrivateNameSV(key2), key2.start);
             }
             this.toAssignable(value, isLHS);
             break;
@@ -7893,13 +7893,13 @@ var init_lib = __esm({
         if (type === "Identifier") {
           this.checkIdentifier(expression, binding, strictModeChanged);
           const {
-            name
+            name: name2
           } = expression;
           if (checkClashes) {
-            if (checkClashes.has(name)) {
+            if (checkClashes.has(name2)) {
               this.raise(Errors.ParamDupe, expression);
             } else {
-              checkClashes.add(name);
+              checkClashes.add(name2);
             }
           }
           return;
@@ -7917,17 +7917,17 @@ var init_lib = __esm({
           });
           return;
         }
-        let key, isParenthesizedExpression;
+        let key2, isParenthesizedExpression;
         if (typeof validity === "string") {
-          key = validity;
+          key2 = validity;
           isParenthesizedExpression = type === "ParenthesizedExpression";
         } else {
-          [key, isParenthesizedExpression] = validity;
+          [key2, isParenthesizedExpression] = validity;
         }
         const nextAncestor = type === "ArrayPattern" || type === "ObjectPattern" ? {
           type
         } : ancestor;
-        const val = expression[key];
+        const val = expression[key2];
         if (Array.isArray(val)) {
           for (const child of val) {
             if (child) {
@@ -7938,24 +7938,24 @@ var init_lib = __esm({
           this.checkLVal(val, nextAncestor, binding, checkClashes, strictModeChanged, isParenthesizedExpression, disallowCallExpression);
         }
       }
-      checkIdentifier(at, bindingType, strictModeChanged = false) {
-        this.checkStrictBindReservedWord(at, bindingType, strictModeChanged);
-        if (bindingType & 8192 && at.name === "let") {
-          this.raise(Errors.LetInLexicalBinding, at);
+      checkIdentifier(at2, bindingType, strictModeChanged = false) {
+        this.checkStrictBindReservedWord(at2, bindingType, strictModeChanged);
+        if (bindingType & 8192 && at2.name === "let") {
+          this.raise(Errors.LetInLexicalBinding, at2);
         }
         if (!(bindingType & 64)) {
-          this.declareNameFromIdentifier(at, bindingType);
+          this.declareNameFromIdentifier(at2, bindingType);
         }
       }
-      checkStrictBindReservedWord(at, bindingType, strictModeChanged = false) {
-        if (this.state.strict && (strictModeChanged ? isStrictBindReservedWord(at.name, this.inModule) : isStrictBindOnlyReservedWord(at.name))) {
+      checkStrictBindReservedWord(at2, bindingType, strictModeChanged = false) {
+        if (this.state.strict && (strictModeChanged ? isStrictBindReservedWord(at2.name, this.inModule) : isStrictBindOnlyReservedWord(at2.name))) {
           if (bindingType === 64) {
-            this.raise(Errors.StrictEvalArguments, at, {
-              referenceName: at.name
+            this.raise(Errors.StrictEvalArguments, at2, {
+              referenceName: at2.name
             });
           } else {
-            this.raise(Errors.StrictEvalArgumentsBinding, at, {
-              bindingName: at.name
+            this.raise(Errors.StrictEvalArgumentsBinding, at2, {
+              bindingName: at2.name
             });
           }
         }
@@ -7991,16 +7991,16 @@ var init_lib = __esm({
         if (prop.type === "SpreadElement" || this.isObjectMethod(prop) || prop.computed || prop.shorthand) {
           return sawProto;
         }
-        const key = prop.key;
-        const name = key.type === "Identifier" ? key.name : key.value;
-        if (name === "__proto__") {
+        const key2 = prop.key;
+        const name2 = key2.type === "Identifier" ? key2.name : key2.value;
+        if (name2 === "__proto__") {
           if (sawProto) {
             if (refExpressionErrors) {
               if (refExpressionErrors.doubleProtoLoc === null) {
-                refExpressionErrors.doubleProtoLoc = this.getLoc(key.start);
+                refExpressionErrors.doubleProtoLoc = this.getLoc(key2.start);
               }
             } else {
-              this.raise(Errors.DuplicateProto, key);
+              this.raise(Errors.DuplicateProto, key2);
             }
           }
           return true;
@@ -8801,9 +8801,9 @@ var init_lib = __esm({
       parsePrivateName() {
         const node = this.startNode();
         const id = this.startNodeAt(createPositionWithColumnOffset(this.state.startLoc, 1));
-        const name = this.state.value;
+        const name2 = this.state.value;
         this.next();
-        node.id = this.createIdentifier(id, name);
+        node.id = this.createIdentifier(id, name2);
         return this.finishNode(node, "PrivateName");
       }
       parseFunctionOrFunctionSent() {
@@ -9133,18 +9133,18 @@ var init_lib = __esm({
         this.parsePropertyName(prop, refExpressionErrors);
         if (!isGenerator && !containsEsc && this.maybeAsyncOrAccessorProp(prop)) {
           const {
-            key
+            key: key2
           } = prop;
-          const keyName = key.name;
+          const keyName = key2.name;
           if (keyName === "async" && !this.hasPrecedingLineBreak()) {
             isAsync = true;
-            this.resetPreviousNodeTrailingComments(key);
+            this.resetPreviousNodeTrailingComments(key2);
             isGenerator = this.eat(51);
             this.parsePropertyName(prop);
           }
           if (keyName === "get" || keyName === "set") {
             isAccessor = true;
-            this.resetPreviousNodeTrailingComments(key);
+            this.resetPreviousNodeTrailingComments(key2);
             prop.kind = keyName;
             if (this.match(51)) {
               isGenerator = true;
@@ -9232,19 +9232,19 @@ var init_lib = __esm({
             type,
             value
           } = this.state;
-          let key;
+          let key2;
           if (tokenIsKeywordOrIdentifier(type)) {
-            key = this.parseIdentifier(true);
+            key2 = this.parseIdentifier(true);
           } else {
             switch (type) {
               case 134:
-                key = this.parseNumericLiteral(value);
+                key2 = this.parseNumericLiteral(value);
                 break;
               case 133:
-                key = this.parseStringLiteral(value);
+                key2 = this.parseStringLiteral(value);
                 break;
               case 135:
-                key = this.parseBigIntLiteral(value);
+                key2 = this.parseBigIntLiteral(value);
                 break;
               case 137: {
                 const privateKeyLoc = this.state.startLoc;
@@ -9255,14 +9255,14 @@ var init_lib = __esm({
                 } else {
                   this.raise(Errors.UnexpectedPrivateField, privateKeyLoc);
                 }
-                key = this.parsePrivateName();
+                key2 = this.parsePrivateName();
                 break;
               }
               default:
                 throw this.unexpected();
             }
           }
-          prop.key = key;
+          prop.key = key2;
           if (type !== 137) {
             prop.computed = false;
           }
@@ -9422,31 +9422,31 @@ var init_lib = __esm({
       }
       parseIdentifier(liberal) {
         const node = this.startNode();
-        const name = this.parseIdentifierName(liberal);
-        return this.createIdentifier(node, name);
+        const name2 = this.parseIdentifierName(liberal);
+        return this.createIdentifier(node, name2);
       }
-      createIdentifier(node, name) {
-        node.name = name;
+      createIdentifier(node, name2) {
+        node.name = name2;
         if (this.optionFlags & 256) {
-          node.loc.identifierName = name;
+          node.loc.identifierName = name2;
         }
         return this.finishNode(node, "Identifier");
       }
-      createIdentifierAt(node, name, endLoc) {
-        node.name = name;
+      createIdentifierAt(node, name2, endLoc) {
+        node.name = name2;
         if (this.optionFlags & 256) {
-          node.loc.identifierName = name;
+          node.loc.identifierName = name2;
         }
         return this.finishNodeAt(node, "Identifier", endLoc);
       }
       parseIdentifierName(liberal) {
-        let name;
+        let name2;
         const {
           start,
           type
         } = this.state;
         if (tokenIsKeywordOrIdentifier(type)) {
-          name = this.state.value;
+          name2 = this.state.value;
         } else {
           this.unexpected();
         }
@@ -9457,36 +9457,36 @@ var init_lib = __esm({
           }
         } else {
           this.setLoc(this.state.startLoc);
-          this.checkReservedWord(name, this.sourceToOffsetPos(start), tokenIsKeyword2, false);
+          this.checkReservedWord(name2, this.sourceToOffsetPos(start), tokenIsKeyword2, false);
         }
         this.next();
-        return name;
+        return name2;
       }
-      checkReservedWord(word, startLoc, checkKeywords, isBinding) {
-        if (word.length > 10) {
+      checkReservedWord(word2, startLoc, checkKeywords, isBinding) {
+        if (word2.length > 10) {
           return;
         }
-        if (!canBeReservedWord(word)) {
+        if (!canBeReservedWord(word2)) {
           return;
         }
-        if (checkKeywords && isKeyword(word)) {
+        if (checkKeywords && isKeyword(word2)) {
           this.raise(Errors.UnexpectedKeyword, startLoc, {
-            keyword: word
+            keyword: word2
           });
           return;
         }
         const reservedTest = !this.state.strict ? isReservedWord : isBinding ? isStrictBindReservedWord : isStrictReservedWord;
-        if (reservedTest(word, this.inModule)) {
+        if (reservedTest(word2, this.inModule)) {
           this.raise(Errors.UnexpectedReservedWord, startLoc, {
-            reservedWord: word
+            reservedWord: word2
           });
           return;
-        } else if (word === "yield") {
+        } else if (word2 === "yield") {
           if (this.prodParam.hasYield) {
             this.raise(Errors.YieldBindingIdentifier, startLoc);
             return;
           }
-        } else if (word === "await") {
+        } else if (word2 === "await") {
           if (this.prodParam.hasAwait) {
             this.raise(Errors.AwaitBindingIdentifier, startLoc);
             return;
@@ -9496,7 +9496,7 @@ var init_lib = __esm({
             return;
           }
           this.expressionScope.recordAsyncArrowParametersError(startLoc);
-        } else if (word === "arguments") {
+        } else if (word2 === "arguments") {
           if (this.scope.inClassAndNotInNonArrowFunction) {
             this.raise(Errors.ArgumentsInClass, startLoc);
             return;
@@ -9714,8 +9714,8 @@ var init_lib = __esm({
         this.next();
         if (this.inModule) {
           if (!(this.optionFlags & 64) && this.scope.undefinedExports.size > 0) {
-            for (const [localName, at] of Array.from(this.scope.undefinedExports)) {
-              this.raise(Errors.ModuleExportUndefined, at, {
+            for (const [localName, at2] of Array.from(this.scope.undefinedExports)) {
+              this.raise(Errors.ModuleExportUndefined, at2, {
                 localName
               });
             }
@@ -9829,8 +9829,8 @@ var init_lib = __esm({
         if (isIdentifierChar(endCh) || endCh === 92) {
           return false;
         }
-        const word = this.input.slice(pos, end);
-        return isKeyword(word) || isReservedWord(word, false);
+        const word2 = this.input.slice(pos, end);
+        return isKeyword(word2) || isReservedWord(word2, false);
       }
       chStartsBindingPattern(ch) {
         return ch === 91 || ch === 123;
@@ -10587,8 +10587,8 @@ var init_lib = __esm({
       isClassMethod() {
         return this.match(6);
       }
-      nameIsConstructor(key) {
-        return key.type === "Identifier" && key.name === "constructor" || key.type === "StringLiteral" && key.value === "constructor";
+      nameIsConstructor(key2) {
+        return key2.type === "Identifier" && key2.name === "constructor" || key2.type === "StringLiteral" && key2.value === "constructor";
       }
       isNonstaticConstructor(method) {
         return !method.computed && !method.static && this.nameIsConstructor(method.key);
@@ -10631,24 +10631,24 @@ var init_lib = __esm({
         return this.finishNode(classBody, "ClassBody");
       }
       parseClassMemberFromModifier(classBody, member) {
-        const key = this.parseIdentifier(true);
+        const key2 = this.parseIdentifier(true);
         if (this.isClassMethod()) {
           const method = member;
           method.kind = "method";
           method.computed = false;
-          method.key = key;
+          method.key = key2;
           method.static = false;
           this.pushClassMethod(classBody, method, false, false, false, false);
           return true;
         } else if (this.isClassProperty()) {
           const prop = member;
           prop.computed = false;
-          prop.key = key;
+          prop.key = key2;
           prop.static = false;
           classBody.body.push(this.parseClassProperty(prop));
           return true;
         }
-        this.resetPreviousNodeTrailingComments(key);
+        this.resetPreviousNodeTrailingComments(key2);
         return false;
       }
       parseClassMember(classBody, member, state) {
@@ -10690,9 +10690,9 @@ var init_lib = __esm({
           return;
         }
         const isContextual = !this.state.containsEsc && tokenIsIdentifier(this.state.type);
-        const key = this.parseClassElementName(member);
-        const maybeContextualKw = isContextual ? key.name : null;
-        const isPrivate = this.isPrivateName(key);
+        const key2 = this.parseClassElementName(member);
+        const maybeContextualKw = isContextual ? key2.name : null;
+        const isPrivate = this.isPrivateName(key2);
         const maybeQuestionTokenStartLoc = this.state.startLoc;
         this.parsePostMemberNameModifiers(publicMember);
         if (this.isClassMethod()) {
@@ -10709,10 +10709,10 @@ var init_lib = __esm({
               this.raise(Errors.DecoratorConstructor, member);
             }
             if (state.hadConstructor && !this.hasPlugin("typescript")) {
-              this.raise(Errors.DuplicateConstructor, key);
+              this.raise(Errors.DuplicateConstructor, key2);
             }
             if (isConstructor && this.hasPlugin("typescript") && member.override) {
-              this.raise(Errors.OverrideOnConstructor, key);
+              this.raise(Errors.OverrideOnConstructor, key2);
             }
             state.hadConstructor = true;
             allowsDirectSuper = state.hadSuperClass;
@@ -10725,7 +10725,7 @@ var init_lib = __esm({
             this.pushClassProperty(classBody, publicProp);
           }
         } else if (maybeContextualKw === "async" && !this.isLineTerminator()) {
-          this.resetPreviousNodeTrailingComments(key);
+          this.resetPreviousNodeTrailingComments(key2);
           const isGenerator = this.eat(51);
           if (publicMember.optional) {
             this.unexpected(maybeQuestionTokenStartLoc);
@@ -10743,7 +10743,7 @@ var init_lib = __esm({
             this.pushClassMethod(classBody, publicMethod, isGenerator, true, false, false);
           }
         } else if ((maybeContextualKw === "get" || maybeContextualKw === "set") && !(this.match(51) && this.isLineTerminator())) {
-          this.resetPreviousNodeTrailingComments(key);
+          this.resetPreviousNodeTrailingComments(key2);
           method.kind = maybeContextualKw;
           const isPrivate2 = this.match(137);
           this.parseClassElementName(publicMethod);
@@ -10758,7 +10758,7 @@ var init_lib = __esm({
           this.checkGetterSetterParams(publicMethod);
         } else if (maybeContextualKw === "accessor" && !this.isLineTerminator()) {
           this.expectPlugin("decoratorAutoAccessors");
-          this.resetPreviousNodeTrailingComments(key);
+          this.resetPreviousNodeTrailingComments(key2);
           const isPrivate2 = this.match(137);
           this.parseClassElementName(publicProp);
           this.pushClassAccessorProperty(classBody, accessorProp, isPrivate2);
@@ -10784,9 +10784,9 @@ var init_lib = __esm({
           if (value === "constructor") {
             this.raise(Errors.ConstructorClassPrivateField, this.state.startLoc);
           }
-          const key = this.parsePrivateName();
-          member.key = key;
-          return key;
+          const key2 = this.parsePrivateName();
+          member.key = key2;
+          return key2;
         }
         this.parsePropertyName(member);
         return member.key;
@@ -11275,31 +11275,31 @@ var init_lib = __esm({
       toNamespaceExportsFilter(specifiers) {
         const seen = /* @__PURE__ */ new Set();
         return specifiers.map((specifier) => {
-          let name, alias, kind;
+          let name2, alias, kind;
           if (specifier.type === "ImportSpecifier") {
             ({
-              imported: name,
+              imported: name2,
               local: alias,
               importKind: kind
             } = specifier);
           } else {
             ({
-              local: name,
+              local: name2,
               exported: alias,
               exportKind: kind
             } = specifier);
           }
-          const nameString = name.type === "Identifier" ? name.name : this.isStringModuleExportName(name) ? name.value : null;
+          const nameString = name2.type === "Identifier" ? name2.name : this.isStringModuleExportName(name2) ? name2.value : null;
           if (nameString !== null) {
             if (seen.has(nameString)) {
-              this.raise(Errors.FilteredNamespaceDuplicateName, name, {
+              this.raise(Errors.FilteredNamespaceDuplicateName, name2, {
                 name: nameString
               });
             }
             seen.add(nameString);
           }
           let invalid = false;
-          if (alias.start !== name.start) {
+          if (alias.start !== name2.start) {
             this.raise(Errors.FilteredNamespaceRename, alias);
             invalid = true;
           }
@@ -11310,8 +11310,8 @@ var init_lib = __esm({
           if (invalid) {
             return specifier;
           }
-          this.replaceNodeInPendingComments(specifier, name);
-          return name;
+          this.replaceNodeInPendingComments(specifier, name2);
+          return name2;
         });
       }
       checkImportPhase(node) {
@@ -12021,8 +12021,8 @@ var init_lib = __esm({
         }
       }
       tsParseBindingListForSignature() {
-        const list = super.parseBindingList(7, 41, 2);
-        for (const pattern of list) {
+        const list2 = super.parseBindingList(7, 41, 2);
+        for (const pattern of list2) {
           const {
             type
           } = pattern;
@@ -12032,7 +12032,7 @@ var init_lib = __esm({
             });
           }
         }
-        return list;
+        return list2;
       }
       tsParseTypeMemberSemicolon() {
         if (!this.eat(8) && !this.isLineTerminator()) {
@@ -12325,10 +12325,10 @@ var init_lib = __esm({
         const quasis = [curElt];
         if (curElt.tail) {
           const node = this.startNodeAt(startLoc);
-          const literal = this.startNodeAt(startLoc);
-          literal.expressions = [];
-          literal.quasis = quasis;
-          node.literal = this.finishNode(literal, "TemplateLiteral");
+          const literal2 = this.startNodeAt(startLoc);
+          literal2.expressions = [];
+          literal2.quasis = quasis;
+          node.literal = this.finishNode(literal2, "TemplateLiteral");
           return this.finishNode(node, "TSLiteralType");
         } else {
           const substitutions = [];
@@ -13302,9 +13302,9 @@ var init_lib = __esm({
         }
         return super.parseExprOp(left, leftStartLoc, minPrec);
       }
-      checkReservedWord(word, startLoc, checkKeywords, isBinding) {
+      checkReservedWord(word2, startLoc, checkKeywords, isBinding) {
         if (!this.state.isAmbientContext) {
-          super.checkReservedWord(word, startLoc, checkKeywords, isBinding);
+          super.checkReservedWord(word2, startLoc, checkKeywords, isBinding);
         }
       }
       checkDuplicateExports() {
@@ -13740,10 +13740,10 @@ var init_lib = __esm({
         }
         if (node.abstract && this.match(25)) {
           const {
-            key
+            key: key2
           } = node;
           this.raise(TSErrors.AbstractPropertyHasInitializer, this.state.startLoc, {
-            propertyName: key.type === "Identifier" && !node.computed ? key.name : `[${this.input.slice(this.offsetToSourcePos(key.start), this.offsetToSourcePos(key.end))}]`
+            propertyName: key2.type === "Identifier" && !node.computed ? key2.name : `[${this.input.slice(this.offsetToSourcePos(key2.start), this.offsetToSourcePos(key2.end))}]`
           });
         }
         return super.parseClassProperty(node);
@@ -14312,10 +14312,10 @@ var init_lib = __esm({
           const methodFn = hasEstreePlugin ? method.value : method;
           if (methodFn.body) {
             const {
-              key
+              key: key2
             } = method;
             this.raise(TSErrors.AbstractMethodHasImplementation, method, {
-              methodName: key.type === "Identifier" && !method.computed ? key.name : `[${this.input.slice(this.offsetToSourcePos(key.start), this.offsetToSourcePos(key.end))}]`
+              methodName: key2.type === "Identifier" && !method.computed ? key2.name : `[${this.input.slice(this.offsetToSourcePos(key2.start), this.offsetToSourcePos(key2.end))}]`
             });
           }
         }
@@ -14598,9 +14598,9 @@ var init_lib = __esm({
       parseIdentifier(liberal) {
         return this.parsePlaceholder("Identifier") || super.parseIdentifier(liberal);
       }
-      checkReservedWord(word, startLoc, checkKeywords, isBinding) {
-        if (word !== void 0) {
-          super.checkReservedWord(word, startLoc, checkKeywords, isBinding);
+      checkReservedWord(word2, startLoc, checkKeywords, isBinding) {
+        if (word2 !== void 0) {
+          super.checkReservedWord(word2, startLoc, checkKeywords, isBinding);
         }
       }
       cloneIdentifier(node) {
@@ -14760,8 +14760,8 @@ var init_lib = __esm({
           this.next();
           if (tokenIsIdentifier(this.state.type)) {
             this.setLoc(this.state.startLoc);
-            const name = this.parseIdentifierName();
-            const identifier = this.createIdentifier(node, name);
+            const name2 = this.parseIdentifierName();
+            const identifier = this.createIdentifier(node, name2);
             this.castNodeTo(identifier, "V8IntrinsicIdentifier");
             if (this.match(6)) {
               return identifier;
@@ -14875,9 +14875,9 @@ function parseJs(path, content) {
 function walk(node, fn, parent = null) {
   if (!node || typeof node.type !== "string") return;
   if (fn(node, parent) === false) return;
-  for (const key of Object.keys(node)) {
-    if (key === "loc" || key === "start" || key === "end" || key === "leadingComments" || key === "trailingComments" || key === "innerComments") continue;
-    const v = node[key];
+  for (const key2 of Object.keys(node)) {
+    if (key2 === "loc" || key2 === "start" || key2 === "end" || key2 === "leadingComments" || key2 === "trailingComments" || key2 === "innerComments") continue;
+    const v = node[key2];
     if (Array.isArray(v)) for (const c of v) walk(c, fn, node);
     else if (v && typeof v === "object" && typeof v.type === "string") walk(v, fn, node);
   }
@@ -14895,10 +14895,10 @@ function fresh(base, taken) {
     return base;
   }
   for (let i = 2; ; i++) {
-    const name = `${base}${i}`;
-    if (!taken.has(name)) {
-      taken.add(name);
-      return name;
+    const name2 = `${base}${i}`;
+    if (!taken.has(name2)) {
+      taken.add(name2);
+      return name2;
     }
   }
 }
@@ -14936,16 +14936,16 @@ function stripComments(src2, lang) {
     const lc = s.line.find((m) => src2.startsWith(m, i));
     if (lc) {
       const end = src2.indexOf("\n", i);
-      const stop = end === -1 ? src2.length : end;
-      blank(i, stop);
-      i = stop;
+      const stop2 = end === -1 ? src2.length : end;
+      blank(i, stop2);
+      i = stop2;
       continue;
     }
     if (s.block && src2.startsWith(s.block[0], i)) {
       const end = src2.indexOf(s.block[1], i + s.block[0].length);
-      const stop = end === -1 ? src2.length : end + s.block[1].length;
-      blank(i, stop);
-      i = stop;
+      const stop2 = end === -1 ? src2.length : end + s.block[1].length;
+      blank(i, stop2);
+      i = stop2;
       continue;
     }
     i++;
@@ -15074,18 +15074,18 @@ function blankDocstrings(code2) {
   let m;
   while (m = re.exec(code2)) {
     const q = m[3];
-    const open2 = m.index + m[0].length;
-    const end = code2.indexOf(q, open2);
+    const open3 = m.index + m[0].length;
+    const end = code2.indexOf(q, open3);
     if (end === -1) break;
-    for (let k = open2; k < end; k++) if (out[k] !== "\n") out[k] = " ";
+    for (let k = open3; k < end; k++) if (out[k] !== "\n") out[k] = " ";
     re.lastIndex = end + 3;
   }
   return out.join("");
 }
-function matchBracket(src2, open2, lang) {
+function matchBracket(src2, open3, lang) {
   const s = SYNTAX[lang];
   const stack = [];
-  let i = open2;
+  let i = open3;
   while (i < src2.length) {
     const ch = src2[i];
     if (s.triple && (src2.startsWith('"""', i) || src2.startsWith("'''", i))) {
@@ -15118,10 +15118,10 @@ function matchBracket(src2, open2, lang) {
   }
   return -1;
 }
-function splitArgs(src2, open2, close, lang) {
+function splitArgs(src2, open3, close, lang) {
   const args = [];
-  let start = open2 + 1;
-  let i = open2 + 1;
+  let start = open3 + 1;
+  let i = open3 + 1;
   const s = SYNTAX[lang];
   while (i < close) {
     const ch = src2[i];
@@ -15163,7 +15163,7 @@ function isCryptoVocabulary(body) {
 function maskLine(line) {
   if (/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/.test(line)) return line.replace(/\S.*$/, "[private key]");
   if (/^\s*[A-Za-z0-9+/=_-]{40,}\s*$/.test(line)) return line.replace(/\S+/, "[redacted]");
-  return line.replace(/(["'`])((?:\\.|(?!\1).){8,}?)\1/g, (m, q, body) => isCryptoVocabulary(body) ? m : `${q}${"*".repeat(Math.min(8, body.length))}${q}`).replace(SECRET_SHAPES, "********").replace(SECRET_ASSIGNMENT, (_m, name, sep3) => `${name}${sep3}********`);
+  return line.replace(/(["'`])((?:\\.|(?!\1).){8,}?)\1/g, (m, q, body) => isCryptoVocabulary(body) ? m : `${q}${"*".repeat(Math.min(8, body.length))}${q}`).replace(SECRET_SHAPES, "********").replace(SECRET_ASSIGNMENT, (_m, name2, sep3) => `${name2}${sep3}********`);
 }
 function maskSnippet(line) {
   const masked = maskLine(line);
@@ -15248,8 +15248,8 @@ function pyFunctions(content, code2) {
   let m;
   while (m = re.exec(code2)) {
     const indent = m[1].length;
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "python");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "python");
     if (close < 0) continue;
     const colon = code2.indexOf(":", close);
     if (colon < 0 || code2.slice(close + 1, colon).includes("\n")) continue;
@@ -15272,7 +15272,7 @@ function pyFunctions(content, code2) {
       end,
       bodyStart: colon + 1,
       header: content.slice(m.index + indent, colon + 1),
-      params: paramNames(code2, open2, close, "python"),
+      params: paramNames(code2, open3, close, "python"),
       expression: false
     });
   }
@@ -15283,15 +15283,17 @@ function goFunctions(content, code2) {
   const re = /^func[ \t]+(?:\([^)]*\)[ \t]*)?(\w+)[ \t]*\(/gm;
   let m;
   while (m = re.exec(code2)) {
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "go");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
     if (close < 0) continue;
-    const brace = /\{[ \t]*\n/.exec(code2.slice(close));
+    const rest = code2.slice(close);
+    const nl = rest.indexOf("\n");
+    const brace = /(?<!\b(?:interface|struct)\s*)\{/.exec(nl < 0 ? rest : rest.slice(0, nl)) ?? /\{[ \t]*\n/.exec(rest);
     if (!brace) continue;
     const bodyOpen = close + brace.index;
     const end = matchBracket(code2, bodyOpen, "go");
     if (end < 0) continue;
-    out.push({ name: m[1], start: m.index, end: end + 1, bodyStart: bodyOpen + 1, header: content.slice(m.index, bodyOpen + 1), params: paramNames(code2, open2, close, "go"), expression: false });
+    out.push({ name: m[1], start: m.index, end: end + 1, bodyStart: bodyOpen + 1, header: content.slice(m.index, bodyOpen + 1), params: paramNames(code2, open3, close, "go"), expression: false });
   }
   return out;
 }
@@ -15303,8 +15305,8 @@ function cFamilyMethods(content, code2, lang) {
     const words = m[2].trim().split(/\s+/);
     if (NOT_METHODS.has(m[3]) || words.some((w) => NOT_METHODS.has(w) || w === "class" || w === "interface" || w === "record" || w === "enum")) continue;
     const start = m.index + m[1].length;
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, lang);
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, lang);
     if (close < 0) continue;
     const after = code2.slice(close + 1);
     const arrow = lang === "csharp" ? /^\s*=>/.exec(after) : null;
@@ -15331,7 +15333,7 @@ function cFamilyMethods(content, code2, lang) {
       }
       if (end2 < 0) continue;
       const bodyStart = close + 1 + arrow[0].length;
-      out.push({ name: m[3], start, end: end2, bodyStart, header: content.slice(start, bodyStart), params: paramNames(code2, open2, close, lang), expression: true });
+      out.push({ name: m[3], start, end: end2, bodyStart, header: content.slice(start, bodyStart), params: paramNames(code2, open3, close, lang), expression: true });
       continue;
     }
     const brace = code2.indexOf("{", close);
@@ -15340,7 +15342,7 @@ function cFamilyMethods(content, code2, lang) {
     if (!(lang === "java" ? /^\s*(throws\s+[\w.,\s]+)?$/ : /^\s*(where\s[^{;]*)?$/).test(between)) continue;
     const end = matchBracket(code2, brace, lang);
     if (end < 0) continue;
-    out.push({ name: m[3], start, end: end + 1, bodyStart: brace + 1, header: content.slice(start, brace + 1), params: paramNames(code2, open2, close, lang), expression: false });
+    out.push({ name: m[3], start, end: end + 1, bodyStart: brace + 1, header: content.slice(start, brace + 1), params: paramNames(code2, open3, close, lang), expression: false });
   }
   return out;
 }
@@ -15350,8 +15352,8 @@ function skipQuoted(code2, i) {
   while (k < code2.length && code2[k] !== q && code2[k] !== "\n") k += code2[k] === "\\" ? 2 : 1;
   return k + 1;
 }
-function paramNames(code2, open2, close, lang) {
-  return splitArgs(code2, open2, close, lang).map(([a, b]) => {
+function paramNames(code2, open3, close, lang) {
+  return splitArgs(code2, open3, close, lang).map(([a, b]) => {
     let p = code2.slice(a, b).replace(/=[\s\S]*$/, "");
     if (lang === "python") p = p.split(":")[0];
     const ids = p.replace(/@\w+(\([^)]*\))?/g, "").match(/[A-Za-z_]\w*/g) ?? ["?"];
@@ -15368,8 +15370,8 @@ function legacySpans(content, code2, lang) {
     if (lineEnd >= 0) {
       const next = /\S/.exec(content.slice(lineEnd + 1));
       if (next) {
-        const at = lineEnd + 1 + next.index;
-        const lineStartAt = content.lastIndexOf("\n", at - 1) + 1;
+        const at2 = lineEnd + 1 + next.index;
+        const lineStartAt = content.lastIndexOf("\n", at2 - 1) + 1;
         const fn = fns.find((f) => content.lastIndexOf("\n", f.start - 1) + 1 === lineStartAt);
         if (fn) spans.push([fn.start, fn.end]);
       }
@@ -15391,11 +15393,20 @@ var init_functions = __esm({
 });
 
 // src/engine/assets.ts
-function weakCipherList(list) {
-  return list.split(/[:\s,]+/).filter((t) => t && !t.startsWith("!") && !t.startsWith("-") && WEAK_CIPHER_TOKEN.test(`:${t}:`));
+function weakCipherList(list2) {
+  const tokens = list2.split(/[:\s,]+/).filter(Boolean);
+  return tokens.filter((t, i) => {
+    if (/^[!\-+]/.test(t) || !WEAK_CIPHER_TOKEN.test(`:${t}:`)) return false;
+    return !tokens.some((x, j) => (x.startsWith("!") || x.startsWith("-") && j > i) && excludes(x.slice(1), t));
+  });
 }
-function cbcOnlyList(list) {
-  const enabled = list.split(/[:\s,]+/).filter((t) => t && !/^[!\-+@]/.test(t));
+function excludes(word2, token) {
+  const w = word2.toUpperCase();
+  const t = token.toUpperCase();
+  return w === t || (EXCLUDED_FAMILIES[w] ?? []).some((family2) => FAMILY_TEST[family2].test(family2 === "anonymous" ? token : t));
+}
+function cbcOnlyList(list2) {
+  const enabled = list2.split(/[:\s,]+/).filter((t) => t && !/^[!\-+@]/.test(t));
   if (!enabled.length || !enabled.every((t) => CONCRETE_SUITE.test(t))) return [];
   return enabled.every((t) => !AEAD_SUITE.test(t) && CBC_SUITE.test(t)) ? enabled : [];
 }
@@ -15424,12 +15435,12 @@ function normTlsVersion(raw) {
   const m = v.replace(/^(tls\s*v?|tls)/i, "").replace("_", ".").match(/^(\d)(?:\.?(\d))?/);
   return m ? `${m[1]}.${m[2] ?? "0"}` : v;
 }
-var hash, ASSET, WEAK_CIPHER_TOKEN, AEAD_SUITE, CONCRETE_SUITE, CBC_SUITE, MOZILLA_INTERMEDIATE;
+var hash, ASSET, WEAK_CIPHER_TOKEN, EXCLUDED_FAMILIES, FAMILY_TEST, AEAD_SUITE, CONCRETE_SUITE, CBC_SUITE, MOZILLA_INTERMEDIATE;
 var init_assets = __esm({
   "src/engine/assets.ts"() {
     "use strict";
-    hash = (name, q, parameterSet) => ({
-      name,
+    hash = (name2, q, parameterSet) => ({
+      name: name2,
       assetType: "algorithm",
       primitive: "hash",
       functions: ["digest"],
@@ -15469,7 +15480,41 @@ var init_assets = __esm({
       tlsGroups: { name: "TLS key exchange groups", assetType: "protocol", protocol: { type: "tls" }, primitive: "key-agree", nistQuantumLevel: 0 },
       certKey: { name: "TLS certificate key", assetType: "related-crypto-material", nistQuantumLevel: 0 }
     };
-    WEAK_CIPHER_TOKEN = /(^|[:\s,_-])(RC4|DES|3DES|DES-CBC3|EDE3|MD5|NULL|EXPORT|EXP|aNULL|eNULL|ADH|AECDH|RC2|IDEA|SEED|PSK)(?=$|[:\s,_-])/i;
+    WEAK_CIPHER_TOKEN = /(^|[:\s,_+-])(RC4|DES|3DES|DES-CBC3|EDE3|MD5|NULL|EXPORT|EXP|aNULL|eNULL|ADH|AECDH|RC2|IDEA|SEED|PSK)(?=$|[:\s,_+-])/i;
+    EXCLUDED_FAMILIES = {
+      RC4: ["RC4"],
+      "3DES": ["3DES"],
+      DES: ["DES"],
+      LOW: ["DES"],
+      NULL: ["NULL"],
+      ENULL: ["NULL"],
+      ANULL: ["anonymous"],
+      ADH: ["anonymous"],
+      AECDH: ["anonymous"],
+      EXP: ["export"],
+      EXPORT: ["export"],
+      EXPORT40: ["export"],
+      EXPORT56: ["export"],
+      MD5: ["MD5"],
+      RC2: ["RC2"],
+      IDEA: ["IDEA"],
+      SEED: ["SEED"],
+      PSK: ["PSK"]
+    };
+    FAMILY_TEST = {
+      RC4: /RC4/,
+      "3DES": /3DES|DES-CBC3|EDE3/,
+      export: /EXPORT|(^|[-_+])EXP([-_+]|$)/,
+      NULL: /NULL/,
+      // Single DES only: DES-CBC-SHA, EXP-DES-CBC-SHA, TLS_RSA_WITH_DES_CBC_SHA. Not DES-CBC3 (triple DES).
+      DES: /(?:^|[-_])DES[-_]CBC[-_]|DES40|(?:^|\+)DES(?:\+|$)/,
+      MD5: /MD5/,
+      anonymous: /ADH|AECDH|aNULL/i,
+      RC2: /RC2/,
+      IDEA: /IDEA/,
+      SEED: /SEED/,
+      PSK: /PSK/
+    };
     AEAD_SUITE = /GCM|CCM|CHACHA20|POLY1305/i;
     CONCRETE_SUITE = /^(?:tls\.)?[A-Z0-9]+(?:[-_][A-Z0-9]+)+$/i;
     CBC_SUITE = /_CBC_|(?:^|-)(?:AES(?:128|256)?|CAMELLIA(?:128|256)?|ARIA(?:128|256)?|SEED|IDEA)(?:-|$)/i;
@@ -15532,6 +15577,12 @@ function declaredNames(ctx) {
   }
   return fns.map((f) => f.name).join(" ");
 }
+function legacyTlsTier(versions) {
+  return versions.some((v) => /^ssl|^default$/i.test(v.trim())) ? "broken" : "exposed";
+}
+function rsaSizeTier(bits) {
+  return bits < 1024 ? "broken" : "exposed";
+}
 function tokenNear(ctx, offset) {
   return `${nearText(ctx.file.content, offset)}
 ${enclosingNames(ctx, offset)}`;
@@ -15578,11 +15629,11 @@ var init_util = __esm({
 // src/engine/rules/deps.ts
 import { posix } from "node:path";
 function parseLockfile(f) {
-  const name = posix.basename(f.path);
+  const name2 = posix.basename(f.path);
   const out = [];
   const add2 = (ecosystem, n, v) => n && v && out.push({ ecosystem, name: ecosystem === "pypi" ? n.toLowerCase().replace(/_/g, "-") : n, version: v, lockfile: f.path });
   try {
-    if (name === "package-lock.json" || name === "npm-shrinkwrap.json") {
+    if (name2 === "package-lock.json" || name2 === "npm-shrinkwrap.json") {
       const j = JSON.parse(f.content);
       if (j.packages) {
         for (const [k, v] of Object.entries(j.packages)) {
@@ -15598,18 +15649,18 @@ function parseLockfile(f) {
         };
         walk2(j.dependencies);
       }
-    } else if (name === "yarn.lock") {
+    } else if (name2 === "yarn.lock") {
       for (const m of all(/^"?((?:@[^@\s"/]+\/)?[^@\s",]+)@[^\n]*:\n(?:[ \t]+[^\n]*\n)*?[ \t]+version:?\s+"?([^"\s]+)"?/m, f.content)) add2("npm", m[1], m[2]);
-    } else if (name === "pnpm-lock.yaml") {
+    } else if (name2 === "pnpm-lock.yaml") {
       for (const m of all(/^\s{2}['"]?\/?((?:@[^@/\s]+\/)?[^@\s'"/]+)@(\d[^:('"\s]*)/m, f.content)) add2("npm", m[1], m[2]);
-    } else if (/^requirements[\w.-]*\.txt$/i.test(name)) {
+    } else if (/^requirements[\w.-]*\.txt$/i.test(name2)) {
       for (const m of all(/^\s*([A-Za-z0-9_.-]+)(?:\[[^\]]*\])?\s*==\s*([\w.]+)/m, f.content)) add2("pypi", m[1], m[2]);
-    } else if (name === "poetry.lock") {
+    } else if (name2 === "poetry.lock") {
       for (const m of all(/\[\[package\]\]\s*\nname\s*=\s*"([^"]+)"\s*\nversion\s*=\s*"([^"]+)"/, f.content)) add2("pypi", m[1], m[2]);
-    } else if (name === "Pipfile.lock") {
+    } else if (name2 === "Pipfile.lock") {
       const j = JSON.parse(f.content);
       for (const section of ["default", "develop"]) for (const [n, v] of Object.entries(j[section] ?? {})) if (v.version) add2("pypi", n, v.version.replace(/^==/, ""));
-    } else if (name === "go.mod") {
+    } else if (name2 === "go.mod") {
       for (const m of all(/^\s*(?:require\s+)?([\w.-]+\.[\w.-]+\/[^\s]+)\s+v(\d[^\s]*)/m, f.content)) add2("golang", m[1], m[2]);
     }
   } catch {
@@ -15624,9 +15675,9 @@ function depRules({ file, facts }) {
     for (const a of ADVISORIES) {
       if (a.ecosystem !== d.ecosystem || a.name !== d.name) continue;
       if (a.below && !versionLt(d.version, a.below)) continue;
-      const key = `${d.name}@${d.version}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
+      const key2 = `${d.name}@${d.version}`;
+      if (seen.has(key2)) continue;
+      seen.add(key2);
       const idx = file.content.indexOf(d.ecosystem === "npm" && file.path.endsWith(".json") ? `node_modules/${d.name}"` : d.name);
       out.push({
         ruleId: `dep.${d.ecosystem}.${d.name}`,
@@ -15636,7 +15687,7 @@ function depRules({ file, facts }) {
         title: `${a.title} (${d.version} installed)`,
         detail: a.detail,
         offset: Math.max(0, idx),
-        match: key,
+        match: key2,
         fix: a.below ? issue(`Upgrade ${d.name} to ${a.below} or later; dependency upgrades are left to your update tooling so lockfiles stay consistent.`) : a.tier === "quantum" ? none : issue(`Replace ${d.name}.`),
         data: { name: d.name, version: d.version, ecosystem: d.ecosystem }
       });
@@ -15676,7 +15727,7 @@ var init_deps = __esm({
 
 // src/engine/scope.ts
 function scopeOf(f) {
-  return DEFAULT_ON.includes(f.category) ? "default" : "advisory";
+  return DEFAULT_ON.includes(f.category) && !f.advisoryReason ? "default" : "advisory";
 }
 function splitScope(findings) {
   const out = { findings: [], advisory: [] };
@@ -15689,7 +15740,7 @@ var init_scope = __esm({
     "use strict";
     DEFAULT_ON = ["pq-key-exchange", "pq-inventory", "weak-cipher"];
     isAdvisory = (f) => scopeOf(f) === "advisory";
-    ADVISORY_SUMMARY = "General crypto hygiene outside the post-quantum scope. Off by default, informational only: never a pull request or issue, and never part of the grade.";
+    ADVISORY_SUMMARY = "General crypto hygiene outside the post-quantum scope. Off by default, informational only: never a pull request or issue, and never counted.";
     SCOPE_STATEMENT = "Keytate Fix covers post-quantum readiness: TLS key exchange without a hybrid ML-KEM group, the inventory of classical public-key cryptography (RSA, ECDH, ECDSA), and broken symmetric ciphers and TLS cipher suites. It is not a general crypto linter.";
   }
 });
@@ -15702,7 +15753,7 @@ var init_types = __esm({
     TIERS = ["broken", "exposed", "quantum"];
     TIER_LABEL = {
       broken: "Broken now",
-      exposed: "AI and implementation exposed",
+      exposed: "Implementation exposed",
       quantum: "Quantum exposed"
     };
     SEVERITIES = ["critical", "high", "medium", "low", "info"];
@@ -15712,8 +15763,8 @@ var init_types = __esm({
 // src/engine/cbom.ts
 import { randomUUID } from "node:crypto";
 function purl(d) {
-  const name = d.ecosystem === "npm" && d.name.startsWith("@") ? `%40${d.name.slice(1)}` : d.name;
-  return `pkg:${PURL_TYPE[d.ecosystem]}/${name}@${d.ecosystem === "golang" ? "v" : ""}${d.version}`;
+  const name2 = d.ecosystem === "npm" && d.name.startsWith("@") ? `%40${d.name.slice(1)}` : d.name;
+  return `pkg:${PURL_TYPE[d.ecosystem]}/${name2}@${d.ecosystem === "golang" ? "v" : ""}${d.version}`;
 }
 function cryptoProperties(a) {
   if (a.assetType === "protocol") {
@@ -15747,10 +15798,10 @@ function byAssetName(findings) {
   const byAsset = /* @__PURE__ */ new Map();
   for (const f of findings) {
     if (!f.asset) continue;
-    const key = f.asset.name;
-    const entry = byAsset.get(key) ?? { asset: f.asset, findings: [] };
+    const key2 = f.asset.name;
+    const entry = byAsset.get(key2) ?? { asset: f.asset, findings: [] };
     entry.findings.push(f);
-    byAsset.set(key, entry);
+    byAsset.set(key2, entry);
   }
   return [...byAsset.values()];
 }
@@ -15765,7 +15816,7 @@ function buildCbom(opts) {
       name: asset.name,
       cryptoProperties: cryptoProperties(asset),
       evidence: {
-        occurrences: findings.map((f) => ({ location: f.file, line: f.line, additionalContext: f.ruleId }))
+        occurrences: findings.flatMap((f) => [{ location: f.file, line: f.line, additionalContext: f.ruleId }, ...(f.locations ?? []).map((l) => ({ location: l.file, line: l.line, additionalContext: `${f.ruleId} (copy of ${f.file}, counted once)` }))])
       },
       properties: [
         { name: "keytate:tier", value: worst2 },
@@ -15795,12 +15846,12 @@ function buildCbom(opts) {
     name: asset.name,
     cryptoProperties: cryptoProperties(asset),
     evidence: {
-      occurrences: findings.map((f) => ({ location: f.file, line: f.line, additionalContext: `${f.ruleId} (advisory)` }))
+      occurrences: findings.flatMap((f) => [{ location: f.file, line: f.line, additionalContext: `${f.ruleId} (advisory)` }, ...(f.locations ?? []).map((l) => ({ location: l.file, line: l.line, additionalContext: `${f.ruleId} (advisory, copy of ${f.file})` }))])
     },
     properties: [
       { name: "keytate:scope", value: "advisory" },
       { name: "keytate:display", value: "collapsed" },
-      { name: "keytate:counts-toward-grade", value: "false" },
+      { name: "keytate:counted", value: "false" },
       ...[...new Set(findings.map((f) => f.category))].map((c) => ({ name: "keytate:advisory-category", value: c }))
     ]
   }));
@@ -15827,7 +15878,7 @@ function buildCbom(opts) {
       component: { type: "application", "bom-ref": rootRef, name: opts.repo, version: opts.commit.slice(0, 12) },
       properties: [
         { name: "keytate:scope-statement", value: SCOPE_STATEMENT },
-        { name: "keytate:advisory", value: opts.advisory ? `on: ${ADVISORY_SUMMARY}` : "off" }
+        { name: "keytate:advisory", value: opts.advisoryOn ?? Boolean(opts.advisory) ? `on: ${ADVISORY_SUMMARY}` : "off" }
       ]
     },
     components: [...cryptoComponents, ...libraryComponents, ...nonProductionComponents, ...advisoryComponents],
@@ -15883,6 +15934,444 @@ var init_cbom = __esm({
     ]);
     slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     PURL_TYPE = { npm: "npm", pypi: "pypi", golang: "golang" };
+  }
+});
+
+// src/engine/graded-rules.json
+var graded_rules_default;
+var init_graded_rules = __esm({
+  "src/engine/graded-rules.json"() {
+    graded_rules_default = {
+      generated: "2026-12-25",
+      source: "scripts/eval-real-world/results/rule-verdicts-2026-12-25.json",
+      gate: {
+        minFindings: 10,
+        minPrecision: 0.95,
+        views: [
+          "A",
+          "B"
+        ]
+      },
+      fixPrGate: {
+        minFindings: 10,
+        minPrecision: 0.9,
+        minFixPrs: 10,
+        minFixRate: 0.95
+      },
+      rules: {
+        "apache.tls-no-hybrid-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: "pq-key-exchange:apache",
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 2,
+            correct: 1,
+            precision: 0.5
+          },
+          A: {
+            findings: 2,
+            correct: 1
+          },
+          B: {
+            findings: 2,
+            correct: 1
+          }
+        },
+        "caddy.tls-no-hybrid-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: "pq-key-exchange:caddy",
+          fixMeasured: {
+            prs: 3,
+            ok: 3
+          },
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 2,
+            correct: 1,
+            precision: 0.5
+          },
+          A: {
+            findings: 2,
+            correct: 1
+          },
+          B: {
+            findings: 2,
+            correct: 1
+          }
+        },
+        "docker.go-no-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 58,
+            correct: 31,
+            precision: 0.534
+          },
+          A: {
+            findings: 58,
+            correct: 31
+          },
+          B: {
+            findings: 44,
+            correct: 31
+          }
+        },
+        "docker.node-no-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 45,
+            correct: 34,
+            precision: 0.756
+          },
+          A: {
+            findings: 45,
+            correct: 34
+          },
+          B: {
+            findings: 40,
+            correct: 34
+          }
+        },
+        "go.legacy-cipher": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 11,
+            correct: 0,
+            precision: 0
+          },
+          A: {
+            findings: 11,
+            correct: 0
+          },
+          B: {
+            findings: 3,
+            correct: 0
+          }
+        },
+        "go.runtime-no-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 9,
+            correct: 9,
+            precision: 1
+          },
+          A: {
+            findings: 9,
+            correct: 9
+          },
+          B: {
+            findings: 9,
+            correct: 9
+          }
+        },
+        "go.tls-no-hybrid-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: "pq-key-exchange:go",
+          fixMeasured: {
+            prs: 10,
+            ok: 10
+          },
+          fixMeasuredSafe: true,
+          fixPr: false,
+          lowest: {
+            findings: 57,
+            correct: 45,
+            precision: 0.789
+          },
+          A: {
+            findings: 57,
+            correct: 45
+          },
+          B: {
+            findings: 50,
+            correct: 44
+          }
+        },
+        "go.tls-weak-ciphers": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 1,
+            correct: 1,
+            precision: 1
+          },
+          A: {
+            findings: 1,
+            correct: 1
+          },
+          B: {
+            findings: 1,
+            correct: 1
+          }
+        },
+        "js.aes-ecb": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 6,
+            correct: 0,
+            precision: 0
+          },
+          A: {
+            findings: 6,
+            correct: 0
+          }
+        },
+        "js.create-cipher": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 8,
+            correct: 8,
+            precision: 1
+          },
+          A: {
+            findings: 8,
+            correct: 8
+          },
+          B: {
+            findings: 8,
+            correct: 8
+          }
+        },
+        "js.runtime-no-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 45,
+            correct: 40,
+            precision: 0.889
+          },
+          A: {
+            findings: 45,
+            correct: 40
+          },
+          B: {
+            findings: 45,
+            correct: 40
+          }
+        },
+        "js.tls-no-hybrid-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: "pq-key-exchange:js",
+          fixMeasured: {
+            prs: 1,
+            ok: 1
+          },
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 5,
+            correct: 0,
+            precision: 0
+          },
+          A: {
+            findings: 6,
+            correct: 1
+          },
+          B: {
+            findings: 5,
+            correct: 0
+          }
+        },
+        "nginx.tls-ciphers": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 2,
+            correct: 1,
+            precision: 0.5
+          },
+          A: {
+            findings: 2,
+            correct: 1
+          },
+          B: {
+            findings: 2,
+            correct: 1
+          }
+        },
+        "nginx.tls-no-hybrid-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: "pq-key-exchange:nginx",
+          fixMeasured: {
+            prs: 2,
+            ok: 2
+          },
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 34,
+            correct: 16,
+            precision: 0.471
+          },
+          A: {
+            findings: 34,
+            correct: 16
+          },
+          B: {
+            findings: 18,
+            correct: 16
+          }
+        },
+        "py.aes-ecb": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 1,
+            correct: 0,
+            precision: 0
+          },
+          A: {
+            findings: 1,
+            correct: 0
+          },
+          B: {
+            findings: 1,
+            correct: 0
+          }
+        },
+        "py.tls-no-hybrid-pq": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: "pq-key-exchange:python",
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 3,
+            correct: 0,
+            precision: 0
+          },
+          A: {
+            findings: 3,
+            correct: 0
+          }
+        },
+        "py.tls-weak-ciphers": {
+          graded: false,
+          fixPrRuleBar: false,
+          fix: null,
+          fixMeasured: null,
+          fixMeasuredSafe: false,
+          fixPr: false,
+          lowest: {
+            findings: 2,
+            correct: 2,
+            precision: 1
+          },
+          A: {
+            findings: 2,
+            correct: 2
+          },
+          B: {
+            findings: 2,
+            correct: 2
+          }
+        }
+      },
+      graded: [],
+      fixPrRuleBar: [],
+      fixPr: []
+    };
+  }
+});
+
+// src/engine/rule-gate.ts
+function ruleEvidence(ruleId) {
+  return graded_rules_default.rules[ruleId]?.lowest ?? null;
+}
+function belowGradeLine(ruleId, fix) {
+  const e = ruleEvidence(ruleId);
+  if (!e) return null;
+  return `\`${ruleId}\` found this. That rule was right on ${pct(e.precision)}% of the findings checked by AI reviewers (${e.correct} of ${e.findings}), below the ${pct(RULE_GATE.minPrecision)}% bar for issues and the pull request check, so this finding gets no issue and never fails the check.${fix ? ` This kind of fix passed ${fix.ok} of ${fix.prs} measured pull requests on real repos.` : ""}`;
+}
+function ruleAccuracy(ruleId) {
+  const e = ruleEvidence(ruleId);
+  if (!e || e.findings < RULE_GATE.minFindings) return { measured: false, text: "Not yet measured" };
+  const percent = pct(e.correct / e.findings);
+  return { measured: true, correct: e.correct, findings: e.findings, percent, text: `Right ${e.correct} of ${e.findings} times in our tests (${percent}%)` };
+}
+var PROVEN_RULES, FIX_BAR_RULES, FIX_PR_RULES, RULE_GATE, FIX_PR_GATE, RULE_FIX, allRulesForTests, isProvenRule, clearsFixBar, GATED, ruleGateApplies, pct, UNPROVEN_REASON, PROVEN_RULES_LINE, FIX_PR_LINE;
+var init_rule_gate = __esm({
+  "src/engine/rule-gate.ts"() {
+    "use strict";
+    init_graded_rules();
+    PROVEN_RULES = new Set(graded_rules_default.graded);
+    FIX_BAR_RULES = new Set(graded_rules_default.fixPrRuleBar);
+    FIX_PR_RULES = new Set(graded_rules_default.fixPr);
+    RULE_GATE = graded_rules_default.gate;
+    FIX_PR_GATE = graded_rules_default.fixPrGate;
+    RULE_FIX = {
+      "go.tls-no-hybrid-pq": "pq-key-exchange:go",
+      "nginx.tls-no-hybrid-pq": "pq-key-exchange:nginx",
+      "apache.tls-no-hybrid-pq": "pq-key-exchange:apache",
+      "caddy.tls-no-hybrid-pq": "pq-key-exchange:caddy",
+      "caddy.json-tls-no-hybrid-pq": "pq-key-exchange:caddy",
+      "js.tls-no-hybrid-pq": "pq-key-exchange:js",
+      "py.tls-no-hybrid-pq": "pq-key-exchange:python",
+      "java.tls-no-hybrid-pq": "pq-key-exchange:java"
+    };
+    allRulesForTests = () => !!process.env.NODE_TEST_CONTEXT && process.env.KEYTATE_TEST_ALL_RULES === "1";
+    isProvenRule = (ruleId) => allRulesForTests() || PROVEN_RULES.has(ruleId);
+    clearsFixBar = (ruleId, rules = FIX_BAR_RULES) => rules.has(ruleId);
+    GATED = ["pq-key-exchange", "weak-cipher"];
+    ruleGateApplies = (category) => GATED.includes(category);
+    pct = (x) => Math.round(x * 100);
+    UNPROVEN_REASON = `this rule is not proven yet: its findings open issues and fail the pull request check only once it is right on ${pct(RULE_GATE.minPrecision)}% or more of at least ${RULE_GATE.minFindings} findings checked by AI reviewers in real repos`;
+    PROVEN_RULES_LINE = `Each finding shows how often its rule was right in our tests, on findings in real repos that AI reviewers checked against the code, with a blind second pass. A rule with fewer than ${RULE_GATE.minFindings} checked findings says Not yet measured. A rule's findings open issues and can fail the pull request check only once it is right on ${pct(RULE_GATE.minPrecision)}% or more of at least ${RULE_GATE.minFindings}.`;
+    FIX_PR_LINE = `A fix pull request needs two things: the rule that found the problem was right on ${pct(FIX_PR_GATE.minPrecision)}% or more of at least ${FIX_PR_GATE.minFindings} findings checked by AI reviewers in real repos, and the fix itself checks out. Before it opens, Keytate Fix checks the patched code with the real tools (go build and go vet, nginx -t, caddy validate, node --check), and a patch that fails never opens. When a patch cannot be checked, that kind of fix must have passed at least ${FIX_PR_GATE.minFixPrs} measured pull requests on real repos at ${pct(FIX_PR_GATE.minFixRate)}% or better. A finding from a rule below ${pct(RULE_GATE.minPrecision)}% never becomes an issue or fails the pull request check, even when it gets a fix pull request.`;
   }
 });
 
@@ -15980,9 +16469,13 @@ function goPqGroupFor(inner) {
   const items = inner.split(",").map((s) => s.trim()).filter(Boolean);
   return items.length > 0 && items.every((i) => /^tls\.CurveP(?:256|384|521)$/.test(i)) ? "SecP256r1MLKEM768" : "X25519MLKEM768";
 }
-function opensslPqGroupFor(list) {
-  const items = list.split(/[:/]/).map((s) => s.trim().replace(/^[?*]+/, "")).filter(Boolean);
+function opensslPqGroupFor(list2) {
+  const items = list2.split(/[:/]/).map((s) => s.trim().replace(/^[?*]+/, "")).filter(Boolean);
   return items.length > 0 && items.every((i) => OPENSSL_NIST.test(i)) ? "SecP256r1MLKEM768" : "X25519MLKEM768";
+}
+function hybridGroupsFor(nistOnly, fips) {
+  if (!nistOnly) return ["X25519MLKEM768"];
+  return fips ? ["SecP256r1MLKEM768"] : ["X25519MLKEM768", "SecP256r1MLKEM768"];
 }
 function nodeSupportsPq(v) {
   const major = Math.floor(v / 1e3);
@@ -16043,7 +16536,7 @@ function pqRuntime(lang, facts, path, opts = {}) {
       const one = lang === "nginx" ? facts.nginxImage : facts.apacheImage;
       const all2 = (lang === "nginx" ? facts.nginxImages : facts.apacheImages) ?? (one ? [{ dir: "", tag: one }] : []);
       const built = ((lang === "nginx" ? facts.nginxBuiltDirs : facts.apacheBuiltDirs) ?? []).filter((d) => relatedDir(d, path));
-      if (built.length) return { ok: false, declared: `${built[0] || "the repo root"} builds ${img} itself, so no image tag says which OpenSSL it links`, need: PQ_RUNTIME_NEED.openssl };
+      if (built.length) return { ok: false, declared: `${built[0] || "the repo root"} builds ${img} itself, so no image tag says which OpenSSL it links`, need: PQ_RUNTIME_NEED.openssl, undeclared: true };
       const tags = [...new Set(all2.filter((i) => relatedDir(i.dir, path)).map((i) => i.tag))];
       const has35 = (t) => lang === "nginx" ? nginxTagHasOpenssl35(t) : imageHasOpenssl35(t);
       const old = tags.find((t) => !has35(t));
@@ -16086,7 +16579,7 @@ function withPqPath(f) {
   const { path, standard } = pqPath(use, f.language, f.asset?.name);
   return { ...f, data: { ...f.data ?? {}, pqUse: use, pqPath: path, pqStandard: standard }, fix: { kind: "issue", reason: path } };
 }
-var PQ_GROUP, GO_PQ_GROUPS, OPENSSL_NIST, nodeLabel, PQ_RUNTIME_NEED, USE_LABEL, LIB, pqUseLabel;
+var PQ_GROUP, GO_PQ_GROUPS, OPENSSL_NIST, NOTE_NIST_BOTH, noteFips, nodeLabel, PQ_RUNTIME_NEED, runtimeState, USE_LABEL, LIB, pqUseLabel;
 var init_pq = __esm({
   "src/engine/pq.ts"() {
     "use strict";
@@ -16094,6 +16587,8 @@ var init_pq = __esm({
     PQ_GROUP = "X25519MLKEM768";
     GO_PQ_GROUPS = { X25519MLKEM768: 24, SecP256r1MLKEM768: 26 };
     OPENSSL_NIST = /^(?:prime256v1|secp256r1|secp384r1|secp521r1|P-256|P-384|P-521)$/i;
+    NOTE_NIST_BOTH = "The list held only NIST curves. X25519MLKEM768 goes first because it is the hybrid browsers and OpenSSL clients offer by default; SecP256r1MLKEM768 (P-256 + ML-KEM-768) follows for clients that offer only NIST groups. Every existing curve stays, in order, for clients without post-quantum support.";
+    noteFips = (evidence2) => `This repo requires FIPS (${evidence2}), so the list stays NIST-only and gets the P-256 hybrid, SecP256r1MLKEM768, alone. Browsers offer only X25519MLKEM768, so browser traffic stays classical until the FIPS policy allows X25519MLKEM768; clients that offer SecP256r1MLKEM768 (Go 1.26+, OpenSSL 3.5+ when asked) get the hybrid now.`;
     nodeLabel = (v) => v % 1e3 === 999 ? `${Math.floor(v / 1e3)} (latest)` : `${Math.floor(v / 1e3)}.${v % 1e3}`;
     PQ_RUNTIME_NEED = {
       go: "Go 1.24 or later (go.mod `go 1.24`)",
@@ -16103,6 +16598,7 @@ var init_pq = __esm({
       caddy: "Caddy 2.10 or later (pin the caddy image to 2.10+)",
       openssl: "a server built against OpenSSL 3.5 or later; pin an image on Debian 13 (trixie) or Alpine 3.22+ so the repo declares it"
     };
+    runtimeState = (rt, fips) => fips ? "person" : rt.ok ? "ok" : rt.declared && !rt.undeclared ? "old" : "unknown";
     USE_LABEL = {
       "key-exchange": "Key exchange",
       "key-transport": "Key transport / encryption",
@@ -16172,8 +16668,8 @@ function collectFacts(files, facts) {
   const javaV = out.javaMajorByDir;
   for (const f of facts) {
     const dir = dirOf(f.path);
-    const name = posix2.basename(f.path);
-    if (name === "package.json") {
+    const name2 = posix2.basename(f.path);
+    if (name2 === "package.json") {
       try {
         const pkg = JSON.parse(f.content);
         if (pkg.devDependencies?.prettier || pkg.dependencies?.prettier) (out.prettierByDir ??= {})[dir] = pkg.prettier && typeof pkg.prettier === "object" ? JSON.stringify(pkg.prettier) : typeof pkg.prettier === "string" ? "unresolved" : "{}";
@@ -16183,13 +16679,15 @@ function collectFacts(files, facts) {
         if (pkg.engines?.node) setMin(nodeV, dir, nodeVersionFrom(pkg.engines.node, "range"));
       } catch {
       }
-    } else if (name === ".nvmrc" || name === ".node-version") {
+    } else if (name2.endsWith(".sh")) {
+      if (/\bapk\s+(?:--?[\w-]+(?:=\S+)?\s+)*add\b[^\n;&|]*?\s(?:go|go=\S+)(?=\s|$)/m.test(f.content)) (out.apkGoScripts ??= []).push(f.path);
+    } else if (name2 === ".nvmrc" || name2 === ".node-version") {
       setMin(out.nodeMajorByDir, dir, nodeMajorFromRange(f.content.trim().replace(/^v/, "")));
       setMin(nodeV, dir, nodeVersionFrom(f.content, "pin"));
-    } else if (name.endsWith(".csproj")) {
+    } else if (name2.endsWith(".csproj")) {
       const tfm = f.content.match(/<TargetFrameworks?>\s*([^<]+)<\/TargetFrameworks?>/);
       for (const t of tfm?.[1].split(";").map((x) => x.trim()).filter(Boolean) ?? []) setMin(out.dotnetByDir, dir, dotnetMajor(t));
-    } else if (/^(docker-)?compose([.-][\w.-]+)?\.ya?ml$/.test(name)) {
+    } else if (/^(docker-)?compose([.-][\w.-]+)?\.ya?ml$/.test(name2)) {
       if (/^\s*image:\s*["']?(?:(?:docker\.io|index\.docker\.io|registry-1\.docker\.io)\/)?(?:library\/)?caddy["']?\s*$/m.test(f.content)) out.caddyFloatingTag ??= "latest";
       for (const m of f.content.matchAll(/^\s*image:\s*["']?((?:[\w.-]+(?::\d+)?\/)*([\w.-]+)):([\w.-]+)/gm)) {
         const [ref, img, tag] = [m[1], m[2], m[3]];
@@ -16204,9 +16702,9 @@ function collectFacts(files, facts) {
           (out.apacheImages ??= []).push({ dir, tag });
         }
       }
-    } else if (name === "pom.xml" || name === "build.gradle" || name === "build.gradle.kts") {
+    } else if (name2 === "pom.xml" || name2 === "build.gradle" || name2 === "build.gradle.kts") {
       setMin(javaV, dir, javaVersionFromBuild(f.content));
-    } else if (name === "go.mod") {
+    } else if (name2 === "go.mod") {
       const mod = f.content.match(/^module\s+"?([^\s"]+)"?/m);
       if (mod) (out.goModuleByDir ??= {})[dir] = mod[1];
       const go = f.content.match(/^go\s+1\.(\d+)/m);
@@ -16226,7 +16724,7 @@ function collectFacts(files, facts) {
         out.nginxImage = m[2];
         (out.nginxImages ??= []).push({ dir, tag: m[2] });
       }
-      const pkg = (name) => new RegExp(`(?:apt-get|apt|apk|dnf|yum|microdnf)\\s+(?:-\\S+\\s+)*(?:install|add)\\b[^\\n]*(?:\\\\\\n[^\\n]*)*\\b(?:${name})\\b(?!-)`).test(f.content);
+      const pkg = (name2) => new RegExp(`(?:apt-get|apt|apk|dnf|yum|microdnf)\\s+(?:-\\S+\\s+)*(?:install|add)\\b[^\\n]*(?:\\\\\\n[^\\n]*)*\\b(?:${name2})\\b(?!-)`).test(f.content);
       const base = [...f.content.matchAll(/^\s*FROM\s+(?:--platform=\S+\s+)?((?:\S+\/)?[\w.-]+)(?::([\w.-]+))?/gim)].map((m) => ({ ref: m[1], tag: m[2] ?? "latest" }));
       const distroTag = base.map((b) => /(?:^|\/)alpine$/.test(b.ref) && /^\d+\.\d+/.test(b.tag) ? `alpine${b.tag.match(/^\d+\.\d+/)[0]}` : /(?:^|\/)debian$/.test(b.ref) && /trixie|forky/.test(b.tag) ? "trixie" : null).find((t) => t && imageHasOpenssl35(t));
       for (const [kind, srcRe, names] of [["nginx", /nginx-\d[\w.]*\.tar\.gz/, "nginx"], ["httpd", /httpd-\d[\w.]*\.tar\.(?:gz|bz2)/, "apache2|httpd"]]) {
@@ -16260,13 +16758,30 @@ function collectFacts(files, facts) {
     }
   }
   for (const k of ["js", "python", "go"]) out.jwtAlgs[k] = [...new Set(out.jwtAlgs[k])];
+  out.fips = fipsEvidence([...files, ...facts]);
   return out;
 }
 function singleJwtAlg(facts, lang) {
   const algs = facts.jwtAlgs[lang];
   return algs.length === 1 ? algs[0] : null;
 }
-var nodeVersionCode, dirOf, setMin, CADDY_IMAGE, caddyFloating, JDK_IMAGE, OFFICIAL_IMAGE, officialImage;
+function fipsEvidence(files) {
+  return fipsMatch(files, FIPS_SIGNALS.slice(0, -1)) ?? fipsMatch(files, FIPS_SIGNALS.slice(-1));
+}
+function fipsMatch(files, set) {
+  for (const f of [...files].sort((a, b) => a.path.localeCompare(b.path))) {
+    const signals = set.filter((s) => s.file.test(f.path));
+    if (!signals.length) continue;
+    const lines7 = f.content.split("\n");
+    for (let i = 0; i < lines7.length; i++) {
+      const l = lines7[i];
+      if (/^\s*(#|\/\/|;)/.test(l)) continue;
+      if (signals.some((s) => s.line.test(l))) return `${f.path}:${i + 1}: ${l.trim().slice(0, 120)}`;
+    }
+  }
+  return null;
+}
+var nodeVersionCode, dirOf, setMin, CADDY_IMAGE, caddyFloating, JDK_IMAGE, OFFICIAL_IMAGE, officialImage, FIPS_SIGNALS;
 var init_facts = __esm({
   "src/engine/facts.ts"() {
     "use strict";
@@ -16290,6 +16805,17 @@ var init_facts = __esm({
       httpd: /^(?:(?:docker\.io|index\.docker\.io|registry-1\.docker\.io)\/)?(?:library\/)?httpd$/i
     };
     officialImage = (kind, ref) => OFFICIAL_IMAGE[kind].test(ref);
+    FIPS_SIGNALS = [
+      // Go's FIPS 140-3 mode and BoringCrypto, wherever a build or run sets them.
+      { file: /(^|\/)(Dockerfile[\w.-]*|[\w.-]*\.Dockerfile|(GNU)?[Mm]akefile(\.[\w-]+)?|[\w.-]+\.(mk|sh|env|ya?ml|toml)|\.env[\w.-]*|go\.mod)$/, line: /\bGOFIPS140\s*[=:]\s*["']?(?!off\b)[\w.-]+|GODEBUG\s*[=:][^\n]*\bfips140=(?:on|only)\b|GOEXPERIMENT\s*[=:][^\n]*\bboringcrypto\b|-tags[= ]["']?[^\n]*\bboringcrypto\b|\b\w+\s*:?=\s*["']?boringcrypto\b/ },
+      { file: /(^|\/)go\.mod$/, line: /^\s*godebug\s+(?:\(\s*)?fips140\s*=\s*(?:on|only)\b/ },
+      { file: /\.go$/, line: /"crypto\/tls\/fipsonly"/ },
+      // OpenSSL's FIPS provider, and Apache's FIPS mode.
+      { file: /\.cnf$|openssl[\w.-]*\.conf$/i, line: /^\s*\.include\s+[^\n]*fipsmodule\.cnf|^\s*fips\s*=\s*\w+/i },
+      { file: /\.(conf|conf\.template|tmpl|j2)$/, line: /^\s*SSLFIPS\s+on\b/i },
+      // "fips" in build and TLS server config: Dockerfiles, Makefiles, compose files, nginx, Apache and Caddy configs.
+      { file: /(^|\/)(Dockerfile[\w.-]*|[\w.-]*\.Dockerfile|(GNU)?[Mm]akefile(\.[\w-]+)?|[\w.-]+\.mk|(docker-)?compose[\w.-]*\.ya?ml)$|\.(conf|conf\.template|tmpl|j2)$|(^|\/)Caddyfile[\w.-]*$/, line: /\bfips\b/i }
+    ];
   }
 });
 
@@ -16338,9 +16864,9 @@ function quotedCode(file, offset, match) {
 function runsLater(code2, content, start) {
   const before = code2.slice(Math.max(0, start - 4e3), start);
   const decls = [...before.matchAll(/\b(?:const|let|var|final|static|readonly)\s+(?:[\w$<>[\],\s]+\s+)?([A-Za-z_$][\w$]*)\s*(?::[^=;\n]+)?=(?!=)|^\s*([A-Za-z_$][\w$]*)\s*:?=(?!=)/gm)];
-  const name = decls.at(-1)?.[1] ?? decls.at(-1)?.[2];
-  if (!name) return false;
-  const n = name.replace(/\$/g, "\\$");
+  const name2 = decls.at(-1)?.[1] ?? decls.at(-1)?.[2];
+  if (!name2) return false;
+  const n = name2.replace(/\$/g, "\\$");
   return new RegExp(`['"](?:-e|--eval|-p|--print|-c)['"]\\s*,\\s*${n}\\b|\\b(?:eval|Function|runInNewContext|runInThisContext|runInContext|compileFunction|execScript|exec|execSync|execFile|execFileSync|spawn|spawnSync|Command|system|popen)\\s*\\(\\s*${n}\\b`).test(content);
 }
 function debugOnlySpans(file) {
@@ -16370,6 +16896,22 @@ function suppressionReason(line) {
   const words = after.split(/\s+/).filter((w) => /[a-z]{2,}/i.test(w));
   return words.length >= 2 ? after.slice(0, 160) : null;
 }
+function ignoreReason(line) {
+  const m = IGNORE.exec(line);
+  if (!m) return null;
+  const reason = m[1].replace(/^[-:,.\s]+/, "").trim();
+  return /[a-z]{2,}/i.test(reason) ? reason.slice(0, 200) : null;
+}
+function ignoreAt(content, line) {
+  const lines7 = content.split("\n");
+  const here = ignoreReason(lines7[line - 1] ?? "");
+  if (here) return here;
+  const above = lines7[line - 2] ?? "";
+  return COMMENT_ONLY.test(above) ? ignoreReason(above) : null;
+}
+function readmeSaysTests(text) {
+  return /\b(?:for use in tests|(?:only|solely) (?:used )?(?:in|for) (?:tests|testing)|used (?:only )?in tests|test[- ]only|for testing only|testing purposes only|only for testing|for (?:unit |integration )?tests only)\b/i.test(text);
+}
 function suppressionAt(content, line) {
   const lines7 = content.split("\n");
   const here = suppressionReason(lines7[line - 1] ?? "");
@@ -16392,7 +16934,7 @@ function jsImports(f, paths) {
 function pyImports(f, paths, roots) {
   const out = [];
   const dir = posix3.dirname(f.path);
-  const resolve3 = (mod, from) => {
+  const resolve4 = (mod, from) => {
     for (const root of from ? [from] : roots) {
       const base = posix3.join(root, mod.replace(/\./g, "/"));
       for (const p of [`${base}.py`, `${base}/__init__.py`]) if (paths.has(p)) return p;
@@ -16401,7 +16943,7 @@ function pyImports(f, paths, roots) {
   };
   for (const m of f.content.matchAll(/^\s*from\s+(\.*)([\w.]*)\s+import\s+([\w, ()*]+)|^\s*import\s+([\w.]+)/gm)) {
     if (m[4]) {
-      const p = resolve3(m[4], "");
+      const p = resolve4(m[4], "");
       if (p) out.push(p);
       continue;
     }
@@ -16412,10 +16954,10 @@ function pyImports(f, paths, roots) {
       for (let i = 1; i < dots; i++) from = posix3.dirname(from);
     }
     const mod = m[2];
-    const pkg = mod ? resolve3(mod, from) : null;
+    const pkg = mod ? resolve4(mod, from) : null;
     if (pkg) out.push(pkg);
-    for (const name of m[3].replace(/[()]/g, "").split(",").map((s) => s.trim().split(/\s+/)[0]).filter(Boolean)) {
-      const p = resolve3(mod ? `${mod}.${name}` : name, from);
+    for (const name2 of m[3].replace(/[()]/g, "").split(",").map((s) => s.trim().split(/\s+/)[0]).filter(Boolean)) {
+      const p = resolve4(mod ? `${mod}.${name2}` : name2, from);
       if (p) out.push(p);
     }
   }
@@ -16470,16 +17012,16 @@ function devOnlyFiles(all2, packages) {
     const code2 = f.content;
     for (const m of code2.matchAll(/^\s*import\s+(type\s+)?(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]|\brequire\s*\(\s*['"]([^'"]+)['"]\s*\)|\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/gm)) {
       if (m[1]) continue;
-      const name = packageOf(m[2] ?? m[3] ?? m[4] ?? "");
-      if (name && dev.has(name)) {
-        out.set(f.path, `development tooling (imports ${name}, a devDependency)`);
+      const name2 = packageOf(m[2] ?? m[3] ?? m[4] ?? "");
+      if (name2 && dev.has(name2)) {
+        out.set(f.path, `development tooling (imports ${name2}, a devDependency)`);
         break;
       }
     }
   }
   return out;
 }
-function testOnlyFiles(all2, nonProd, goModules, isPublic = () => false) {
+function importGraph(all2, goModules) {
   const paths = new Set(all2.map((f) => f.path));
   const importers = /* @__PURE__ */ new Map();
   const add2 = (to, from) => {
@@ -16507,6 +17049,9 @@ function testOnlyFiles(all2, nonProd, goModules, isPublic = () => false) {
       }
     }
   }
+  return importers;
+}
+function testOnlyFiles(all2, nonProd, goModules, isPublic = () => false, importers = importGraph(all2, goModules)) {
   const prodText = all2.filter((f) => !nonProd.has(f.path) && (f.language === "js" || f.language === "python")).map((f) => f.content).join("\n");
   const named = /* @__PURE__ */ new Map();
   const namedInProduction = (f) => {
@@ -16560,6 +17105,7 @@ function splitNonProduction(findings, files, fileReason) {
   const spans = /* @__PURE__ */ new Map();
   const production = [];
   const nonProduction = [];
+  const ignored = [];
   for (const f of findings) {
     if (f.nonProduction) {
       nonProduction.push(f);
@@ -16572,13 +17118,18 @@ function splitNonProduction(findings, files, fileReason) {
     }
     const src2 = byPath.get(f.file);
     if (src2 && f.language !== "lockfile") {
+      const ignore = ignoreAt(src2.content, f.line);
+      if (ignore) {
+        ignored.push({ ...f, ignored: ignore });
+        continue;
+      }
       if (!spans.has(f.file)) spans.set(f.file, debugOnlySpans(src2));
       const lineStart2 = src2.content.split("\n").slice(0, f.line - 1).join("\n").length;
       if (spans.get(f.file).some(([a, b]) => lineStart2 >= a && lineStart2 < b)) {
         nonProduction.push({ ...f, nonProduction: "debug-only (#if DEBUG)" });
         continue;
       }
-      const why = suppressionAt(src2.content, f.line);
+      const why = f.category.startsWith("pq-") ? null : suppressionAt(src2.content, f.line);
       if (why) {
         nonProduction.push({ ...f, nonProduction: `suppressed with a reason: ${why}` });
         continue;
@@ -16586,9 +17137,9 @@ function splitNonProduction(findings, files, fileReason) {
     }
     production.push(f);
   }
-  return { production, nonProduction };
+  return { production, nonProduction, ignored };
 }
-var NON_PROD_DIR, NON_PROD_FILE, CODE_LANGS, CODE_SYNTAX, spanCache, DIRECTIVE, JS_EXT, RUNTIME_PROVIDED, NODE_BUILTINS, QUOTE, WORD;
+var NON_PROD_DIR, NON_PROD_FILE, CODE_LANGS, CODE_SYNTAX, spanCache, DIRECTIVE, IGNORE, COMMENT_ONLY, JS_EXT, RUNTIME_PROVIDED, NODE_BUILTINS, QUOTE, WORD;
 var init_production = __esm({
   "src/engine/production.ts"() {
     "use strict";
@@ -16619,8 +17170,10 @@ var init_production = __esm({
     CODE_SYNTAX = /[A-Za-z_$][\w$]*\s*(?:\(|=(?![=>])|:\s*[\'"`[{(]|:\s+\S)|[A-Za-z_$][\w$]*\.[A-Za-z_$]/;
     spanCache = null;
     DIRECTIVE = /(?:\/\/|#|\/\*|--|<!--)\s*(?:nolint(?::[\w,-]+)?|#?\s*nosec(?:\s+[A-Z]\d+(?:\s*,\s*[A-Z]\d+)*)?|eslint-disable(?:-next-line|-line)?(?:\s+[@\w/,\s-]+?)?(?=\s+--|\s*$|\s*\*\/)|noqa(?::\s*[A-Z]+\d+(?:\s*,\s*[A-Z]+\d+)*)?|NOSONAR|nosemgrep(?::\s*[\w.,-]+)?|lgtm(?:\s*\[[^\]]*\])?|codeql\[[^\]]*\]|pragma:\s*allowlist\s+secret|#?pragma\s+warning\s+disable\s+[\w,\s]+?(?=\s*\/\/))/i;
+    IGNORE = /(?:\/\/|#|;|--|\/\*|<!--)\s*keytate:ignore\b[\s:]*(.*?)\s*(?:\*\/|-->)?\s*$/i;
+    COMMENT_ONLY = /^\s*(?:\/\/|#|;|--|\/\*|<!--|\*)/;
     JS_EXT = ["", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts", "/index.ts", "/index.tsx", "/index.js", "/index.mjs"];
-    RUNTIME_PROVIDED = (name) => name === "electron" || name.startsWith("@electron/");
+    RUNTIME_PROVIDED = (name2) => name2 === "electron" || name2.startsWith("@electron/");
     NODE_BUILTINS = new Set(builtinModules.flatMap((m) => [m, m.split("/")[0]]));
     QUOTE = /* @__PURE__ */ new Set(["'", '"', "`"]);
     WORD = /\w/;
@@ -16631,8 +17184,8 @@ var init_production = __esm({
 import { lstat, readdir, readFile } from "node:fs/promises";
 import { basename, join, relative, sep } from "node:path";
 function isTestPath(path) {
-  return /(^|\/)(tests?|__tests__|spec|e2e|cypress|testing|testutils?|testhelpers?)\//i.test(path) || // Go test-helper packages are named <pkg>test (httptest, arvadostest).
-  /(^|\/)[a-z0-9]+(?<!con|la|at|pro|grea|lea|small|large|bigg)test\/[^/]+\.go$/.test(path) || /\.cy\.[cm]?[jt]sx?$/.test(path) || /(^|\/)[\w-]*[-_](tests?|testing)\//i.test(path) || /(^|\/)[\w.-]+\.Tests?\//.test(path) || /(_test\.go|\.(test|spec)\.[cm]?[jt]sx?|(^|\/)test_[^/]*\.py|_test\.py|conftest\.py|Tests?\.(java|cs))$/i.test(path);
+  return /(^|\/)(tests?|__tests__|spec|e2e|cypress|testing|testutils?|testhelpers?|testcluster|testenv|testsupport|testkit|testharness)\//i.test(path) || // Go test-helper packages are named <pkg>test (httptest, arvadostest, sshtest), at any depth below that directory.
+  /(^|\/)[a-z0-9]+(?<!con|la|at|pro|grea|lea|small|large|bigg)test\/(?:[^/]+\/)*[^/]+\.go$/.test(path) || /\.cy\.[cm]?[jt]sx?$/.test(path) || /(^|\/)[\w-]*[-_](tests?|testing)\//i.test(path) || /(^|\/)[\w.-]+\.Tests?\//.test(path) || /(_test\.go|\.(test|spec)\.[cm]?[jt]sx?|(^|\/)test_[^/]*\.py|_test\.py|conftest\.py|Tests?\.(java|cs))$/i.test(path);
 }
 function isVendoredAsset(path) {
   return /(^|\/)(wwwroot|static|public|assets|resources|www)\/(?:[^/]+\/)*(lib|libs|lib_npm|vendor|vendors|bower_components)\//i.test(path);
@@ -16644,23 +17197,26 @@ function isMinified(content) {
   return longest > 3e3 || content.length / lines7.length > 400;
 }
 function classifyPath(path) {
-  const name = basename(path);
-  if (LOCKFILES.has(name) || /^requirements[\w.-]*\.txt$/i.test(name)) return "lockfile";
-  if (FACT_FILES.has(name) || COMPOSE.test(name) || /\.csproj$/.test(name)) return "fact";
-  if (/\.d\.ts$|\.min\.js$/.test(name)) return null;
-  if (/\.(m?js|cjs|jsx|ts|tsx|mts|cts)$/.test(name)) return "js";
-  if (/\.py$/.test(name)) return "python";
-  if (/\.go$/.test(name)) return "go";
-  if (/\.java$/.test(name)) return "java";
-  if (/\.cs$/.test(name)) return "csharp";
-  if (/^Caddyfile([._-].*)?$|\.caddyfile$/i.test(name)) return "caddy";
-  if (/\.json$/i.test(name) && (/caddy/i.test(name) || /(^|\/)caddy[\w.-]*\//i.test(path))) return "caddy";
-  if (/^(Dockerfile|Containerfile)([.-].*)?$|\.dockerfile$/i.test(name)) return "dockerfile";
-  if (/^openssl.*\.cnf$|\.cnf$/i.test(name)) return "openssl";
-  if (/^(httpd|apache2)\.conf$/.test(name)) return "apache";
-  if (/^nginx\.conf$/.test(name)) return "nginx";
-  if (/^postgresql(\.auto)?\.conf$/.test(name)) return null;
-  if (/\.conf(\.inc)?(\.(template|tmpl|j2|jinja2?|jnj))?$/.test(name) || /(^|\/)(sites-available|sites-enabled|conf\.d|nginx)\//.test(path)) return "conf";
+  const name2 = basename(path);
+  if (LOCKFILES.has(name2) || /^requirements[\w.-]*\.txt$/i.test(name2)) return "lockfile";
+  if (FACT_FILES.has(name2) || COMPOSE.test(name2) || /\.csproj$/.test(name2) || /^(?:GNU)?[Mm]akefile(?:\.[\w-]+)?$|\.mk$/.test(name2)) return "fact";
+  if (/\.d\.ts$|\.min\.js$/.test(name2)) return null;
+  if (/\.(m?js|cjs|jsx|ts|tsx|mts|cts)$/.test(name2)) return "js";
+  if (/\.py$/.test(name2)) return "python";
+  if (/\.go$/.test(name2)) return "go";
+  if (/\.java$/.test(name2)) return "java";
+  if (/\.cs$/.test(name2)) return "csharp";
+  if (/^Caddyfile([._-].*)?$|\.caddyfile$/i.test(name2)) return "caddy";
+  if (/\.json$/i.test(name2) && (/caddy/i.test(name2) || /(^|\/)caddy[\w.-]*\//i.test(path))) return "caddy";
+  if (/^(Dockerfile|Containerfile)([.-].*)?$|\.dockerfile$/i.test(name2)) return "dockerfile";
+  if (/^openssl.*\.cnf$|\.cnf$/i.test(name2)) return "openssl";
+  if (/^(httpd|apache2)\.conf$/.test(name2)) return "apache";
+  if (/^nginx\.conf$/.test(name2)) return "nginx";
+  if (/^postgresql(\.auto)?\.conf$/.test(name2)) return null;
+  if (/\.conf(\.inc)?(\.(template|tmpl|tpl|j2|jinja2?|jnj))?$/.test(name2) || /(^|\/)(sites-available|sites-enabled|conf\.d|nginx)\//.test(path)) return "conf";
+  if (/\.(tmpl|template|tpl|j2|jinja2?)$/i.test(name2) || /(^|\/)templates?\//i.test(path)) return "conf";
+  if (/\.ya?ml$/i.test(name2)) return "conf";
+  if (/\.sh$/.test(name2)) return "fact";
   return null;
 }
 function classifyConf(content) {
@@ -16671,7 +17227,9 @@ function classifyConf(content) {
 }
 function scanBudget(rel) {
   const parts = rel.split("/");
-  for (const p of parts.slice(0, -1)) if (SKIP_DIRS.has(p) || p.startsWith(".") && p !== ".github") return null;
+  const ownModules = firstPartyModules(rel);
+  for (const p of parts.slice(0, -1)) if (SKIP_DIRS.has(p) && !(p === "node_modules" && ownModules) || p.startsWith(".") && p !== ".github") return null;
+  if (parts[parts.length - 1] === "go.sum" && !DATA_DIRS.test(rel)) return LIMITS.maxLockfileBytes;
   const kind = classifyPath(rel);
   if (!kind) return null;
   if ((kind === "lockfile" || kind === "fact") && DATA_DIRS.test(rel)) return null;
@@ -16703,7 +17261,8 @@ async function walkRepo(root) {
         continue;
       }
       if (st.isDirectory()) {
-        if (SKIP_DIRS.has(e.name) || e.name.startsWith(".") && e.name !== ".github") continue;
+        const own2 = e.name === "node_modules" && basename(dir) === "packages" && dir !== root && !entries.some((x) => x.name === "package.json");
+        if (SKIP_DIRS.has(e.name) && !own2 || e.name.startsWith(".") && e.name !== ".github") continue;
         await visit(abs);
         continue;
       }
@@ -16752,7 +17311,7 @@ async function walkRepo(root) {
   await visit(root);
   return { files, facts, scanned: files.filter((f) => !f.nonProduction).length, skipped };
 }
-var LIMITS, SKIP_DIRS, DATA_DIRS, LOCKFILES, FACT_FILES, COMPOSE;
+var LIMITS, SKIP_DIRS, firstPartyModules, DATA_DIRS, LOCKFILES, FACT_FILES, COMPOSE;
 var init_files = __esm({
   "src/engine/files.ts"() {
     "use strict";
@@ -16781,33 +17340,35 @@ var init_files = __esm({
       ".pnpm-store",
       "target"
     ]);
+    firstPartyModules = (path) => /(^|\/)packages\/node_modules\/(?!(?:.*\/)?node_modules\/)/.test(path);
     DATA_DIRS = /(^|\/)(testdata|fixtures|__fixtures__)\//;
     LOCKFILES = /* @__PURE__ */ new Set(["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "Pipfile.lock", "go.mod"]);
-    FACT_FILES = /* @__PURE__ */ new Set(["package.json", ".nvmrc", ".node-version", "go.mod", "pom.xml", "build.gradle", "build.gradle.kts", "pyproject.toml", "setup.py", "setup.cfg"]);
+    FACT_FILES = /* @__PURE__ */ new Set(["package.json", ".nvmrc", ".node-version", "go.mod", "pom.xml", "build.gradle", "build.gradle.kts", "pyproject.toml", "setup.py", "setup.cfg", "Makefile", "GNUmakefile"]);
     COMPOSE = /^(docker-)?compose([.-][\w.-]+)?\.ya?ml$/;
   }
 });
 
 // src/engine/rules/config.ts
+import { posix as posix4 } from "node:path";
 function tlsFinding(ruleId, offset, match, versions, fixId) {
-  return { ruleId, category: "tls", tier: "broken", severity: "high", title: `Legacy TLS enabled (${versions.join(", ")})`, detail: TLS_DETAIL, offset, match, fix: codemod(fixId), asset: ASSET.tls(versions[0]) };
+  return { ruleId, category: "tls", tier: legacyTlsTier(versions), severity: "high", title: `Legacy TLS enabled (${versions.join(", ")})`, detail: TLS_DETAIL, offset, match, fix: codemod(fixId), asset: ASSET.tls(versions[0]) };
 }
-function cipherFinding(ruleId, offset, match, list, fixId) {
-  return weakSuiteFinding({ ruleId, offset, match, weak: weakCipherList(list), cbcOnly: cbcOnlyList(list), fix: codemod(fixId) });
+function cipherFinding(ruleId, offset, match, list2, fixId) {
+  return weakSuiteFinding({ ruleId, offset, match, weak: weakCipherList(list2), cbcOnly: cbcOnlyList(list2), fix: codemod(fixId) });
 }
-function pqFinding(ruleId, offset, match, fixId, rt, how, group = PQ_GROUP) {
+function pqFinding(ruleId, offset, match, fixId, rt, how, group = PQ_GROUP, adds = group, fips = false) {
   return {
     ruleId,
     category: "pq-key-exchange",
     tier: "quantum",
     severity: "medium",
     title: `TLS key exchange excludes ${group}`,
-    detail: group === PQ_GROUP ? PQ_DETAIL : `${pqDetail(group)} The list holds only NIST curves, so the NIST hybrid (P-256 + ML-KEM-768) is the one to add.`,
+    detail: group === PQ_GROUP ? PQ_DETAIL : `${pqDetail(group)} The list holds only NIST curves: X25519MLKEM768, the group browsers offer, goes first and the NIST hybrid (P-256 + ML-KEM-768) second; a repo that must stay FIPS-only adds the NIST hybrid alone.`,
     offset,
     match,
-    fix: rt.ok && fixId ? codemod(fixId) : issue(rt.ok ? `Add ${group} by hand: ${how}` : pqRuntimeReason(rt, how, group)),
+    fix: rt.ok && fixId ? codemod(fixId) : issue(rt.ok ? `Add ${adds} by hand: ${how}` : pqRuntimeReason(rt, how, adds)),
     asset: ASSET.tlsGroups,
-    ...group === PQ_GROUP ? {} : { data: { pqGroup: group } }
+    data: { runtime: runtimeState(rt, fips), ...group === PQ_GROUP ? {} : { pqGroup: group } }
   };
 }
 function nginxRules({ file, code: code2, facts }) {
@@ -16824,7 +17385,8 @@ function nginxRules({ file, code: code2, facts }) {
     const v = m[1].trim();
     if (v === "auto" || /mlkem/i.test(v) || templated(v)) continue;
     const group = opensslPqGroupFor(v);
-    out.push(pqFinding("nginx.tls-no-hybrid-pq", m.index, m[0].trim(), "nginx.tls-hybrid-pq", pqRuntime("nginx", facts, file.path), `ssl_ecdh_curve ${group}:${v};`, group));
+    const want = hybridGroupsFor(group === "SecP256r1MLKEM768", !!facts.fips);
+    out.push(pqFinding("nginx.tls-no-hybrid-pq", m.index, m[0].trim(), "nginx.tls-hybrid-pq", pqRuntime("nginx", facts, file.path), `ssl_ecdh_curve ${want.join(":")}:${v};`, group, want.join(" and "), !!facts.fips));
   }
   for (const m of all(/^[ \t]*ssl_certificate\s+[^;]+;/m, code2)) out.push(certInventory("nginx.certificate", m.index, m[0].trim()));
   return out;
@@ -16845,7 +17407,9 @@ function apacheRules({ file, code: code2, facts }) {
   }
   for (const m of all(/^[ \t]*SSLOpenSSLConfCmd\s+(?:Curves|Groups)\s+(\S+)/m, code2)) {
     if (/mlkem/i.test(m[1]) || templated(m[1])) continue;
-    out.push(pqFinding("apache.tls-no-hybrid-pq", m.index, m[0].trim(), "apache.tls-hybrid-pq", pqRuntime("apache", facts, file.path), `put X25519MLKEM768 first: ${m[0].trim().replace(m[1], `X25519MLKEM768:${m[1]}`)}`));
+    const aGroup = opensslPqGroupFor(m[1]);
+    const want = hybridGroupsFor(aGroup === "SecP256r1MLKEM768", !!facts.fips);
+    out.push(pqFinding("apache.tls-no-hybrid-pq", m.index, m[0].trim(), "apache.tls-hybrid-pq", pqRuntime("apache", facts, file.path), `put ${want.join(" and ")} first: ${m[0].trim().replace(m[1], `${want.join(":")}:${m[1]}`)}`, aGroup, want.join(" and ")));
   }
   for (const m of all(/^[ \t]*SSLCertificateFile\s+\S+/m, code2)) out.push(certInventory("apache.certificate", m.index, m[0].trim()));
   return out;
@@ -16891,7 +17455,7 @@ function opensslRules({ code: code2 }) {
   const out = [];
   for (const m of all(/^[ \t]*MinProtocol\s*=\s*(SSLv3|TLSv1|TLSv1\.1)\s*$/m, code2)) out.push(tlsFinding("openssl.min-protocol", m.index, m[0].trim(), [m[1]], "openssl.min-protocol"));
   for (const m of all(/^[ \t]*CipherString\s*=\s*.*@SECLEVEL=[01]\b.*$/m, code2)) {
-    out.push({ ruleId: "openssl.seclevel", category: "tls", tier: "broken", severity: "high", title: "OpenSSL security level lowered", detail: "SECLEVEL 0 or 1 re-enables SHA-1 signatures, small keys and legacy ciphers process-wide.", offset: m.index, match: m[0].trim(), fix: issue("Usually set to reach an old peer; confirm which peer before raising it."), asset: ASSET.tlsCiphers });
+    out.push({ ruleId: "openssl.seclevel", category: "tls", tier: "exposed", severity: "high", title: "OpenSSL security level lowered", detail: "SECLEVEL 0 or 1 re-enables SHA-1 signatures, small keys and legacy ciphers process-wide.", offset: m.index, match: m[0].trim(), fix: issue("Usually set to reach an old peer; confirm which peer before raising it."), asset: ASSET.tlsCiphers });
   }
   for (const m of all(/^[ \t]*(?:Groups|Curves)\s*=\s*(.+)$/m, code2)) {
     if (/mlkem/i.test(m[1]) || templated(m[1])) continue;
@@ -16899,7 +17463,7 @@ function opensslRules({ code: code2 }) {
   }
   return out;
 }
-function dockerfileRules({ code: code2 }) {
+function dockerfileRules({ code: code2, facts }) {
   const out = [];
   const lineAt = (off) => code2.slice(0, off).split("\n").length;
   const fromLines = [...code2.matchAll(/^[ \t]*FROM\s/gim)].map((x) => lineAt(x.index));
@@ -16915,6 +17479,27 @@ function dockerfileRules({ code: code2 }) {
     if (minor >= 24) continue;
     out.push({ ruleId: "docker.go-no-pq", category: "pq-key-exchange", tier: "quantum", severity: "low", title: `Go 1.${minor} image lacks X25519MLKEM768`, detail: "Go 1.24 and later enable hybrid post-quantum key exchange by default.", offset: m.index, match: m[0].trim(), fix: issue("Toolchain upgrade to Go 1.24 or later."), asset: ASSET.tlsGroups });
   }
+  const stages = [...code2.matchAll(/^[ \t]*FROM\s+(?:--platform=\S+\s+)?(\S+)/gim)].map((x) => ({ at: x.index, image: x[1] }));
+  const apkGo = /\bapk\s+(?:--?[\w-]+(?:=\S+)?\s+)*add\b[^\n;&|]*?\s(?:go|go=\S+)(?=\s|$)/m;
+  for (const m of all(/^[ \t]*RUN\s+(.+)$/m, code2)) {
+    const stage = [...stages].reverse().find((s) => s.at < m.index);
+    const alpine = stage?.image.match(/^(?:\S+\/)?alpine:3\.(\d+)\b/);
+    if (!alpine || Number(alpine[1]) >= 22) continue;
+    const script = apkGo.test(m[1]) ? null : (facts.apkGoScripts ?? []).find((p) => new RegExp(`(?:^|[\\s/])${posix4.basename(p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=\\s|$|;|&)`).test(m[1]));
+    if (!apkGo.test(m[1]) && !script) continue;
+    out.push({
+      ruleId: "docker.go-no-pq",
+      category: "pq-key-exchange",
+      tier: "quantum",
+      severity: "low",
+      title: `Go from Alpine 3.${alpine[1]} lacks X25519MLKEM768`,
+      detail: `The image builds with Go from Alpine 3.${alpine[1]}'s packages${script ? ` (${script} runs apk add go)` : ""}, which is older than Go 1.24. Go 1.24 and later enable hybrid post-quantum key exchange by default.`,
+      offset: m.index,
+      match: m[0].trim().slice(0, 120),
+      fix: issue("Toolchain upgrade: build with a golang:1.24 or later image, or Alpine 3.22 or later."),
+      asset: ASSET.tlsGroups
+    });
+  }
   for (const m of all(/NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['"]?0/, code2)) {
     out.push({ ruleId: "docker.tls-no-verify", category: "tls", tier: "broken", severity: "high", title: "TLS verification disabled for the whole container", detail: "NODE_TLS_REJECT_UNAUTHORIZED=0 disables certificate checks for every outbound connection.", offset: m.index, match: m[0], fix: issue("Supply the internal CA with NODE_EXTRA_CA_CERTS instead."), asset: ASSET.certKey });
   }
@@ -16924,7 +17509,7 @@ function dockerfileRules({ code: code2 }) {
   for (const m of all(/\bopenssl\s+(?:genrsa\b[^\n&|;]*?\s(\d{3,4})\b|req\b[^\n&|;]*?-newkey\s+rsa:(\d{3,4})\b)/, code2)) {
     const bits = Number(m[1] ?? m[2]);
     if (bits >= 2048) continue;
-    out.push({ ruleId: "docker.rsa-small-key", category: "rsa-key-size", tier: "broken", severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard. Use 3072.", offset: m.index, match: m[0], fix: codemod("config.rsa-bits"), asset: ASSET.rsa(bits), data: { bits } });
+    out.push({ ruleId: "docker.rsa-small-key", category: "rsa-key-size", tier: rsaSizeTier(bits), severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard. Use 3072.", offset: m.index, match: m[0], fix: codemod("config.rsa-bits"), asset: ASSET.rsa(bits), data: { bits } });
   }
   return out;
 }
@@ -16952,21 +17537,21 @@ var init_config = __esm({
 // src/engine/rules/hash.ts
 function weakHashFinding(opts) {
   const { prefix: prefix2, offset, match, alg, hmac, around } = opts;
-  const name = alg === "md5" ? "MD5" : "SHA-1";
+  const name2 = alg === "md5" ? "MD5" : "SHA-1";
   const use = hashUse(around, opts.site);
   const fixedElsewhere = use === "integrity-external" || !!opts.site && fixedByOthers(opts.site);
   const asset = hmac ? alg === "md5" ? ASSET.hmacMd5 : ASSET.hmacSha1 : alg === "md5" ? ASSET.md5 : ASSET.sha1;
   const base = { category: "weak-hash", offset, match, asset, data: { alg, hmac } };
   if (use === "non-security") {
-    return { ...base, ruleId: `${prefix2}.weak-hash.non-security`, tier: "exposed", severity: "info", title: `${name} used for a non-security purpose`, detail: "Fine for checksums and cache keys.", fix: none };
+    return { ...base, ruleId: `${prefix2}.weak-hash.non-security`, tier: "exposed", severity: "info", title: `${name2} used for a non-security purpose`, detail: "Fine for checksums and cache keys.", fix: none };
   }
   return {
     ...base,
     ruleId: hmac ? `${prefix2}.weak-hmac` : use === "password" ? `${prefix2}.weak-hash.password` : `${prefix2}.weak-hash`,
     tier: hmac ? "exposed" : "broken",
     severity: hmac ? "medium" : use === "password" ? "critical" : use === "security" ? "high" : "medium",
-    title: hmac ? `HMAC-${alg === "md5" ? "MD5" : "SHA1"} signature` : use === "password" ? `Passwords hashed with ${name}` : `${name} used for security`,
-    detail: hmac ? `HMAC with ${name} is deprecated by NIST. HMAC-SHA256 is the drop-in replacement when this code both creates and checks the signature.` : use === "password" ? `${name} is fast, so stolen password hashes crack quickly. ${opts.passwordFix}` : `${name} has practical collision attacks. Anything that relies on it to be unforgeable can be attacked today.`,
+    title: hmac ? `HMAC-${alg === "md5" ? "MD5" : "SHA1"} signature` : use === "password" ? `Passwords hashed with ${name2}` : `${name2} used for security`,
+    detail: hmac ? `HMAC with ${name2} is deprecated by NIST. HMAC-SHA256 is the drop-in replacement when this code both creates and checks the signature.` : use === "password" ? `${name2} is fast, so stolen password hashes crack quickly. ${opts.passwordFix}` : `${name2} has practical collision attacks. Anything that relies on it to be unforgeable can be attacked today.`,
     fix: use === "password" ? issue(PASSWORD_MIGRATION) : fixedElsewhere ? issue(FIXED_BY_OTHERS) : use === "security" || hmac ? codemod(opts.codemodId) : issue("Could not tell what this hash protects. If the digest is stored, changing it needs a migration.")
   };
 }
@@ -17016,8 +17601,8 @@ function csharpRules(ctx) {
     out.push({ ruleId: "csharp.cipher-ecb-oneshot", category: "weak-cipher", tier: "broken", severity: "high", title: `${m[1]} uses ECB mode`, detail: "ECB encrypts equal blocks to equal ciphertext and nothing detects tampering. Use AesGcm.", offset: m.index, match: m[0], fix: issue("The one-shot ECB API carries no nonce or tag, so the ciphertext format must change; needs a re-encryption plan."), asset: ASSET.aesEcbAnySize });
   }
   for (const m of all(LEGACY_FACTORY, code2)) {
-    const name = m[1] ?? m[2];
-    const asset = name.startsWith("Triple") ? ASSET.tdes : name.startsWith("RC2") ? ASSET.rc2 : ASSET.des;
+    const name2 = m[1] ?? m[2];
+    const asset = name2.startsWith("Triple") ? ASSET.tdes : name2.startsWith("RC2") ? ASSET.rc2 : ASSET.des;
     out.push({ ruleId: "csharp.legacy-cipher", category: "weak-cipher", tier: "broken", severity: "high", title: `${asset.name} encryption`, detail: `${asset.name} is retired with practical attacks. Use AesGcm.`, offset: m.index, match: m[0], fix: issue("The key is not an AES key, so moving to AES-GCM needs a new key and a re-encryption plan for stored data."), asset });
   }
   for (const m of all(PROTOCOL_CHAIN, code2)) {
@@ -17027,7 +17612,7 @@ function csharpRules(ctx) {
     out.push({
       ruleId: "csharp.tls-protocols",
       category: "tls",
-      tier: "broken",
+      tier: legacyTlsTier(weak),
       severity: "high",
       title: `${m[1]} allows ${weak.map((w) => w === "Default" ? "Default (SSL 3 and TLS 1.0)" : w).join(", ")}`,
       detail: "TLS 1.0, 1.1 and SSL are deprecated (RFC 8996) and disallowed by NIST SP 800-52r2. Allow TLS 1.2 and 1.3 only.",
@@ -17042,8 +17627,8 @@ function csharpRules(ctx) {
     out.push({ ruleId: "csharp.tls-no-verify", category: "tls", tier: "broken", severity: "high", title: "TLS certificate validation accepts every certificate", detail: "The callback returns true whatever the certificate, so anyone on the network path can impersonate the server. Return true only when sslPolicyErrors is None, or pin the expected certificate.", offset: m.index, match: m[0].replace(/\s+/g, " ").slice(0, 80), fix: issue("Re-enabling validation needs the right CA or a pinned certificate for this service."), asset: ASSET.certKey });
   }
   for (const m of all(/\b(?:public|private|protected|internal|static|virtual|override|\s)*bool\s+(\w+)\s*\([^)]*\bSslPolicyErrors\s+\w+\s*\)\s*(?:\{\s*return\s+true\s*;\s*\}|=>\s*true\s*;)/, code2)) {
-    const at = m.index + m[0].indexOf(m[1]);
-    out.push({ ruleId: "csharp.tls-no-verify", category: "tls", tier: "broken", severity: "high", title: `${m[1]} accepts every certificate`, detail: "This certificate validation method returns true whatever the certificate, so anyone on the network path can impersonate the server.", offset: at, match: m[0].replace(/\s+/g, " ").slice(0, 80), fix: issue("Re-enabling validation needs the right CA or a pinned certificate for this service."), asset: ASSET.certKey });
+    const at2 = m.index + m[0].indexOf(m[1]);
+    out.push({ ruleId: "csharp.tls-no-verify", category: "tls", tier: "broken", severity: "high", title: `${m[1]} accepts every certificate`, detail: "This certificate validation method returns true whatever the certificate, so anyone on the network path can impersonate the server.", offset: at2, match: m[0].replace(/\s+/g, " ").slice(0, 80), fix: issue("Re-enabling validation needs the right CA or a pinned certificate for this service."), asset: ASSET.certKey });
   }
   const tokenFile = isTokenContext(declaredNames(ctx));
   for (const m of all(/\bnew\s+Random\s*\(/, code2)) {
@@ -17054,7 +17639,7 @@ function csharpRules(ctx) {
   for (const m of all(/\b(?:RSA\.Create|new\s+RSACryptoServiceProvider)\s*\(\s*(\d*)\s*\)|\bKeySize\s*=\s*(\d+)\s*;/, code2)) {
     const bits = Number(m[1] || m[2]) || void 0;
     if (m[2] !== void 0 && !/rsa/i.test(around(m.index, 3, 0))) continue;
-    if (bits && bits < 2048) out.push({ ruleId: "csharp.rsa-small-key", category: "rsa-key-size", tier: "broken", severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard. New keys should be 3072 bits.", offset: m.index, match: m[0], fix: codemod("csharp.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
+    if (bits && bits < 2048) out.push({ ruleId: "csharp.rsa-small-key", category: "rsa-key-size", tier: rsaSizeTier(bits), severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard. New keys should be 3072 bits.", offset: m.index, match: m[0], fix: codemod("csharp.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
     if (m[2] === void 0) out.push(inventory(m.index, m[0], ASSET.rsa(bits), "RSA key"));
   }
   const inv = [
@@ -17129,41 +17714,127 @@ function goRules(ctx) {
   }
   for (const m of all(/\bMinVersion\s*:\s*tls\.Version(SSL30|TLS10|TLS11)\b/, code2)) {
     const v = { SSL30: "SSLv3", TLS10: "1.0", TLS11: "1.1" }[m[1]] ?? m[1];
-    out.push({ ruleId: "go.tls-min-version", category: "tls", tier: "broken", severity: "high", title: `TLS minimum version set to ${v}`, detail: "TLS 1.0 and 1.1 are deprecated (RFC 8996) and disallowed by NIST SP 800-52r2. Set MinVersion to tls.VersionTLS12.", offset: m.index, match: m[0], fix: codemod("go.tls-min-version"), asset: ASSET.tls(v) });
+    out.push({ ruleId: "go.tls-min-version", category: "tls", tier: legacyTlsTier([v]), severity: "high", title: `TLS minimum version set to ${v}`, detail: "TLS 1.0 and 1.1 are deprecated (RFC 8996) and disallowed by NIST SP 800-52r2. Set MinVersion to tls.VersionTLS12.", offset: m.index, match: m[0], fix: codemod("go.tls-min-version"), asset: ASSET.tls(v) });
   }
   for (const m of all(/\bInsecureSkipVerify\s*:\s*true\b|\.InsecureSkipVerify\s*=\s*true\b/, code2)) {
     if (/\bVerify(?:PeerCertificate|Connection)\s*:/.test(code2.slice(m.index, m.index + 600).split(/\n\s*\}/)[0])) continue;
     out.push({ ruleId: "go.tls-no-verify", category: "tls", tier: "broken", severity: "high", title: "TLS certificate verification disabled", detail: "InsecureSkipVerify lets anyone on the network path impersonate the server. Load the right CA into RootCAs instead.", offset: m.index, match: m[0], fix: issue("Re-enabling verification needs the right CA pool."), asset: ASSET.certKey });
   }
   for (const m of all(/\bCipherSuites\s*:\s*\[\]uint16\s*\{/, code2)) {
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "go");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
     if (close < 0) continue;
-    const suites = code2.slice(open2 + 1, close).split(",").map((s) => s.trim()).filter(Boolean);
+    const suites = code2.slice(open3 + 1, close).split(",").map((s) => s.trim()).filter(Boolean);
     const f = weakSuiteFinding({ ruleId: "go.tls-weak-ciphers", offset: m.index, match: m[0], weak: suites.filter((s) => WEAK_GO_SUITE.test(s)), cbcOnly: cbcOnlyList(suites.join(",")), fix: codemod("go.tls-ciphers"), what: "CipherSuites" });
     if (f) out.push(f);
   }
   for (const m of all(/\bCurvePreferences\s*(?::|=)\s*\[\]tls\.CurveID\s*\{/, code2)) {
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "go");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
     if (close < 0) continue;
-    if (/MLKEM|Kyber/i.test(code2.slice(open2, close))) continue;
-    const group = goPqGroupFor(code2.slice(open2 + 1, close));
+    if (/MLKEM|Kyber/i.test(code2.slice(open3, close))) continue;
+    const group = goPqGroupFor(code2.slice(open3 + 1, close));
     const nist = group === "SecP256r1MLKEM768";
-    const rt = pqRuntime("go", facts, file.path, { goGroup: group });
+    const want = hybridGroupsFor(group === "SecP256r1MLKEM768", !!facts.fips);
+    const rt = pqRuntime("go", facts, file.path, { goGroup: want[0] });
+    const adds = want.map((g) => `tls.${g}`).join(" and ");
     out.push({
       ruleId: "go.tls-no-hybrid-pq",
       category: "pq-key-exchange",
       tier: "quantum",
       severity: "medium",
       title: `TLS key exchange excludes ${group}`,
-      detail: nist ? "CurvePreferences lists only NIST curves, which turns off hybrid post-quantum key exchange. The NIST hybrid group SecP256r1MLKEM768 (P-256 + ML-KEM-768, Go 1.26+) keeps the list within NIST curves. Traffic recorded today can be decrypted once a large quantum computer exists." : "CurvePreferences lists only classical curves, which turns off the hybrid post-quantum group (X25519MLKEM768, Go 1.24+). Traffic recorded today can be decrypted once a large quantum computer exists.",
+      detail: nist ? "CurvePreferences lists only NIST curves, which turns off hybrid post-quantum key exchange. Adding X25519MLKEM768 (Go 1.24+), the group browsers offer, and SecP256r1MLKEM768 (P-256 + ML-KEM-768, Go 1.26+) turns it on; a repo that must stay FIPS-only adds SecP256r1MLKEM768 alone. Traffic recorded today can be decrypted once a large quantum computer exists." : "CurvePreferences lists only classical curves, which turns off the hybrid post-quantum group (X25519MLKEM768, Go 1.24+). Traffic recorded today can be decrypted once a large quantum computer exists.",
       offset: m.index,
       match: m[0],
-      fix: rt.ok ? codemod("go.tls-hybrid-pq") : issue(pqRuntimeReason(rt, `add tls.${group} as the first entry of CurvePreferences and keep the existing curves after it.`, group)),
+      fix: rt.ok ? codemod("go.tls-hybrid-pq") : issue(pqRuntimeReason(rt, `add ${adds} as the first entries of CurvePreferences and keep the existing curves after them.`, adds)),
+      asset: ASSET.tlsGroups,
+      // Every group the one-line change adds must exist in the declared Go: SecP256r1MLKEM768 does not before 1.26.
+      data: { goMinor: goMinor ?? 0, group, runtime: runtimeState(pqRuntime("go", facts, file.path, { goGroup: want[want.length - 1] }), !!facts.fips) }
+    });
+  }
+  for (const m of all(/\bfunc\s+(\w+)\s*\(\s*\)\s*\[\]tls\.CurveID\s*\{/, code2)) {
+    const bodyOpen = m.index + m[0].length - 1;
+    const bodyClose = matchBracket(code2, bodyOpen, "go");
+    if (bodyClose < 0) continue;
+    const ret = /\breturn\s+\[\]tls\.CurveID\s*\{/.exec(code2.slice(bodyOpen, bodyClose));
+    if (!ret) continue;
+    const at2 = bodyOpen + ret.index;
+    const open3 = at2 + ret[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
+    if (close < 0 || /MLKEM|Kyber/i.test(code2.slice(open3, close))) continue;
+    const dir = file.path.includes("/") ? file.path.slice(0, file.path.lastIndexOf("/")) : "";
+    const pkg = [{ path: file.path, content: code2 }, ...(facts.goSources ?? []).filter((g) => g.path !== file.path && (g.path.includes("/") ? g.path.slice(0, g.path.lastIndexOf("/")) : "") === dir)];
+    const use = new RegExp(`\\bCurvePreferences\\s*(?::|=)\\s*${m[1]}\\s*\\(\\s*\\)`);
+    if (!pkg.some((g) => use.test(g.content))) continue;
+    const group = goPqGroupFor(code2.slice(open3 + 1, close));
+    const want = hybridGroupsFor(group === "SecP256r1MLKEM768", !!facts.fips);
+    const rt = pqRuntime("go", facts, file.path, { goGroup: want[0] });
+    const adds = want.map((g) => `tls.${g}`).join(" and ");
+    out.push({
+      ruleId: "go.tls-no-hybrid-pq",
+      category: "pq-key-exchange",
+      tier: "quantum",
+      severity: "medium",
+      title: `TLS key exchange excludes ${group}`,
+      detail: `${m[1]}() returns the curve list a TLS config uses, and it lists only classical curves, which turns off the hybrid post-quantum group (${group}). Traffic recorded today can be decrypted once a large quantum computer exists.`,
+      offset: at2,
+      match: `${m[1]}: ${ret[0]}`,
+      fix: issue(rt.ok ? `Add ${adds} as the first entries of the list ${m[1]}() returns and keep the existing curves after them. Every config that uses ${m[1]}() changes with it, servers and clients alike, so this is not changed automatically.` : pqRuntimeReason(rt, `add ${adds} as the first entries of the list ${m[1]}() returns and keep the existing curves after them.`, adds)),
       asset: ASSET.tlsGroups,
       data: { goMinor: goMinor ?? 0, group }
     });
+  }
+  for (const m of all(/\b(\w+)\s*(?::=|=)\s*\[\]tls\.CurveID\s*\{/, code2)) {
+    if (m[1] === "CurvePreferences") continue;
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
+    if (close < 0 || /MLKEM|Kyber/i.test(code2.slice(open3, close))) continue;
+    const dir = file.path.includes("/") ? file.path.slice(0, file.path.lastIndexOf("/")) : "";
+    const pkg = [{ path: file.path, content: code2 }, ...(facts.goSources ?? []).filter((g) => g.path !== file.path && (g.path.includes("/") ? g.path.slice(0, g.path.lastIndexOf("/")) : "") === dir)];
+    const use = new RegExp(`\\bCurvePreferences\\s*(?::|=)\\s*${m[1]}\\b(?!\\s*[(.\\[])`);
+    if (!pkg.some((g) => use.test(g.content))) continue;
+    const group = goPqGroupFor(code2.slice(open3 + 1, close));
+    const want = hybridGroupsFor(group === "SecP256r1MLKEM768", !!facts.fips);
+    const rt = pqRuntime("go", facts, file.path, { goGroup: want[0] });
+    const adds = want.map((g) => `tls.${g}`).join(" and ");
+    out.push({
+      ruleId: "go.tls-no-hybrid-pq",
+      category: "pq-key-exchange",
+      tier: "quantum",
+      severity: "medium",
+      title: `TLS key exchange excludes ${group}`,
+      detail: `${m[1]} holds the curve list a TLS config uses, and it lists only classical curves, which turns off the hybrid post-quantum group (${group}). Traffic recorded today can be decrypted once a large quantum computer exists.`,
+      offset: m.index,
+      match: m[0],
+      fix: issue(rt.ok ? `Add ${adds} as the first entries of ${m[1]} and keep the existing curves after them. Every config that uses ${m[1]} changes with it, so this is not changed automatically.` : pqRuntimeReason(rt, `add ${adds} as the first entries of ${m[1]} and keep the existing curves after them.`, adds)),
+      asset: ASSET.tlsGroups,
+      data: { goMinor: goMinor ?? 0, group }
+    });
+  }
+  const modulePrefix = (() => {
+    const dirs = Object.keys(facts.goMinorByDir).filter((d2) => d2 === "" || file.path.startsWith(`${d2}/`));
+    const d = dirs.sort((a, b) => b.length - a.length)[0] ?? "";
+    return d ? `${d}/` : "";
+  })();
+  const moduleSetsCurves = [{ path: file.path, content: code2 }, ...(facts.goSources ?? []).filter((g) => g.path.startsWith(modulePrefix))].some((g) => /\bCurvePreferences\s*(?::|=)/.test(g.content));
+  if (goMinor != null && goMinor < 24 && !moduleSetsCurves) {
+    for (const m of all(/\b(ListenAndServeTLS|ServeTLS)\s*\(|\btls\.(Listen|NewListener|Server|Dial|DialWithDialer|Client)\s*\(/, code2)) {
+      const what = m[1] || /Listen|Server/.test(m[2]) ? "server" : "client";
+      out.push({
+        ruleId: "go.runtime-no-pq",
+        category: "pq-key-exchange",
+        tier: "quantum",
+        severity: "low",
+        title: `go.mod declares Go 1.${goMinor}, so this TLS ${what} cannot negotiate X25519MLKEM768`,
+        detail: `This TLS ${what} uses Go's default key exchange groups. From Go 1.24 they include the hybrid post-quantum group X25519MLKEM768, but Go keeps it off (tlsmlkem=0) for a module whose go.mod declares an older version, here Go 1.${goMinor}, even when a newer Go builds it. Traffic recorded today can be decrypted once a large quantum computer exists.`,
+        offset: m.index,
+        match: m[0],
+        fix: issue("Raise the go line in go.mod to 1.24 or later (and build with Go 1.24 or later), then run the tests: the go line also changes other defaults."),
+        asset: ASSET.tlsGroups,
+        data: { goMinor }
+      });
+    }
   }
   for (const m of all(/tlsmlkem\s*=\s*0/, code2)) {
     out.push({ ruleId: "go.godebug-no-mlkem", category: "pq-key-exchange", tier: "quantum", severity: "medium", title: "Hybrid post-quantum key exchange disabled by GODEBUG", detail: "tlsmlkem=0 turns off X25519MLKEM768.", offset: m.index, match: m[0], fix: issue("Usually set to work around a middlebox; confirm before removing."), asset: ASSET.tlsGroups });
@@ -17173,12 +17844,12 @@ function goRules(ctx) {
     out.push({ ruleId: "go.legacy-cipher", category: "weak-cipher", tier: "broken", severity: "high", title: `${asset.name} encryption`, detail: `${asset.name} is retired with practical attacks. Use AES-256-GCM (cipher.NewGCM).`, offset: m.index, match: m[0], fix: issue("Changing the cipher changes the ciphertext format; stored data needs a migration plan."), asset });
   }
   for (const m of all(/\brsa\.GenerateKey\s*\(/, code2)) {
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "go");
-    const args = close > 0 ? splitArgs(code2, open2, close, "go") : [];
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
+    const args = close > 0 ? splitArgs(code2, open3, close, "go") : [];
     const bits = args[1] ? Number(code2.slice(args[1][0], args[1][1]).trim()) : NaN;
     if (Number.isFinite(bits) && bits < 2048) {
-      out.push({ ruleId: "go.rsa-small-key", category: "rsa-key-size", tier: "broken", severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard (Go 1.24 refuses them by default). New keys should be 3072 bits.", offset: m.index, match: m[0] + bits, fix: codemod("go.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
+      out.push({ ruleId: "go.rsa-small-key", category: "rsa-key-size", tier: rsaSizeTier(bits), severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard (Go 1.24 refuses them by default). New keys should be 3072 bits.", offset: m.index, match: m[0] + bits, fix: codemod("go.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
     }
     out.push(inventory("go.asymmetric-keygen", m.index, m[0], ASSET.rsa(Number.isFinite(bits) ? bits : void 0), "RSA key generation"));
   }
@@ -17199,10 +17870,10 @@ function goRules(ctx) {
       out.push({ ruleId: "go.jwt-alg-none", category: "jwt", tier: "broken", severity: "critical", title: "JWT accepts alg none", detail: "Accepting none lets anyone forge a token.", offset: m.index, match: m[0], fix: issue("Remove the none signing method and the unsafe constant."), asset: ASSET.jwtNone });
     }
     for (const m of all(/\bjwt\.(Parse|ParseWithClaims)\s*\(/, code2)) {
-      const open2 = m.index + m[0].length - 1;
-      const close = matchBracket(code2, open2, "go");
+      const open3 = m.index + m[0].length - 1;
+      const close = matchBracket(code2, open3, "go");
       if (close < 0) continue;
-      const call = code2.slice(open2, close + 1);
+      const call = code2.slice(open3, close + 1);
       if (/WithValidMethods/.test(call)) continue;
       if (/\.Method\.\(\s*\*jwt\.SigningMethod(?:HMAC|RSA|RSAPSS|ECDSA|Ed25519)\s*\)/.test(call) && /!ok|ok\s*==\s*false/.test(call)) continue;
       const keyfuncChecksMethod = /SigningMethod(HMAC|RSA|ECDSA|Ed25519)\b/.exec(call);
@@ -17246,10 +17917,10 @@ var init_go = __esm({
 // src/engine/rules/java.ts
 function javaRules(ctx) {
   const { file } = ctx;
-  const { code: code2, at } = inlineConstants(ctx.code);
+  const { code: code2, at: at2 } = inlineConstants(ctx.code);
   const out = [];
   const src2 = file.content;
-  const around = (off, b = 6, a = 6) => window(src2, lineOf(src2, at(off)), b, a);
+  const around = (off, b = 6, a = 6) => window(src2, lineOf(src2, at2(off)), b, a);
   for (const m of all(/\bCipher\.getInstance\s*\(\s*"([^"]+)"/, code2)) {
     const [alg = "", mode] = m[1].toUpperCase().split("/");
     if (alg === "RSA" || alg.startsWith("ECIES")) {
@@ -17277,7 +17948,7 @@ function javaRules(ctx) {
       });
     }
   }
-  const hash2 = (offset, match, alg, hmac) => out.push(weakHashFinding({ prefix: "java", offset, match, alg, hmac, around: around(offset), site: hashSite(ctx, at(offset), alg), codemodId: "java.hash-upgrade", passwordFix: "Use Argon2 or bcrypt (Spring Security's PasswordEncoder) and rehash on next login." }));
+  const hash2 = (offset, match, alg, hmac) => out.push(weakHashFinding({ prefix: "java", offset, match, alg, hmac, around: around(offset), site: hashSite(ctx, at2(offset), alg), codemodId: "java.hash-upgrade", passwordFix: "Use Argon2 or bcrypt (Spring Security's PasswordEncoder) and rehash on next login." }));
   for (const m of all(/\bMessageDigest\.getInstance\s*\(\s*"(MD5|MD2|SHA-?1|SHA)"/i, code2)) hash2(m.index, m[0], /md/i.test(m[1]) ? "md5" : "sha1", false);
   for (const m of all(/\bMac\.getInstance\s*\(\s*"Hmac(MD5|SHA1)"/i, code2)) hash2(m.index, m[0], m[1].toLowerCase() === "md5" ? "md5" : "sha1", true);
   for (const m of all(/\bDigestUtils\.(md5|sha1|sha)(Hex)?\s*\(/, code2)) hash2(m.index, m[0], m[1] === "md5" ? "md5" : "sha1", false);
@@ -17286,7 +17957,7 @@ function javaRules(ctx) {
     out.push({
       ruleId: "java.tls-context-version",
       category: "tls",
-      tier: "broken",
+      tier: legacyTlsTier([m[1]]),
       severity: m[1] === "SSL" ? "medium" : "high",
       title: `SSLContext created for ${m[1]}`,
       detail: 'TLS 1.0, 1.1 and SSL are deprecated (RFC 8996). An SSLContext named for them also caps the versions it offers. Use SSLContext.getInstance("TLS"), which negotiates TLS 1.3 and 1.2 on current JDKs.',
@@ -17297,13 +17968,13 @@ function javaRules(ctx) {
     });
   }
   for (const m of all(/\bsetEnabledProtocols\s*\(\s*new\s+String\s*\[\s*\]\s*\{/, code2)) {
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "java");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "java");
     if (close < 0) continue;
-    const items = splitArgs(code2, open2, close, "java").map(([a, b]) => code2.slice(a, b).trim().replace(/^"|"$/g, ""));
+    const items = splitArgs(code2, open3, close, "java").map(([a, b]) => code2.slice(a, b).trim().replace(/^"|"$/g, ""));
     const weak = items.filter((i) => WEAK_PROTOCOLS.has(i));
     if (!weak.length) continue;
-    out.push({ ruleId: "java.tls-protocols", category: "tls", tier: "broken", severity: "high", title: `TLS protocols include ${weak.join(", ")}`, detail: "TLS 1.0, 1.1 and SSL are deprecated (RFC 8996) and disallowed by NIST SP 800-52r2.", offset: m.index, match: m[0], fix: codemod("java.tls-protocols"), asset: ASSET.tls(weak[0] === "TLSv1" ? "1.0" : weak[0] === "TLSv1.1" ? "1.1" : weak[0]) });
+    out.push({ ruleId: "java.tls-protocols", category: "tls", tier: legacyTlsTier(weak), severity: "high", title: `TLS protocols include ${weak.join(", ")}`, detail: "TLS 1.0, 1.1 and SSL are deprecated (RFC 8996) and disallowed by NIST SP 800-52r2.", offset: m.index, match: m[0], fix: codemod("java.tls-protocols"), asset: ASSET.tls(weak[0] === "TLSv1" ? "1.0" : weak[0] === "TLSv1.1" ? "1.1" : weak[0]) });
   }
   for (const m of all(/\b(\w+)\s*=\s*KeyPairGenerator\.getInstance\s*\(\s*"(\w+)"/, code2)) {
     const alg = m[2].toUpperCase();
@@ -17313,7 +17984,7 @@ function javaRules(ctx) {
       if (init) {
         bits = Number(init[1]);
         const offset = m.index + init.index;
-        if (bits < 2048) out.push({ ruleId: "java.rsa-small-key", category: "rsa-key-size", tier: "broken", severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard. New keys should be 3072 bits.", offset, match: init[0], fix: codemod("java.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
+        if (bits < 2048) out.push({ ruleId: "java.rsa-small-key", category: "rsa-key-size", tier: rsaSizeTier(bits), severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard. New keys should be 3072 bits.", offset, match: init[0], fix: codemod("java.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
       }
     }
     const asset = alg === "RSA" ? ASSET.rsa(bits) : alg === "EC" ? ASSET.ecdsa : alg === "DSA" ? ASSET.dsa : alg === "DH" || alg === "DIFFIEHELLMAN" ? ASSET.dh : alg === "X25519" || alg === "XDH" ? ASSET.x25519 : alg.startsWith("ED") ? ASSET.eddsa : null;
@@ -17321,7 +17992,7 @@ function javaRules(ctx) {
   }
   for (const m of all(/\bnew\s+RSAKeyGenParameterSpec\s*\(\s*(\d+)/, code2)) {
     const bits = Number(m[1]);
-    if (bits < 2048) out.push({ ruleId: "java.rsa-small-key", category: "rsa-key-size", tier: "broken", severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard. New keys should be 3072 bits.", offset: m.index, match: m[0], fix: codemod("java.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
+    if (bits < 2048) out.push({ ruleId: "java.rsa-small-key", category: "rsa-key-size", tier: rsaSizeTier(bits), severity: "high", title: `RSA key generated with ${bits} bits`, detail: "RSA keys under 2048 bits are below every current standard. New keys should be 3072 bits.", offset: m.index, match: m[0], fix: codemod("java.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
   }
   for (const m of all(/\bSignature\.getInstance\s*\(\s*"(\w*?with(RSA|ECDSA|DSA)\w*|Ed25519|EdDSA|RSASSA-PSS)"/i, code2)) {
     const kind = (m[2] ?? m[1]).toUpperCase();
@@ -17339,7 +18010,7 @@ function javaRules(ctx) {
     const literals = m[1] != null ? [...m[1].matchAll(/"([^"]*)"/g)].map((x) => x[1]).join("") : (m[3] ?? m[4] ?? "").replace(/"/g, "");
     const groups = literals.split(",").map((g) => g.trim()).filter(Boolean);
     if (!groups.length || groups.some((g) => /mlkem/i.test(g)) || /mlkem/i.test(m[0])) continue;
-    const literal = m[1] != null || m[4] != null;
+    const literal2 = m[1] != null || m[4] != null;
     out.push({
       ruleId: "java.tls-no-hybrid-pq",
       category: "pq-key-exchange",
@@ -17349,7 +18020,7 @@ function javaRules(ctx) {
       detail: `The named groups are pinned to ${groups.join(", ")}, which rules out the hybrid post-quantum group JDK 27 offers by default. Traffic recorded today can be decrypted once a large quantum computer exists.`,
       offset: m.index,
       match: m[0].replace(/\s+/g, " ").slice(0, 80),
-      fix: pqRt.ok && literal ? codemod("java.tls-hybrid-pq") : pqRt.ok ? issue(`The group list is computed, not a literal, so it is not edited automatically: put "X25519MLKEM768" first wherever it is built and keep ${groups.join(", ")} after it.`) : issue(pqRuntimeReason(pqRt, `put "X25519MLKEM768" first in the group list and keep ${groups.join(", ")} after it.`)),
+      fix: pqRt.ok && literal2 ? codemod("java.tls-hybrid-pq") : pqRt.ok ? issue(`The group list is computed, not a literal, so it is not edited automatically: put "X25519MLKEM768" first wherever it is built and keep ${groups.join(", ")} after it.`) : issue(pqRuntimeReason(pqRt, `put "X25519MLKEM768" first in the group list and keep ${groups.join(", ")} after it.`)),
       asset: ASSET.tlsGroups,
       data: { groups: groups.join(",") }
     });
@@ -17358,10 +18029,10 @@ function javaRules(ctx) {
   for (const m of all(/\bnew\s+Random\s*\(|\bMath\.random\s*\(\s*\)/, code2)) {
     if (/\bnew\s+(?:java\.security\.)?SecureRandom/.test(m[0])) continue;
     const field = /^[ \t]*(?:(?:private|protected|public|internal|static|final|readonly)\s+)+(?:java\.util\.)?Random\s+\w+\s*=\s*$/.test(lineBefore2(code2, m.index));
-    if (!(field && tokenFile) && !isTokenContext(tokenNear(ctx, at(m.index)), file.path)) continue;
+    if (!(field && tokenFile) && !isTokenContext(tokenNear(ctx, at2(m.index)), file.path)) continue;
     out.push({ ruleId: "java.insecure-random", category: "randomness", tier: "exposed", severity: "high", title: "java.util.Random used for a token, nonce or secret", detail: "java.util.Random is a 48-bit linear congruential generator: a couple of outputs reveal every future value. Tokens, nonces and keys need java.security.SecureRandom.", offset: m.index, match: m[0], fix: issue("SecureRandom has a different API for some calls; change the generator and check how its values are used."), asset: ASSET.prng });
   }
-  for (const f of out) f.offset = at(f.offset);
+  for (const f of out) f.offset = at2(f.offset);
   return out;
   function inventory(offset, match, asset, title) {
     return { ruleId: "java.asymmetric", category: "pq-inventory", tier: "quantum", severity: "low", title, detail: ASYMMETRIC_DETAIL, offset, match, fix: none, asset };
@@ -17373,9 +18044,9 @@ function inlineConstants(code2) {
   if (!consts.size) return { code: code2, at: (o) => o };
   const shifts = [];
   let delta = 0;
-  const out = code2.replace(new RegExp(`(getInstance\\s*\\(\\s*)(${[...consts.keys()].join("|")})\\b`, "g"), (whole, pre, name, offset) => {
-    const lit2 = `"${consts.get(name)}"`;
-    delta += lit2.length - name.length;
+  const out = code2.replace(new RegExp(`(getInstance\\s*\\(\\s*)(${[...consts.keys()].join("|")})\\b`, "g"), (whole, pre, name2, offset) => {
+    const lit2 = `"${consts.get(name2)}"`;
+    delta += lit2.length - name2.length;
     shifts.push({ from: offset + whole.length + delta, delta });
     return pre + lit2;
   });
@@ -17459,6 +18130,57 @@ function resolveString(code2, content, expr) {
   const decl = new RegExp(`(?:const|let|var)\\s+${id[0].replace(/\$/g, "\\$")}\\s*=\\s*(?:process\\.env\\.\\w+\\s*(?:\\|\\||\\?\\?)\\s*)?(['"])(.*?)\\1`).exec(code2);
   return decl ? { value: decl[2], offset: decl.index } : null;
 }
+function openBracketAt(code2, offset) {
+  let depth = 0;
+  for (let i = offset - 1; i >= 0; i--) {
+    const c = code2[i];
+    if (c === "}" || c === "]" || c === ")") depth++;
+    else if (c === "{" || c === "[" || c === "(") {
+      if (depth === 0) return { ch: c, at: i };
+      depth--;
+    }
+  }
+  return null;
+}
+function cipherNameUse(code2, offset) {
+  const calls = [];
+  for (const m of all(CIPHER_CALL, code2)) {
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "js");
+    if (close > 0) calls.push([open3, close]);
+  }
+  if (calls.some(([a, b]) => offset > a && offset < b)) return null;
+  const inCall = (name2) => calls.some(([a, b]) => new RegExp(`(^|[^\\w$])${name2.replace(/\$/g, "\\$")}(?![\\w$])`).test(code2.slice(a, b)));
+  const outer = openBracketAt(code2, offset);
+  if (outer && (outer.ch === "{" || outer.ch === "[")) {
+    const close = matchBracket(code2, outer.at, "js");
+    const body = close > 0 ? code2.slice(outer.at + 1, close) : "";
+    const strings = outer.ch === "{" ? [...body.matchAll(/:\s*(['"`])[^'"`\n]*\1/g)].length : [...body.matchAll(/(['"`])[^'"`\n]*\1\s*(?:,|$)/g)].length;
+    if (strings >= 3) {
+      if (outer.ch === "[") return "a cipher name in a list, not shown to be passed to a cipher call";
+      const key2 = code2.slice(Math.max(outer.at, offset - 200), offset).match(/(['"`]?)([^'"`\s:,{}]+)\1\s*:\s*$/);
+      if (!key2) return "a cipher name in a lookup table that the code is not shown to select";
+      const quoted = new RegExp(`(['"\`])${key2[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\1`);
+      const rest = code2.slice(0, outer.at) + code2.slice(close + 1);
+      return quoted.test(rest) ? null : "a cipher name in a lookup table that the code never selects";
+    }
+  }
+  const lineStart2 = code2.lastIndexOf("\n", offset - 1) + 1;
+  const holder = code2.slice(lineStart2, offset).match(/([A-Za-z_$][\w$]*)\s*(?:=(?!=)|:)\s*[^=;:]*$/);
+  if (holder && inCall(holder[1])) return null;
+  if (outer?.ch === "(") {
+    const callee = code2.slice(Math.max(0, outer.at - 80), outer.at).match(/([A-Za-z_$][\w$]*)\s*$/);
+    if (callee) {
+      const decl = new RegExp(`(?:function\\s+${callee[1]}\\s*\\(|\\b${callee[1]}\\s*(?:=|:)\\s*(?:async\\s*)?(?:function\\b|\\([^)]*\\)\\s*=>)|^\\s*(?:async\\s+)?${callee[1]}\\s*\\([^)]*\\)\\s*\\{)`, "m").exec(code2);
+      if (decl) {
+        const open3 = code2.indexOf("{", decl.index + decl[0].length - 1);
+        const end = open3 > 0 ? matchBracket(code2, open3, "js") : -1;
+        if (end > 0 && calls.some(([a]) => a > open3 && a < end)) return null;
+      }
+    }
+  }
+  return "a cipher name the code is not shown to pass to a cipher call";
+}
 function jsRules(ctx) {
   const { file, code: code2, facts } = ctx;
   const out = [];
@@ -17484,7 +18206,7 @@ function jsRules(ctx) {
         tier: "exposed",
         severity: "medium",
         title: `HMAC-${alg.toUpperCase()} signature`,
-        detail: `HMAC with ${alg.toUpperCase()} is deprecated by NIST and fails most compliance reviews. HMAC-SHA256 is the drop-in replacement when this code both creates and checks the signature.`,
+        detail: `HMAC with ${alg.toUpperCase()} is deprecated by NIST. HMAC-SHA256 is the drop-in replacement when this code both creates and checks the signature.`,
         fix: use === "integrity-external" || fixedByOthers(site) ? issue(FIXED_BY_OTHERS) : codemod("js.hash-upgrade"),
         asset: alg === "md5" ? ASSET.hmacMd5 : ASSET.hmacSha1
       });
@@ -17505,9 +18227,10 @@ function jsRules(ctx) {
     if (!/\bcreate(?:De)?cipher(?:iv)?\s*\(/i.test(code2)) continue;
     if (/^\s*(?:export\s+)?type\s/.test(lineTextAt(src2, m.index))) continue;
     if (/^(?:bf|des|des3|rc4)$/i.test(m[2]) && !/create(?:De)?cipher(?:iv)?\s*\(|cipher|algorithm|\balg\b/i.test(lineTextAt(src2, m.index))) continue;
-    const name = m[2].toLowerCase();
-    const ecb = name.endsWith("-ecb") && !name.startsWith("des") && !name.startsWith("bf");
-    const asset = ecb ? ASSET.aesEcb(Number(m[3])) : name.startsWith("rc4") ? ASSET.rc4 : name.startsWith("bf") || name === "blowfish" ? ASSET.blowfish : name.includes("ede") || name === "des3" ? ASSET.tdes : ASSET.des;
+    const name2 = m[2].toLowerCase();
+    const ecb = name2.endsWith("-ecb") && !name2.startsWith("des") && !name2.startsWith("bf");
+    const unused = cipherNameUse(code2, m.index);
+    const asset = ecb ? ASSET.aesEcb(Number(m[3])) : name2.startsWith("rc4") ? ASSET.rc4 : name2.startsWith("bf") || name2 === "blowfish" ? ASSET.blowfish : name2.includes("ede") || name2 === "des3" ? ASSET.tdes : ASSET.des;
     out.push({
       ruleId: ecb ? "js.aes-ecb" : "js.legacy-cipher",
       category: "weak-cipher",
@@ -17519,7 +18242,8 @@ function jsRules(ctx) {
       match: m[0],
       fix: browser ? issue("Browser code: node:crypto is not available.") : codemod("js.cipher-gcm"),
       asset,
-      data: { cipher: name }
+      data: { cipher: name2 },
+      ...unused ? { advisory: unused } : {}
     });
   }
   for (const m of all(/\bcreate(Cipher|Decipher)\s*\(/, code2)) {
@@ -17578,7 +18302,7 @@ function jsRules(ctx) {
     out.push({
       ruleId: "js.tls-min-version",
       category: "tls",
-      tier: "broken",
+      tier: legacyTlsTier([m[2]]),
       severity: "high",
       title: `TLS minimum version set to ${m[2]}`,
       detail: "TLS 1.0 and 1.1 were formally deprecated in 2021 (RFC 8996) and are disallowed by NIST SP 800-52r2 and PCI DSS. Set the minimum to TLS 1.2.",
@@ -17593,7 +18317,7 @@ function jsRules(ctx) {
     out.push({
       ruleId: "js.tls-secure-protocol",
       category: "tls",
-      tier: "broken",
+      tier: legacyTlsTier([m[2]]),
       severity: "high",
       title: `TLS pinned to ${m[2]} with secureProtocol`,
       detail: "secureProtocol pins one legacy protocol version. Replace it with minVersion: 'TLSv1.2' so TLS 1.2 and 1.3 are negotiated.",
@@ -17632,18 +18356,19 @@ function jsRules(ctx) {
     if (!curves || curves.trim().toLowerCase() === "auto" || /mlkem/i.test(curves)) continue;
     if (/^[ \t]*(?:tls\.)?createSecureContext\s*\(\s*\{[^}]*$/m.test(code2.slice(code2.lastIndexOf("\n", m.index) + 1, m.index + 1)) && !/=\s*(?:tls\.)?createSecureContext/.test(code2.slice(code2.lastIndexOf("\n", m.index) + 1, m.index))) continue;
     const group = opensslPqGroupFor(curves);
+    const want = hybridGroupsFor(group === "SecP256r1MLKEM768", !!facts.fips);
     out.push({
       ruleId: "js.tls-no-hybrid-pq",
       category: "pq-key-exchange",
       tier: "quantum",
       severity: "medium",
       title: `TLS key exchange excludes ${group}`,
-      detail: `The curve list is pinned to "${curves}", which rules out the hybrid post-quantum group${group === "X25519MLKEM768" ? "" : " (the list holds only NIST curves, so the NIST hybrid, P-256 + ML-KEM-768, is the one to add)"}. Traffic recorded today can be decrypted once a large quantum computer exists ("harvest now, decrypt later").`,
+      detail: `The curve list is pinned to "${curves}", which rules out the hybrid post-quantum group${group === "X25519MLKEM768" ? "" : " (the list holds only NIST curves: X25519MLKEM768, the group browsers offer, goes first and the NIST hybrid, P-256 + ML-KEM-768, second; a repo that must stay FIPS-only adds the NIST hybrid alone)"}. Traffic recorded today can be decrypted once a large quantum computer exists ("harvest now, decrypt later").`,
       offset: m.index,
       match: m[0],
-      fix: pqRt.ok ? codemod("js.tls-hybrid-pq") : issue(pqRuntimeReason(pqRt, `put ${group} first in the list ("${group}:${curves}").`, group)),
+      fix: pqRt.ok ? codemod("js.tls-hybrid-pq") : issue(pqRuntimeReason(pqRt, `put ${want.join(" and ")} first in the list ("${want.join(":")}:${curves}").`, want.join(" and "))),
       asset: ASSET.tlsGroups,
-      data: { curves, pqGroup: group }
+      data: { curves, pqGroup: group, runtime: runtimeState(pqRt, !!facts.fips) }
     });
   }
   for (const m of all(/\b(?:tls|https|http2)\.(?:createServer|createSecureServer)\s*\(/, code2)) {
@@ -17665,15 +18390,15 @@ function jsRules(ctx) {
   }
   for (const m of all(/\bgenerateKeyPair(?:Sync)?\s*\(\s*(['"])(rsa|rsa-pss|ec|dsa|dh|ed25519|ed448|x25519|x448)\1/, code2)) {
     const kind = m[2];
-    const open2 = code2.indexOf("(", m.index);
-    const close = matchBracket(code2, open2, "js");
-    const call = close > 0 ? code2.slice(open2, close) : "";
+    const open3 = code2.indexOf("(", m.index);
+    const close = matchBracket(code2, open3, "js");
+    const call = close > 0 ? code2.slice(open3, close) : "";
     const bits = Number(call.match(/modulusLength\s*:\s*(\d+)/)?.[1] ?? 0);
     if (kind.startsWith("rsa") && bits && bits < 2048) {
       out.push({
         ruleId: "js.rsa-small-key",
         category: "rsa-key-size",
-        tier: "broken",
+        tier: rsaSizeTier(bits),
         severity: "high",
         title: `RSA key generated with ${bits} bits`,
         detail: `RSA keys under 2048 bits are below every current standard; ${bits}-bit keys are within reach of well-funded attackers. New keys should be 3072 bits (NIST's 128-bit security level).`,
@@ -17720,10 +18445,10 @@ function jsRules(ctx) {
   const calls = [...jwt.ns.map((n) => `${n}\\.verify`), ...jwt.verify].map((s) => s.replace(/\$/g, "\\$"));
   if (calls.length) {
     for (const m of all(new RegExp(`(?:^|[^\\w$.])(${calls.join("|")})\\s*\\(`), code2)) {
-      const open2 = m.index + m[0].length - 1;
-      const close = matchBracket(code2, open2, "js");
+      const open3 = m.index + m[0].length - 1;
+      const close = matchBracket(code2, open3, "js");
       if (close < 0) continue;
-      const args = splitArgs(code2, open2, close, "js");
+      const args = splitArgs(code2, open3, close, "js");
       if (args.length < 2) continue;
       const third = args[2] ? code2.slice(args[2][0], args[2][1]).trim() : "";
       let mode = null;
@@ -17734,7 +18459,7 @@ function jsRules(ctx) {
       const secretExpr = code2.slice(args[1][0], args[1][1]);
       const asymmetricKey = /public|pem|cert|jwks|getKey|key_?set/i.test(secretExpr);
       const alg = singleJwtAlg(facts, "js") ?? (facts.jwtAlgs.js.length === 0 && !asymmetricKey ? "HS256" : null);
-      const at = m.index + m[0].indexOf(m[1]);
+      const at2 = m.index + m[0].indexOf(m[1]);
       out.push({
         ruleId: "js.jwt-unpinned",
         category: "jwt",
@@ -17742,11 +18467,11 @@ function jsRules(ctx) {
         severity: "high",
         title: "JWT verified without pinning the algorithm",
         detail: "jwt.verify without an `algorithms` list trusts the algorithm named in the token header. That is the root of algorithm-confusion attacks (a public key reused as an HMAC secret). Pin the one algorithm the app signs with.",
-        offset: at,
-        match: code2.slice(at, close + 1).replace(/\s+/g, " ").slice(0, 120),
+        offset: at2,
+        match: code2.slice(at2, close + 1).replace(/\s+/g, " ").slice(0, 120),
         fix: alg ? codemod("js.jwt-pin") : issue("Could not tell which single algorithm the app signs with."),
         asset: alg ? ASSET.jwtHmac(alg) : void 0,
-        data: { mode, alg: alg ?? "", open: open2, close, thirdStart: args[2]?.[0] ?? -1 }
+        data: { mode, alg: alg ?? "", open: open3, close, thirdStart: args[2]?.[0] ?? -1 }
       });
     }
   }
@@ -17754,16 +18479,16 @@ function jsRules(ctx) {
   if (signCalls.length) {
     const reported = /* @__PURE__ */ new Set();
     for (const m of all(new RegExp(`(?:^|[^\\w$.])(?:${signCalls.join("|")})\\s*\\(`), code2)) {
-      const open2 = m.index + m[0].length - 1;
-      const close = matchBracket(code2, open2, "js");
+      const open3 = m.index + m[0].length - 1;
+      const close = matchBracket(code2, open3, "js");
       if (close < 0) continue;
-      const args = splitArgs(code2, open2, close, "js");
+      const args = splitArgs(code2, open3, close, "js");
       if (args.length < 2) continue;
       const secret = resolveString(code2, src2, code2.slice(args[1][0], args[1][1]));
       if (!secret || secret.value.length >= 32 || /BEGIN [A-Z ]*KEY/.test(secret.value)) continue;
-      const at = secret.offset >= 0 ? secret.offset : args[1][0];
-      if (reported.has(at)) continue;
-      reported.add(at);
+      const at2 = secret.offset >= 0 ? secret.offset : args[1][0];
+      if (reported.has(at2)) continue;
+      reported.add(at2);
       out.push({
         ruleId: "js.jwt-weak-secret",
         category: "jwt",
@@ -17771,8 +18496,8 @@ function jsRules(ctx) {
         severity: "high",
         title: "JWT HMAC secret is short and hardcoded",
         detail: `The HMAC secret is ${secret.value.length} characters and lives in source code. Short secrets can be brute-forced offline from any captured token, and a secret in git is shared with everyone who can read the repo. Use 32+ random bytes from a secret store.`,
-        offset: at,
-        match: `jwt-secret:${at}`,
+        offset: at2,
+        match: `jwt-secret:${at2}`,
         fix: issue("The secret has to be rotated and moved to a secret store; that cannot be done in a pull request."),
         asset: ASSET.jwtHmac(),
         data: { maskAll: true }
@@ -17795,7 +18520,7 @@ function jsRules(ctx) {
     };
   }
 }
-var lineTextAt;
+var lineTextAt, CIPHER_CALL;
 var init_js = __esm({
   "src/engine/rules/js.ts"() {
     "use strict";
@@ -17806,6 +18531,7 @@ var init_js = __esm({
     init_source();
     init_util();
     lineTextAt = (src2, off) => lineText(src2, lineOf(src2, off));
+    CIPHER_CALL = /\bcreate(?:De)?cipher(?:iv)?\s*\(/gi;
   }
 });
 
@@ -17868,7 +18594,7 @@ function pythonRules(ctx) {
         tier: "exposed",
         severity: "medium",
         title: `HMAC-${alg.toUpperCase()} signature`,
-        detail: `HMAC with ${alg.toUpperCase()} is deprecated by NIST and fails most compliance reviews. HMAC-SHA256 is the drop-in replacement when this code both creates and checks the signature.`,
+        detail: `HMAC with ${alg.toUpperCase()} is deprecated by NIST. HMAC-SHA256 is the drop-in replacement when this code both creates and checks the signature.`,
         fix: use === "integrity-external" || fixedByOthers(site) ? issue(FIXED_BY_OTHERS) : rewritable ? codemod("py.hash-upgrade") : issue("The digest is passed by name from an import; change the import and every caller together.")
       });
       continue;
@@ -17897,9 +18623,9 @@ function pythonRules(ctx) {
       if (systemRandom) continue;
       if (!isTokenContext(tokenNear(ctx, m.index), file.path)) continue;
       const fn = m[1];
-      const open2 = m.index + m[0].length - 1;
-      const close = matchBracket(code2, open2, "python");
-      const args = close > 0 ? splitArgs(code2, open2, close, "python").map(([a, b]) => code2.slice(a, b).trim()) : [];
+      const open3 = m.index + m[0].length - 1;
+      const close = matchBracket(code2, open3, "python");
+      const args = close > 0 ? splitArgs(code2, open3, close, "python").map(([a, b]) => code2.slice(a, b).trim()) : [];
       const fixable = fn === "choice" || fn === "getrandbits" || fn === "randint" && args.length === 2 && args.every((a) => /^\d+$/.test(a)) || fn === "randrange" && args.length === 1 || fn === "choices" && args.length === 2 && /^k\s*=/.test(args[1]);
       out.push({
         ruleId: "py.random-secret",
@@ -17920,7 +18646,7 @@ function pythonRules(ctx) {
     out.push({
       ruleId: "py.tls-legacy-protocol",
       category: "tls",
-      tier: "broken",
+      tier: legacyTlsTier([m[1]]),
       severity: "high",
       title: `TLS context pinned to ${m[1].replace("_", ".")}`,
       detail: "The context only speaks a deprecated protocol version (RFC 8996). Use PROTOCOL_TLS_SERVER or PROTOCOL_TLS_CLIENT with minimum_version = TLSv1_2.",
@@ -17935,7 +18661,7 @@ function pythonRules(ctx) {
     out.push({
       ruleId: "py.tls-min-version",
       category: "tls",
-      tier: "broken",
+      tier: legacyTlsTier([m[1]]),
       severity: "high",
       title: `TLS minimum version set to ${m[1]}`,
       detail: "TLS 1.0 and 1.1 are deprecated (RFC 8996) and disallowed by NIST SP 800-52r2. Set the minimum to TLSv1_2.",
@@ -17982,20 +18708,20 @@ function pythonRules(ctx) {
     out.push({ ruleId: "py.ssl-wrap-socket", category: "tls", tier: "exposed", severity: "medium", title: "ssl.wrap_socket (removed in Python 3.12)", detail: "wrap_socket skips hostname checks and was removed in Python 3.12. Use SSLContext.wrap_socket.", offset: m.index, match: m[0], fix: issue("Needs an SSLContext chosen for client or server use.") });
   }
   for (const m of all(/\b(DES|DES3|ARC4|ARC2|Blowfish|CAST)\.new\s*\(|\balgorithms\.(TripleDES|ARC4|Blowfish|IDEA|CAST5|SEED)\b/, code2)) {
-    const name = m[1] ?? m[2];
-    const asset = /ARC4/.test(name) ? ASSET.rc4 : /DES3|TripleDES/.test(name) ? ASSET.tdes : /Blowfish/.test(name) ? ASSET.blowfish : ASSET.des;
-    out.push({ ruleId: "py.legacy-cipher", category: "weak-cipher", tier: "broken", severity: "high", title: `${name} encryption`, detail: `${name} is a retired cipher with practical attacks. Use AES-256-GCM (cryptography's AESGCM).`, offset: m.index, match: m[0], fix: issue("Changing the cipher changes the ciphertext format; stored data needs a migration plan."), asset });
+    const name2 = m[1] ?? m[2];
+    const asset = /ARC4/.test(name2) ? ASSET.rc4 : /DES3|TripleDES/.test(name2) ? ASSET.tdes : /Blowfish/.test(name2) ? ASSET.blowfish : ASSET.des;
+    out.push({ ruleId: "py.legacy-cipher", category: "weak-cipher", tier: "broken", severity: "high", title: `${name2} encryption`, detail: `${name2} is a retired cipher with practical attacks. Use AES-256-GCM (cryptography's AESGCM).`, offset: m.index, match: m[0], fix: issue("Changing the cipher changes the ciphertext format; stored data needs a migration plan."), asset });
   }
   for (const m of all(/\bAES\.MODE_ECB\b|\bmodes\.ECB\s*\(/, code2)) {
     out.push({ ruleId: "py.aes-ecb", category: "weak-cipher", tier: "broken", severity: "high", title: "AES in ECB mode", detail: "ECB leaks patterns in the plaintext and detects no tampering. Use AESGCM with a random 12-byte nonce.", offset: m.index, match: m[0], fix: issue("Changing the mode changes the ciphertext format; stored data needs a migration plan."), asset: ASSET.aesEcb(256) });
   }
   for (const m of all(/\brsa\.generate_private_key\s*\(|\bRSA\.generate\s*\(|\brsa\.newkeys\s*\(/, code2)) {
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "python");
-    const call = close > 0 ? code2.slice(open2, close + 1) : "";
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "python");
+    const call = close > 0 ? code2.slice(open3, close + 1) : "";
     const bits = Number(call.match(/key_size\s*=\s*(\d+)/)?.[1] ?? call.match(/^\(\s*(\d+)/)?.[1] ?? 0);
     if (bits && bits < 2048) {
-      out.push({ ruleId: "py.rsa-small-key", category: "rsa-key-size", tier: "broken", severity: "high", title: `RSA key generated with ${bits} bits`, detail: `RSA keys under 2048 bits are below every current standard. New keys should be 3072 bits.`, offset: m.index, match: m[0] + bits, fix: codemod("py.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
+      out.push({ ruleId: "py.rsa-small-key", category: "rsa-key-size", tier: rsaSizeTier(bits), severity: "high", title: `RSA key generated with ${bits} bits`, detail: `RSA keys under 2048 bits are below every current standard. New keys should be 3072 bits.`, offset: m.index, match: m[0] + bits, fix: codemod("py.rsa-key-size"), asset: ASSET.rsa(bits), data: { bits } });
     }
     out.push(inventory("py.asymmetric-keygen", m.index, m[0], ASSET.rsa(bits || void 0), "RSA key generation"));
   }
@@ -18019,10 +18745,10 @@ function pythonRules(ctx) {
   }
   if (jwtModule === "pyjwt") {
     for (const m of all(/\bjwt\.decode\s*\(/, code2)) {
-      const open2 = m.index + m[0].length - 1;
-      const close = matchBracket(code2, open2, "python");
+      const open3 = m.index + m[0].length - 1;
+      const close = matchBracket(code2, open3, "python");
       if (close < 0) continue;
-      const call = code2.slice(open2, close + 1);
+      const call = code2.slice(open3, close + 1);
       if (/verify_signature['"]\s*:\s*False|\bverify\s*=\s*False/.test(call)) {
         out.push({ ruleId: "py.jwt-no-verify", category: "jwt", tier: "broken", severity: "critical", title: "JWT decoded without verifying the signature", detail: "With signature verification off, any token is accepted. Anyone can log in as anyone.", offset: m.index, match: m[0], fix: issue("Turning verification on needs the right key; if this is intentional (reading claims before verifying), move it out of the auth path."), asset: ASSET.jwtNone });
         continue;
@@ -18038,10 +18764,10 @@ function pythonRules(ctx) {
       }
     }
     for (const m of all(/\bjwt\.encode\s*\(/, code2)) {
-      const open2 = m.index + m[0].length - 1;
-      const close = matchBracket(code2, open2, "python");
+      const open3 = m.index + m[0].length - 1;
+      const close = matchBracket(code2, open3, "python");
       if (close < 0) continue;
-      const args = splitArgs(code2, open2, close, "python");
+      const args = splitArgs(code2, open3, close, "python");
       if (args.length < 2) continue;
       const expr = code2.slice(args[1][0], args[1][1]).trim();
       const lit2 = expr.match(/^(['"])(.*)\1$/);
@@ -18049,8 +18775,8 @@ function pythonRules(ctx) {
       const decl = id ? new RegExp(`^\\s*${id[0]}\\s*=\\s*(?:os\\.environ\\.get\\([^,]+,\\s*)?(['"])(.*?)\\1`, "m").exec(code2) : null;
       const value = lit2?.[2] ?? decl?.[2];
       if (value == null || value.length >= 32) continue;
-      const at = decl ? decl.index : args[1][0];
-      out.push({ ruleId: "py.jwt-weak-secret", category: "jwt", tier: "exposed", severity: "high", title: "JWT HMAC secret is short and hardcoded", detail: `The secret is ${value.length} characters and lives in source code. Use 32+ random bytes from a secret store.`, offset: at, match: `jwt-secret:${at}`, fix: issue("The secret has to be rotated and moved to a secret store."), asset: ASSET.jwtHmac(), data: { maskAll: true } });
+      const at2 = decl ? decl.index : args[1][0];
+      out.push({ ruleId: "py.jwt-weak-secret", category: "jwt", tier: "exposed", severity: "high", title: "JWT HMAC secret is short and hardcoded", detail: `The secret is ${value.length} characters and lives in source code. Use 32+ random bytes from a secret store.`, offset: at2, match: `jwt-secret:${at2}`, fix: issue("The secret has to be rotated and moved to a secret store."), asset: ASSET.jwtHmac(), data: { maskAll: true } });
     }
   }
   return out;
@@ -18065,16 +18791,16 @@ function pyJwtBinding(code2) {
   for (const m of code2.matchAll(re)) {
     if (m[1] != null) {
       for (const item of m[1].split(",").map((x) => x.trim())) {
-        const [name, alias] = item.split(/\s+as\s+/);
-        if (alias?.trim() === "jwt") binding = name.trim() === "jwt" ? "pyjwt" : "other";
-        else if (!alias && name === "jwt") binding = "pyjwt";
+        const [name2, alias] = item.split(/\s+as\s+/);
+        if (alias?.trim() === "jwt") binding = name2.trim() === "jwt" ? "pyjwt" : "other";
+        else if (!alias && name2 === "jwt") binding = "pyjwt";
       }
     } else if (m[2] != null) {
       const mod = m[2];
       if (mod === "jwt") pyjwtFrom = true;
       for (const item of m[3].replace(/[()\\]/g, "").split(",").map((x) => x.trim()).filter(Boolean)) {
-        const [name, alias] = item.split(/\s+as\s+/);
-        if ((alias?.trim() ?? name.trim()) !== "jwt") continue;
+        const [name2, alias] = item.split(/\s+as\s+/);
+        if ((alias?.trim() ?? name2.trim()) !== "jwt") continue;
         binding = /^authlib(\.|$)/.test(mod) ? "authlib" : mod === "jwt" ? "pyjwt" : "other";
       }
     } else binding = "other";
@@ -18092,8 +18818,898 @@ var init_python = __esm({
   }
 });
 
+// src/engine/copies.ts
+import { posix as posix5 } from "node:path";
+function settings(content) {
+  const out = /* @__PURE__ */ new Set();
+  for (const raw of content.split("\n")) {
+    const l = raw.replace(/(^|\s)#.*$/, "").trim().replace(/\s+/g, " ");
+    if (l && l !== "{" && l !== "}") out.add(l);
+  }
+  return out;
+}
+function sameConfig(a, b) {
+  const sa = settings(a);
+  const sb = settings(b);
+  const [small, large] = sa.size <= sb.size ? [sa, sb] : [sb, sa];
+  if (small.size < 8 || small.size * 2 < large.size) return false;
+  let common = 0;
+  for (const l of small) if (large.has(l)) common++;
+  return common >= small.size * 0.8;
+}
+function configCopies(files) {
+  const byName = /* @__PURE__ */ new Map();
+  for (const f of files) {
+    if (!CONFIG_LANGS.has(f.language)) continue;
+    const name2 = posix5.basename(f.path).toLowerCase();
+    (byName.get(name2) ?? byName.set(name2, []).get(name2)).push(f);
+  }
+  const groups = [];
+  for (const same of byName.values()) {
+    if (same.length < 2) continue;
+    const parent = same.map((_, i) => i);
+    const find = (i) => parent[i] === i ? i : parent[i] = find(parent[i]);
+    for (let i = 0; i < same.length; i++) for (let j = i + 1; j < same.length; j++) if (find(i) !== find(j) && sameConfig(same[i].content, same[j].content)) parent[find(j)] = find(i);
+    const sets = /* @__PURE__ */ new Map();
+    for (let i = 0; i < same.length; i++) (sets.get(find(i)) ?? sets.set(find(i), []).get(find(i))).push(same[i].path);
+    for (const g of sets.values()) if (g.length > 1) groups.push(g.sort());
+  }
+  return groups;
+}
+function mergeCopies(findings, groups, referenced) {
+  const dropped = /* @__PURE__ */ new Set();
+  for (const group of groups) {
+    const used = group.filter((p) => referenced.has(p));
+    const unused = used.length ? group.filter((p) => !referenced.has(p)) : [];
+    for (const f of findings) {
+      if (!unused.includes(f.file) || f.advisoryReason || scopeOf(f) !== "default") continue;
+      f.advisoryReason = `a copy of ${used[0]}, which is the copy the repo uses; nothing references this one`;
+    }
+    for (const part of [used.length ? used : group, unused]) {
+      const seen = /* @__PURE__ */ new Map();
+      for (const path of part) {
+        for (const f of findings) {
+          if (f.file !== path || dropped.has(f)) continue;
+          const k = key(f);
+          const first = seen.get(k);
+          if (!first) {
+            seen.set(k, f);
+            continue;
+          }
+          (first.locations ??= []).push({ file: f.file, line: f.line });
+          dropped.add(f);
+        }
+      }
+    }
+  }
+  for (const f of findings) {
+    if (!f.locations?.length) continue;
+    const shown = f.locations.slice(0, 10).map((l) => `${l.file}:${l.line}`);
+    const more = f.locations.length > 10 ? `, and ${f.locations.length - 10} more` : "";
+    f.detail = `${f.detail} The same line is in ${f.locations.length === 1 ? "1 other copy" : `${f.locations.length} other copies`} of this config, counted once: ${shown.join(", ")}${more}.`;
+  }
+  return findings.filter((f) => !dropped.has(f));
+}
+var CONFIG_LANGS, key;
+var init_copies = __esm({
+  "src/engine/copies.ts"() {
+    "use strict";
+    init_scope();
+    CONFIG_LANGS = /* @__PURE__ */ new Set(["nginx", "apache", "caddy"]);
+    key = (f) => `${f.ruleId}\0${f.snippet.replace(/\s+/g, " ").trim()}`;
+  }
+});
+
+// src/engine/image-tls.ts
+import { posix as posix6 } from "node:path";
+function showsTls(contents, language) {
+  const files = contents.map((c) => stripComments(c, language));
+  const direct = (code2) => {
+    if (language === "go") return GO_TLS_IMPORT.test(code2) || /\bhttps\b|\bwss:|ListenAndServeTLS|ServeTLS\b|RunTLS\b|StartTLS\b|ListenTLS\b/i.test(code2);
+    const used = code2.replace(/^.*(?:require\(\s*["'](?:node:)?https["']\s*\)\s*;?\s*$|\bfrom\s*["'](?:node:)?https["'].*$)/gm, "");
+    return JS_TLS_IMPORT.test(code2) || /\bhttps\b|\bwss:/i.test(used) || /\b(?:ssl|tls|useSSL|useTLS)\s*:\s*(?!false\b|undefined\b|null\b)\S/.test(code2);
+  };
+  if (files.some(direct)) return true;
+  const out = language === "go" ? GO_HTTP_OUT : JS_HTTP_OUT;
+  return files.some((c) => out.test(c)) && !files.some((c) => /["'`]http:\/\//.test(c));
+}
+function stagesOf(content) {
+  const lines7 = stripComments(content, "dockerfile").split("\n");
+  const out = [];
+  let carry = "";
+  lines7.forEach((l, i) => {
+    const m = !carry && l.match(/^\s*FROM\s+(?:--platform=\S+\s+)?(\S+)(?:\s+AS\s+(\S+))?/i);
+    if (m) out.push({ from: i + 1, image: m[1], alias: (m[2] ?? "").toLowerCase(), body: "" });
+    else if (out.length) {
+      if (/\\\s*$/.test(l)) carry += `${l.replace(/\\\s*$/, "")} `;
+      else {
+        out[out.length - 1].body += `${carry}${l}
+`;
+        carry = "";
+      }
+    }
+  });
+  return out;
+}
+function stageText(stages, start) {
+  let text = start.body;
+  let last = start;
+  const names = new Set([start.alias].filter(Boolean));
+  for (const s of stages.slice(stages.indexOf(start) + 1)) {
+    if (!names.has(s.image.toLowerCase())) continue;
+    text += s.body;
+    last = s;
+    if (s.alias) names.add(s.alias);
+  }
+  return { text, last };
+}
+function closure(ctx, start) {
+  const imports = /* @__PURE__ */ new Map();
+  for (const [to, from] of ctx.importers) for (const f of from) (imports.get(f) ?? imports.set(f, []).get(f)).push(to);
+  const byPath = new Map(ctx.files.map((f) => [f.path, f]));
+  const seen = /* @__PURE__ */ new Set();
+  const queue = [...start];
+  while (queue.length) {
+    const p = queue.pop();
+    if (seen.has(p)) continue;
+    seen.add(p);
+    queue.push(...imports.get(p) ?? []);
+  }
+  return [...seen].map((p) => byPath.get(p)).filter((f) => !!f);
+}
+function goImage(ctx, path, all2, imageMinor) {
+  const text = all2.replace(/^(\s*RUN\s+(?:echo|printf)\s+\$?)(["'])(?:(?!\2)[\s\S])*\2/gim, "$1");
+  const dir = dirOf2(path);
+  const remote = (cmd) => new RegExp(`\\bgo\\s+(?:${cmd})\\s[^\\n;&|]*[\\w-]+\\.[a-z]{2,}\\/\\S+`).test(text);
+  if (/\bgit\s+clone\b/.test(text) || remote("install|run") || remote("get") && !/\bgo\s+build\b/.test(text)) return null;
+  const compiles = [...text.matchAll(/\bgo\s+(?:build|install|run)\b([^\n;&|]*)/g)];
+  const scripted = /^\s*(?:RUN|CMD|ENTRYPOINT)\b.*(?:\b(?:make|mage|task|just|goreleaser|bazel|xx-go|gox|air|dlv)\b|\.sh\b)|^\s*(?:RUN|CMD|ENTRYPOINT)\b(?:.*(?:&&|[;|]))?\s*(?:\S+=\S*\s+)*\.\/\S+/m.test(text);
+  const takes = takesRepoFiles(text);
+  if (!compiles.length && (!scripted || !takes)) return "noProgram";
+  if (!takes) return null;
+  const mods = ctx.facts.filter((f) => posix6.basename(f.path) === "go.mod");
+  const mod = mods.filter((f) => under(dirOf2(f.path), dir || ".") || dirOf2(f.path) === dir).sort((a, b) => b.path.length - a.path.length)[0] ?? (mods.length === 1 ? mods[0] : void 0);
+  const needs = mod?.content.match(/^go\s+1\.(\d+)/m)?.[1];
+  if (needs && imageMinor != null && imageMinor >= 21 && Number(needs) > imageMinor && !/\bGOTOOLCHAIN\b/.test(text)) return "cannotBuild";
+  const mains = ctx.files.filter((f) => f.language === "go" && !/_test\.go$/.test(f.path) && /^package\s+main\b/m.test(f.content) && !/^\/\/\s*(?:go:build|\+build)\s+ignore\b/m.test(f.content));
+  if (!mains.length) return null;
+  const scope = mains.filter((f) => under(dir, f.path));
+  let programs = [];
+  for (const m of compiles) {
+    const args = m[1].replace(/(["'])(?:(?!\1).)*\1/g, " x ").split(/\s+/).filter((a) => /^\.{0,2}\/|^\.$|^\.\.\.$|\/|\.go$/.test(a) && !a.startsWith("-") && !/^\/\w/.test(a) && !/=/.test(a));
+    const out = m[1].match(/\s-o[= ]\s*(\S+)/)?.[1];
+    const pkgs = args.filter((a) => a !== out).map((a) => a.replace(/^\.\//, "").replace(/\/$/, ""));
+    const named = pkgs.filter((p) => p !== "." && !/\.\.\.|\$/.test(p) && p);
+    const hits = named.flatMap((p) => mains.filter((f) => f.path === p || f.path.endsWith(`/${p}`) || dirOf2(f.path) === p || dirOf2(f.path).endsWith(`/${p}`)));
+    if (named.length && hits.length) programs.push(...hits);
+    else programs.push(...scope.length ? scope : mains);
+  }
+  if (!programs.length || scripted) programs = scope.length ? scope : mains;
+  const dirs = new Set(programs.map((f) => dirOf2(f.path)));
+  const files = closure(ctx, ctx.files.filter((f) => f.language === "go" && dirs.has(dirOf2(f.path)) && !/_test\.go$/.test(f.path)).map((f) => f.path));
+  const own2 = mod?.content.match(/^module\s+(\S+)/m)?.[1];
+  const goDirs = new Set(ctx.files.filter((f) => f.language === "go").map((f) => dirOf2(f.path)));
+  const base = mod ? dirOf2(mod.path) : "";
+  if (own2 && files.some((f) => [...f.content.matchAll(/^\s*(?:import\s+)?(?:[\w.]+\s+)?"([^"]+)"\s*$/gm)].some((m) => m[1].startsWith(`${own2}/`) && !goDirs.has(posix6.join(base, m[1].slice(own2.length + 1)))))) return null;
+  return showsTls(files.map((f) => f.content), "go") ? null : "noTls";
+}
+function nodeImage(ctx, path, text) {
+  const dir = dirOf2(path);
+  const cmds = [...text.matchAll(/^\s*(?:CMD|ENTRYPOINT)\s+(.+)$/gim)].map((m) => m[1].replace(/[[\]",]/g, " ").replace(/\s+/g, " ").trim());
+  const runsNode = cmds.some((c) => /\b(?:node|npm|npx|yarn|pnpm|pm2|nodemon|ts-node|tsx)\b/.test(c));
+  const installs = /\b(?:npm|yarn|pnpm|npx|corepack)\b/.test(text);
+  if (!/^\s*(?:COPY|ADD)\s/im.test(text)) return installs || runsNode || /\bgit\s+clone\b|\b(?:curl|wget)\b[^\n]*(?:\.t(?:ar\.)?gz|\.zip)/.test(text) ? null : "noProgram";
+  if (!runsNode) return null;
+  const paths = new Set(ctx.files.filter((f) => f.language === "js").map((f) => f.path));
+  const pkgs = ctx.facts.filter((f) => posix6.basename(f.path) === "package.json");
+  const at2 = [dir, "", ...pkgs.map((f) => dirOf2(f.path)).filter((d) => under(dir, d))];
+  const find = (from, p) => {
+    for (const d of from) {
+      const raw = posix6.normalize(posix6.join(d, p)).replace(/^\.?\//, "");
+      const base = raw.replace(/\.(?:js|mjs|cjs)$/, "");
+      const alt = base.replace(/(^|\/)(?:dist|build|lib|out)\//, "$1src/");
+      const hit = [raw, ...JS_EXT2.map((e) => base + e), ...JS_EXT2.map((e) => alt + e)].find((x) => paths.has(x));
+      if (hit) return hit;
+    }
+    return null;
+  };
+  const script = /(?:^|[\s;&|])(?:node|nodemon|ts-node|tsx)\s+(?:--?\S+\s+)*([^\s;&|-][^\s;&|]*)/;
+  const entries = [];
+  for (const c of cmds) {
+    let m = c.match(script);
+    let from = at2;
+    const npm = c.match(/\b(?:npm|yarn|pnpm)\s+(?:run\s+)?([\w:-]+)/);
+    if (!m && npm) {
+      const pkg = pkgs.filter((f) => under(dirOf2(f.path), dir || ".") || dirOf2(f.path) === dir).sort((a, b) => b.path.length - a.path.length)[0];
+      const all2 = pkg?.content.match(new RegExp(`"${npm[1].replace(/[^\w:-]/g, "")}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"`))?.[1];
+      m = all2?.match(script) ?? null;
+      if (pkg) from = [dirOf2(pkg.path)];
+    }
+    if (!m) continue;
+    const hit = find(from, m[1]);
+    if (!hit) return null;
+    entries.push(hit);
+  }
+  if (!entries.length) return null;
+  const files = closure(ctx, entries);
+  if (files.some((f) => /\b(?:require|import)\(\s*(?!["'`][^"'`$]*["'`]\s*[,)])/.test(stripComments(f.content, "js")))) return null;
+  const own2 = new Set(pkgs.map((f) => f.content.match(/"name"\s*:\s*"([^"]+)"/)?.[1]).filter(Boolean));
+  if (files.some((f) => [...f.content.matchAll(/(?:from\s*|require\(\s*)["']([^"'.][^"']*)["']/g)].some((m) => /^[@~]\/|^(?:src|app|lib|server)\//.test(m[1]) || own2.has(m[1])))) return null;
+  return showsTls(files.map((f) => f.content), "js") ? null : "noTls";
+}
+function imageVerdict(ctx, file, line, ruleId) {
+  const stages = stagesOf(file.content);
+  const stage = [...stages].reverse().find((s) => s.from <= line);
+  if (!stage) return null;
+  const dir = posix6.dirname(file.path);
+  for (const f of ctx.files) {
+    if (f.language !== "dockerfile" || f.path === file.path) continue;
+    for (const m of f.content.matchAll(/^\s*FROM\s+(?:--platform=\S+\s+)?(\S+\/\S+)/gim)) {
+      const [name2, tag] = m[1].split("/").pop().split(":");
+      if (`/${dir}`.endsWith(`/${name2}/${tag}`) || posix6.basename(dir) === name2) return null;
+    }
+  }
+  const { text } = stageText(stages, stage);
+  if (/^\s*ONBUILD\b/im.test(text)) return null;
+  if (ruleId === "docker.go-no-pq") return goImage(ctx, file.path, text, Number(stage.image.match(/golang:1\.(\d+)/)?.[1] ?? NaN) || null);
+  return ruleId === "docker.node-no-pq" ? nodeImage(ctx, file.path, text) : null;
+}
+var GO_TLS_IMPORT, JS_TLS_IMPORT, GO_HTTP_OUT, JS_HTTP_OUT, dirOf2, under, takesRepoFiles, JS_EXT2;
+var init_image_tls = __esm({
+  "src/engine/image-tls.ts"() {
+    "use strict";
+    init_source();
+    GO_TLS_IMPORT = /"(?:crypto\/tls|golang\.org\/x\/(?:crypto\/acme|oauth2)|google\.golang\.org\/(?:api|grpc\/credentials(?!\/insecure))|cloud\.google\.com\/|k8s\.io\/client-go|sigs\.k8s\.io\/controller-runtime|github\.com\/(?:aws\/|Azure\/|quic-go\/|lucas-clemente\/quic-go|caddyserver\/|go-acme\/|stripe\/|google\/go-github|slack-go\/|twilio\/|sendgrid\/|mailgun\/|getsentry\/|minio\/minio-go|lib\/pq|jackc\/pgx|go-pg\/|denisenkom\/go-mssqldb|microsoft\/go-mssqldb|bwmarrin\/discordgo|go-telegram|nats-io\/|hashicorp\/(?:vault|consul)\/|elastic\/|opensearch-project\/|refraction-networking\/utls|sashabaranov\/|openai\/|anthropics\/|cloudflare\/)|gopkg\.in\/(?:gomail|mail|telebot)|gorm\.io\/driver\/(?:postgres|sqlserver)|go\.mongodb\.org\/|go\.mau\.fi\/|tailscale\.com\/|firebase\.google\.com\/)[^"]*"/;
+    JS_TLS_IMPORT = /(?:from\s*|require\(\s*|import\(\s*|import\s*)["'](?:(?:node:)?(?:tls|http2)|@?(?:aws-sdk|azure|google-cloud|googleapis|octokit|sentry|slack|sendgrid|stripe|twilio|openai|anthropic-ai|supabase|firebase|firebase-admin|nodemailer|mailgun[\w.-]*|discord\.js|telegraf|node-telegram-bot-api|web-push|mongodb|mongoose|pg|postgres|prisma|@prisma\/client|typeorm|sequelize|knex|drizzle-orm|mssql|elasticsearch|elastic|kubernetes|greenlock[\w-]*|newrelic|dd-trace|auth0|passport-[\w-]+|openid-client))(?:\/[^"']*)?["']/;
+    GO_HTTP_OUT = /\bhttp\.(?:Get|Post|PostForm|Head|NewRequest(?:WithContext)?|DefaultClient|Client\s*\{)|\bhttputil\.|"github\.com\/(?:go-resty\/|imroc\/req|valyala\/fasthttp|gorilla\/websocket|coder\/websocket)|"nhooyr\.io\/websocket|"golang\.org\/x\/net\/(?:websocket|http2)"/;
+    JS_HTTP_OUT = /\bfetch\s*\(|\bhttp\.(?:get|request)\s*\(|["'](?:axios|got|undici|request|request-promise[\w-]*|superagent|node-fetch|needle|ky|ws|socket\.io-client|http-proxy[\w-]*|express-http-proxy|graphql-request|@apollo\/client|cross-fetch|isomorphic-fetch|follow-redirects|phin|bent|wreck|@hapi\/wreck|puppeteer[\w-]*|playwright[\w-]*)["']/;
+    dirOf2 = (p) => posix6.dirname(p) === "." ? "" : posix6.dirname(p);
+    under = (dir, p) => !dir || p === dir || p.startsWith(`${dir}/`);
+    takesRepoFiles = (text) => [...text.matchAll(/^\s*(?:COPY|ADD)\s+(.+)$/gim)].some((m) => !/--from[= ]/i.test(m[1]) && !/^(?:--\S+\s+)*["'[\s]*https?:/i.test(m[1])) || /--mount=type=bind(?![^\s]*from=)/.test(text);
+    JS_EXT2 = ["", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".mts", "/index.ts", "/index.js", "/index.mjs"];
+  }
+});
+
+// src/engine/weak-suites.ts
+import { posix as posix7 } from "node:path";
+function oldServerTag(kind, tag) {
+  if (/jessie|wheezy/i.test(tag)) return true;
+  const v = tag.match(/^(\d+)\.(\d+)/);
+  return !!v && Number(v[1]) < (kind === "nginx" ? 2 : 3) && (kind === "nginx" ? Number(v[2]) <= 12 : Number(v[1]) === 2 && Number(v[2]) <= 2);
+}
+function declaresOldOpenssl(f, facts, files) {
+  if (f.language === "js") {
+    const v = nearest(facts.nodeVersionByDir ?? {}, f.file);
+    return v != null && Math.floor(v / 1e3) < 10;
+  }
+  if (f.language === "nginx" || f.language === "apache") {
+    const tags = (f.language === "nginx" ? facts.nginxImages : facts.apacheImages) ?? [];
+    if (tags.some((t) => relatedDir(t.dir, f.file) && oldServerTag(f.language, t.tag))) return true;
+  }
+  for (const d of files) {
+    if (d.language !== "dockerfile" || !relatedDir(posix7.dirname(d.path) === "." ? "" : posix7.dirname(d.path), f.file)) continue;
+    if (/enable-weak-ssl-ciphers/.test(d.content)) return true;
+    const bases = [...d.content.matchAll(/^\s*FROM\s+(?:--platform=\S+\s+)?(\S+)/gim)].map((m) => m[1]);
+    if (bases.some((b) => OLD_BASE.test(b)) && (f.language === "python" || new RegExp(f.language === "nginx" ? "nginx" : "apache2|httpd").test(d.content))) return true;
+  }
+  return false;
+}
+function suitesOff(f, facts, files, line) {
+  if (!OPENSSL_LANGS.has(f.language) || !/\.(tls-weak-ciphers|tls-ciphers)$/.test(f.ruleId)) return null;
+  const families = String(f.data?.families ?? "").split(",").filter((x) => x && x !== "CBC only");
+  if (!families.length) return null;
+  if (families.some((x) => REFUSED.has(x)) && /@SECLEVEL=0/.test(line)) return null;
+  if (families.some((x) => !NOT_BUILT.has(x) && !REFUSED.has(x))) return null;
+  if (declaresOldOpenssl(f, facts, files)) return null;
+  return families.some((x) => NOT_BUILT.has(x)) ? SUITES_OFF : LEVEL_OFF;
+}
+var SUITES_OFF, LEVEL_OFF, NOT_BUILT, REFUSED, OLD_BASE, OPENSSL_LANGS;
+var init_weak_suites = __esm({
+  "src/engine/weak-suites.ts"() {
+    "use strict";
+    init_facts();
+    init_pq();
+    SUITES_OFF = "OpenSSL leaves these suites out by default since version 1.1.0 (2016), and this repo declares no server old enough to use them, so removing them is cleanup";
+    LEVEL_OFF = "OpenSSL refuses these suites unless the list sets @SECLEVEL=0, so removing them is cleanup";
+    NOT_BUILT = /* @__PURE__ */ new Set(["RC4", "3DES", "DES", "export", "MD5", "RC2"]);
+    REFUSED = /* @__PURE__ */ new Set(["NULL", "anonymous"]);
+    OLD_BASE = /^(?:\S+\/)?(?:debian:(?:7|8|wheezy|jessie)|ubuntu:(?:12\.04|14\.04|16\.04|precise|trusty|xenial)|centos:(?:5|6|7|centos[567])|amazonlinux:(?:1|2|201[78]\.\d+)|alpine:3\.[0-8])(?![\d])/i;
+    OPENSSL_LANGS = /* @__PURE__ */ new Set(["nginx", "apache", "js", "python"]);
+  }
+});
+
+// src/engine/reach.ts
+import { posix as posix8 } from "node:path";
+function tailMatcher(pattern) {
+  const clean = pattern.replace(/^["']|["']$/g, "").replace(/\/+$/, "");
+  if (!clean || /\{\{|\{%|\$\{|\$[A-Za-z_]|<%/.test(clean)) return null;
+  const parts = clean.split("/").filter((p) => p && p !== "." && p !== "..");
+  if (!parts.length) return null;
+  return globToRegex(parts.slice(-2).join("/"));
+}
+function includePatterns(f) {
+  const re = f.language === "nginx" ? /^\s*include\s+([^;\s]+)\s*;/gm : f.language === "apache" ? /^\s*Include(?:Optional)?\s+(\S+)/gim : /^\s*import\s+(\S+)/gm;
+  return [...f.content.matchAll(re)].map((m) => m[1]);
+}
+function composeServices(path, content, readme = "") {
+  const lines7 = content.split("\n");
+  const whole = /(^|[.-])(example|demo|sample)s?([.-]|$)/i.test(posix8.basename(path)) || EXAMPLE_WORD.test(lines7.slice(0, lines7.findIndex((l) => /^\S/.test(l) && !l.startsWith("#") && l.trim() !== "---")).filter((l) => l.startsWith("#")).join("\n"));
+  const start = lines7.findIndex((l) => /^services:\s*$/.test(l));
+  if (start < 0) return [];
+  const out = [];
+  let indent = -1;
+  for (let i = start + 1; i < lines7.length; i++) {
+    const l = lines7[i];
+    if (/^\S/.test(l) && !l.startsWith("#")) break;
+    const m = l.match(/^(\s+)([\w.-]+):\s*(?:#.*)?$/);
+    if (!m) continue;
+    if (indent < 0) indent = m[1].length;
+    if (m[1].length !== indent) continue;
+    let end = i + 1;
+    while (end < lines7.length && (lines7[end].trim() === "" || lines7[end].search(/\S/) > indent)) end++;
+    let above = i - 1;
+    while (above > start && lines7[above].trimStart().startsWith("#")) above--;
+    const comments = [...lines7.slice(above + 1, i), ...lines7.slice(i, end)].filter((x) => /^\s*#/.test(x) || /\s#\s/.test(x)).map((x) => x.replace(/^[^#]*#/, "")).join("\n");
+    const block = lines7.slice(i + 1, end).join("\n");
+    const mounts = [...block.matchAll(/^\s*-\s*["']?(\.{1,2}\/[^:"'\s]+):[^\s"']+/gm), ...block.matchAll(/^\s*source:\s*["']?(\.{1,2}\/[^"'\s]+)/gm)].map((x) => x[1]);
+    const named = m[2].length >= 3 && readme.split("\n").some((r) => new RegExp(`\\b${m[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(r) && EXAMPLE_WORD.test(r));
+    out.push({ name: m[2], mounts, example: whole || EXAMPLE_WORD.test(comments) || named });
+    i = end - 1;
+  }
+  return out;
+}
+function shippedSources(files, facts, readme = () => "") {
+  const prefix2 = [];
+  const glob = [];
+  const example = { prefix: [], glob: [], by: /* @__PURE__ */ new Map() };
+  let into = { prefix: prefix2, glob };
+  let why = "";
+  const add2 = (base, src2) => {
+    const s = src2.replace(/^["']|["']$/g, "");
+    if (!s || /^(https?:|\$)/.test(s)) return;
+    for (const p of /* @__PURE__ */ new Set([posix8.normalize(posix8.join(base, s)), posix8.normalize(s)])) {
+      if (p === "." || p === "/" || p.startsWith("..")) continue;
+      const rel = p.replace(/^\.?\//, "").replace(/\/+$/, "");
+      const key2 = /[*?]/.test(rel) ? new RegExp(`^${rel.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]")}(/|$)`) : rel;
+      if (typeof key2 === "string") into.prefix.push(key2);
+      else into.glob.push(key2);
+      if (into === example) example.by.set(key2, why);
+    }
+  };
+  for (const f of files) {
+    if (f.language !== "dockerfile") continue;
+    const dir = posix8.dirname(f.path) === "." ? "" : posix8.dirname(f.path);
+    for (const m of f.content.replace(/\\\n/g, " ").matchAll(/^\s*(?:COPY|ADD)\s+(.+)$/gim)) {
+      let rest = m[1].trim();
+      if (/--from[= ]/i.test(rest)) continue;
+      rest = rest.replace(/--[\w-]+(?:=\S+)?\s+/g, "");
+      let parts;
+      if (rest.startsWith("[")) {
+        try {
+          parts = JSON.parse(rest);
+        } catch {
+          continue;
+        }
+      } else parts = rest.split(/\s+/);
+      for (const src2 of parts.slice(0, -1)) add2(dir, src2);
+    }
+  }
+  for (const f of facts) {
+    if (!/^(docker-)?compose([.-][\w.-]+)?\.ya?ml$/.test(posix8.basename(f.path))) continue;
+    const dir = posix8.dirname(f.path) === "." ? "" : posix8.dirname(f.path);
+    const services = composeServices(f.path, f.content, `${readme(dir)}
+${dir ? readme("") : ""}`);
+    if (!services.length) {
+      for (const m of f.content.matchAll(/^\s*-\s*["']?(\.{1,2}\/[^:"'\s]+):[^\s"']+/gm)) add2(dir, m[1]);
+      for (const m of f.content.matchAll(/^\s*source:\s*["']?(\.{1,2}\/[^"'\s]+)/gm)) add2(dir, m[1]);
+      continue;
+    }
+    for (const svc of services) {
+      into = svc.example ? example : { prefix: prefix2, glob };
+      why = `mounted only by the ${svc.name} service, which ${f.path} or its README calls an example`;
+      for (const m of svc.mounts) add2(dir, m);
+    }
+    into = { prefix: prefix2, glob };
+  }
+  return { prefix: prefix2, glob, example };
+}
+function conditionAt(content, line, column = 0) {
+  const lines7 = content.split("\n");
+  const before = [...lines7.slice(0, line - 1), (lines7[line - 1] ?? "").slice(0, column)].join("\n");
+  const stack = [];
+  const token = /\{\{-?\s*(if|with|range|block|define|end)\b|\{%-?\s*(if|for|macro|block|endif|endfor|endmacro|endblock)\b|<%-?\s*(?:if|unless)\b|<%-?\s*end\b|<(\/?)(IfVersion|IfDefine|If|IfModule)\b/gi;
+  for (const m of before.matchAll(token)) {
+    const word2 = (m[1] ?? m[2] ?? "").toLowerCase();
+    if (m[4]) {
+      const kind = m[4].toLowerCase();
+      if (m[3]) stack.pop();
+      else stack.push(kind === "ifmodule" ? "loop" : kind === "ifversion" ? "version" : "if");
+    } else if (m[0].startsWith("<%")) {
+      if (/\bend\b/.test(m[0])) stack.pop();
+      else stack.push("if");
+    } else if (word2 === "end" || word2.startsWith("end")) stack.pop();
+    else stack.push(word2 === "if" || word2 === "with" ? "if" : "loop");
+  }
+  if (stack.includes("version")) return "versionGated";
+  return stack.includes("if") ? "conditional" : null;
+}
+function demoProgram(path, readme = () => "") {
+  if (EXAMPLE_DIR.test(path)) return true;
+  const dir = posix8.dirname(path) === "." ? "" : posix8.dirname(path);
+  const names = [path, dir].filter((n) => n.includes("/"));
+  if (!names.length) return false;
+  for (const text of /* @__PURE__ */ new Set([readme(""), readme(dir)])) {
+    const lines7 = text.split("\n");
+    for (let i = 0; i < lines7.length; i++) {
+      if (!names.some((n) => lines7[i].includes(n))) continue;
+      if (EXAMPLE_WORD.test(lines7[i]) || lines7.slice(Math.max(0, i - 3), i).some((l) => /\S/.test(l) && EXAMPLE_WORD.test(l))) return true;
+    }
+  }
+  return false;
+}
+function entryPoints(ctx) {
+  const paths = new Set(ctx.files.map((f) => f.path));
+  const out = /* @__PURE__ */ new Set();
+  const js = (dir, p) => {
+    const raw = posix8.normalize(posix8.join(dir, p)).replace(/^\.\//, "");
+    const base = raw.replace(/\.(js|mjs|cjs|jsx)$/, "");
+    const alt = base.replace(/(^|\/)(dist|build|lib|out)\//, "$1src/");
+    const hit = [raw, ...JS_EXT3.map((e) => base + e), ...JS_EXT3.map((e) => alt + e)].find((x) => paths.has(x));
+    if (hit) out.add(hit);
+  };
+  for (const f of ctx.files) {
+    if (!ctx.production.has(f.path)) continue;
+    if (f.language === "go" && /^package\s+main\b/m.test(f.content)) out.add(f.path);
+    if (f.language === "python" && (/^if\s+__name__\s*==\s*["']__main__["']\s*:/m.test(f.content) || /(^|\/)(__main__|manage|wsgi|asgi)\.py$/.test(f.path))) out.add(f.path);
+  }
+  for (const f of ctx.facts) {
+    const name2 = posix8.basename(f.path);
+    const dir = posix8.dirname(f.path) === "." ? "" : posix8.dirname(f.path);
+    if (name2 === "package.json") {
+      let p;
+      try {
+        p = JSON.parse(f.content);
+      } catch {
+        continue;
+      }
+      const bins = typeof p.bin === "string" ? [p.bin] : p.bin && typeof p.bin === "object" ? Object.values(p.bin).filter((v) => typeof v === "string") : [];
+      for (const b of bins) js(dir, b);
+      const unreadBin = bins.some((b) => !/node_modules/.test(b) && !/\.[cm]?[jt]sx?$/.test(b));
+      if (p.private || unreadBin || "electron" in { ...p.dependencies, ...p.devDependencies }) {
+        if (typeof p.main === "string") js(dir, p.main);
+        for (const n of ["server", "app", "main", "index", "src/server", "src/app", "src/main", "src/index"]) js(dir, n);
+      }
+      for (const [k, v] of Object.entries(p.scripts ?? {})) {
+        if (!/^(start|serve|server|prod|production|start:prod)$/.test(k) || typeof v !== "string") continue;
+        for (const m of v.matchAll(/(?:^|[\s;&|])(?:node|nodemon|ts-node|babel-node|tsx|bun(?:\s+run)?|deno\s+run(?:\s+-\S+)*|pm2\s+start)\s+(?:--?\S+\s+)*([^\s;&|]+\.[cm]?[jt]sx?)\b/g)) js(dir, m[1]);
+      }
+    }
+    if (/^(pyproject\.toml|setup\.py|setup\.cfg)$/.test(name2)) {
+      for (const m of f.content.matchAll(/(?:=\s*["']?|["']\s*[\w.-]+\s*=\s*)([A-Za-z_][\w.]*):[A-Za-z_][\w.]*/g)) {
+        for (const root of [dir, posix8.join(dir, "src")]) {
+          const base = posix8.join(root, m[1].replace(/\./g, "/")).replace(/^\.\//, "");
+          for (const p of [`${base}.py`, `${base}/__init__.py`, `${base}/__main__.py`]) if (paths.has(p)) out.add(p);
+        }
+      }
+    }
+  }
+  const pythonLibrary = ctx.facts.some((f) => /^(setup\.py|setup\.cfg|pyproject\.toml)$/.test(f.path));
+  if (!pythonLibrary) {
+    for (const n of ["app.py", "main.py", "server.py", "src/app.py", "src/main.py", "src/server.py"]) if (paths.has(n)) out.add(n);
+  }
+  for (const p of out) if (demoProgram(p, ctx.readme)) out.delete(p);
+  return out;
+}
+function reachableFiles(ctx) {
+  const imports = /* @__PURE__ */ new Map();
+  for (const [to, from] of ctx.importers) for (const f of from) (imports.get(f) ?? imports.set(f, []).get(f)).push(to);
+  const seen = /* @__PURE__ */ new Set();
+  const queue = [...entryPoints(ctx)];
+  while (queue.length) {
+    const p = queue.pop();
+    if (seen.has(p) || !ctx.production.has(p)) continue;
+    seen.add(p);
+    for (const q of imports.get(p) ?? []) queue.push(q);
+  }
+  return seen;
+}
+function exampleOnlyConfigs(ctx) {
+  const shipped = shippedSources(ctx.files, ctx.facts, ctx.readme);
+  const out = /* @__PURE__ */ new Map();
+  for (const f of ctx.files) {
+    if (!CONFIG_LANGS2.has(f.language) || matches(shipped, f.path)) continue;
+    for (const [key2, why] of shipped.example.by) {
+      if (typeof key2 === "string" ? f.path === key2 || f.path.startsWith(`${key2}/`) : key2.test(f.path)) {
+        out.set(f.path, why);
+        break;
+      }
+    }
+  }
+  return out;
+}
+function referencedConfigs(ctx) {
+  const configs = ctx.files.filter((f) => CONFIG_LANGS2.has(f.language) && ctx.production.has(f.path));
+  const shipped = shippedSources(ctx.files, ctx.facts, ctx.readme);
+  const out = new Set(configs.filter((f) => matches(shipped, f.path)).map((f) => f.path));
+  for (const f of configs) {
+    for (const pattern of includePatterns(f)) {
+      const re = tailMatcher(pattern);
+      if (re) {
+        for (const g of configs) if (g.path !== f.path && re.test(g.path)) out.add(g.path);
+      }
+    }
+  }
+  return out;
+}
+function mountedConfigMap(content) {
+  const names = [];
+  for (const doc of content.split(/^---\s*$/m)) {
+    if (!/^\s*kind:\s*ConfigMap\b/m.test(doc)) continue;
+    const m = doc.match(/^\s*metadata:\s*\{[^}]*?\bname:\s*["']?([\w.-]+)/m) ?? doc.match(/^\s*metadata:\s*\n(?:\s+[\w.-]+:.*\n)*?\s+name:\s*["']?([\w.-]+)/m);
+    if (m) names.push(m[1]);
+  }
+  const esc3 = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return names.some((n) => new RegExp(`configMap:\\s*(?:\\{[^}]*?\\bname:\\s*["']?${esc3(n)}\\b|\\n(?:\\s+[\\w.-]+:.*\\n)*?\\s+name:\\s*["']?${esc3(n)}\\b)`).test(content));
+}
+function usedConfigs(ctx) {
+  const configs = ctx.files.filter((f) => CONFIG_LANGS2.has(f.language) && ctx.production.has(f.path));
+  const shipped = shippedSources(ctx.files, ctx.facts, ctx.readme);
+  const used = /* @__PURE__ */ new Set();
+  for (const f of configs) {
+    if (MAIN_CONFIG.test(posix8.basename(f.path)) || LOADED_DIR.test(f.path) || matches(shipped, f.path)) used.add(f.path);
+    else if (/\.ya?ml$/i.test(f.path) && mountedConfigMap(f.content)) used.add(f.path);
+  }
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const f of configs) {
+      if (!used.has(f.path)) continue;
+      for (const pattern of includePatterns(f)) {
+        const re = tailMatcher(pattern);
+        if (!re) continue;
+        for (const g of configs) {
+          if (!used.has(g.path) && re.test(g.path)) {
+            used.add(g.path);
+            changed = true;
+          }
+        }
+      }
+    }
+  }
+  return used;
+}
+function legacyCipherReach(ctx, facts) {
+  const byPath = new Map(ctx.files.map((f) => [f.path, f]));
+  let reached = null;
+  let configs = null;
+  return (f) => {
+    if (!isLegacyCipher(f)) return null;
+    const src2 = byPath.get(f.file);
+    const content = src2?.content ?? "";
+    if (/^\/\/ Code generated .* DO NOT EDIT\.$|@generated\b|^# Generated by|auto-generated|autogenerated/im.test(content.slice(0, 2e3))) return REASON.generated;
+    if (f.language === "go" && /^package tls\b/m.test(content) && /Copyright \d{4} The Go Authors/.test(content.slice(0, 400))) return REASON.tlsCopy;
+    if (/(^|\/)(scan|scans|scanner|scanners|probe|probes|tlsprobe)(\/|[-_.])/i.test(f.file)) return REASON.scanner;
+    if (/\.legacy-cipher$/.test(f.ruleId)) {
+      if (protocolRequired(f.file, content, f.line)) return REASON.protocol;
+      if (!CODE_LANGS2.has(f.language)) return REASON.notTraced;
+      reached ??= reachableFiles(ctx);
+      if (!reached.has(f.file)) return REASON.codeUnreached;
+      return f.language !== "go" || goFunctionReached(ctx, f.file, f.line, reached) ? null : REASON.functionUnreached;
+    }
+    if (CONFIG_LANGS2.has(f.language)) {
+      const line = content.split("\n")[f.line - 1] ?? "";
+      const at2 = f.snippet ? line.indexOf(f.snippet.slice(0, 20)) : -1;
+      const cond = conditionAt(content, f.line, at2 > 0 ? at2 : 0);
+      if (cond) return REASON[cond];
+      configs ??= usedConfigs(ctx);
+      return configs.has(f.file) ? suitesOff(f, facts, ctx.files, line) : REASON.configUnused;
+    }
+    if (CODE_LANGS2.has(f.language)) {
+      reached ??= reachableFiles(ctx);
+      return reached.has(f.file) ? suitesOff(f, facts, ctx.files, content.split("\n")[f.line - 1] ?? "") : REASON.codeUnreached;
+    }
+    return REASON.codeUnreached;
+  };
+}
+function noTlsListenerConfigs(ctx) {
+  const configs = ctx.files.filter((f) => CONFIG_LANGS2.has(f.language));
+  const edges = /* @__PURE__ */ new Map();
+  const link = (a, b) => {
+    (edges.get(a) ?? edges.set(a, /* @__PURE__ */ new Set()).get(a)).add(b);
+    (edges.get(b) ?? edges.set(b, /* @__PURE__ */ new Set()).get(b)).add(a);
+  };
+  const unresolved = /* @__PURE__ */ new Set();
+  for (const f of configs) {
+    for (const pattern of includePatterns(f)) {
+      const re = tailMatcher(pattern);
+      const hits = re ? configs.filter((g) => g.path !== f.path && re.test(g.path)) : [];
+      for (const g of hits) link(f.path, g.path);
+      if (!hits.length && !NOT_SERVERS.test(pattern)) unresolved.add(f.path);
+    }
+  }
+  const out = /* @__PURE__ */ new Set();
+  const seen = /* @__PURE__ */ new Set();
+  for (const start of configs) {
+    if (seen.has(start.path)) continue;
+    const group = [];
+    const queue = [start.path];
+    while (queue.length) {
+      const p = queue.pop();
+      if (seen.has(p)) continue;
+      seen.add(p);
+      const f = configs.find((x) => x.path === p);
+      if (f) group.push(f);
+      for (const q of edges.get(p) ?? []) queue.push(q);
+    }
+    const code2 = (f) => stripComments(f.content, f.language);
+    const tls2 = group.some((f) => f.language === "caddy" || TLS_LISTENER[f.language]?.test(code2(f)));
+    const servers = group.some((f) => SERVER_BLOCK[f.language]?.test(code2(f)));
+    if (!tls2 && servers && !group.some((f) => unresolved.has(f.path))) for (const f of group) out.add(f.path);
+  }
+  return out;
+}
+function scopesAt(code2, offset, language) {
+  const out = [];
+  if (language === "nginx") {
+    const stack = [];
+    const open3 = [];
+    for (let i = 0; i < code2.length; i++) {
+      if (code2[i] === "{") stack.push(i);
+      else if (code2[i] === "}" && stack.length) {
+        const s = stack.pop();
+        if (s < offset && offset < i) open3.push([s, i]);
+      }
+    }
+    out.push(...open3);
+  } else {
+    for (const m of code2.matchAll(/<VirtualHost\b[\s\S]*?<\/VirtualHost>/gi)) if (m.index < offset && offset < m.index + m[0].length) out.push([m.index, m.index + m[0].length]);
+  }
+  return [...out, [0, code2.length]];
+}
+function tls12AtMost(ctx, path, line) {
+  const configs = ctx.files.filter((f2) => f2.language === "nginx" || f2.language === "apache");
+  const at2 = (f2, offset, seen) => {
+    const rule = PROTOCOLS[f2.language];
+    if (!rule || seen.has(f2.path)) return false;
+    const code2 = stripComments(f2.content, f2.language);
+    const scopes = scopesAt(code2, offset, f2.language);
+    for (let i = 0; i < scopes.length; i++) {
+      const [from, to] = scopes[i];
+      const lists = [...code2.matchAll(rule.re)].filter((m) => m.index >= from && m.index < to && scopesAt(code2, m.index + m[0].length, f2.language)[0][0] === from);
+      if (lists.length) return lists.every((m) => rule.tls13(m[1]) === false);
+    }
+    const next = /* @__PURE__ */ new Set([...seen, f2.path]);
+    const includers = configs.flatMap((g) => {
+      if (g.path === f2.path || g.language !== f2.language) return [];
+      const gCode = stripComments(g.content, g.language);
+      return includePatterns({ ...g, content: gCode }).filter((p) => tailMatcher(p)?.test(f2.path)).map((p) => ({ g, offset: gCode.indexOf(p) }));
+    });
+    return includers.length > 0 && includers.every(({ g, offset: offset2 }) => at2(g, offset2, next));
+  };
+  const f = configs.find((x) => x.path === path);
+  if (!f) return false;
+  return at2(f, f.content.split("\n").slice(0, line - 1).join("\n").length + (line > 1 ? 1 : 0) + 1, /* @__PURE__ */ new Set());
+}
+function codeTls12AtMost(content, language, line) {
+  const code2 = stripComments(content, language === "go" ? "go" : "python");
+  const lines7 = code2.split("\n");
+  if (language === "go") {
+    const at2 = lines7.slice(0, line - 1).join("\n").length + 1;
+    const pin = code2.indexOf("CurvePreferences", at2);
+    if (pin < 0 || pin > at2 + (lines7[line - 1]?.length ?? 0)) return false;
+    let depth = 0;
+    let open3 = pin;
+    while (--open3 >= 0 && !(code2[open3] === "{" && depth === 0)) depth += code2[open3] === "}" ? 1 : code2[open3] === "{" ? -1 : 0;
+    if (open3 < 0 || !/\btls\.Config\s*$/.test(code2.slice(Math.max(0, open3 - 40), open3))) return false;
+    let end = open3;
+    for (depth = 0; end < code2.length; end++) {
+      if (code2[end] === "{") depth++;
+      else if (code2[end] === "}" && --depth === 0) break;
+    }
+    return /\bMaxVersion\s*:\s*tls\.Version(?:SSL30|TLS1[012])\b/.test(code2.slice(open3, end));
+  }
+  if (language !== "python") return false;
+  const ctx = lines7[line - 1]?.match(/([\w.]+)\.set_ecdh_curve\s*\(/)?.[1];
+  if (!ctx) return false;
+  const made = lines7.slice(0, line - 1).reverse().find((l) => new RegExp(`(?:^|[^\\w.])${ctx.replace(/\./g, "\\.")}\\s*(?::[^=]+)?=[^=]`).test(l));
+  return !!made && /\bPROTOCOL_(?:SSLv\d\w*|TLSv1(?:_[12])?)\b/.test(made);
+}
+function quantumReach(ctx) {
+  const byPath = new Map(ctx.files.map((f) => [f.path, f]));
+  let reached = null;
+  let configs = null;
+  let noListener = null;
+  return (f) => {
+    if (f.category !== "pq-key-exchange") return null;
+    const content = byPath.get(f.file)?.content ?? "";
+    if (f.language === "dockerfile") {
+      if (TEST_IMAGE.test(content) || DEV_IMAGE.test(posix8.basename(f.file))) return REASON.testImage;
+      const image = byPath.get(f.file);
+      const v = image ? imageVerdict(ctx, image, f.line, f.ruleId) : null;
+      return v === "noProgram" ? REASON.imageNoProgram : v === "cannotBuild" ? REASON.imageCannotBuild : v === "noTls" ? REASON.imageNoTls : null;
+    }
+    if (/^\/\/ Code generated .* DO NOT EDIT\.$|@generated\b|^# Generated by|auto-generated|autogenerated/im.test(content.slice(0, 2e3))) return REASON.generated;
+    if (/(^|\/)\w*spoof\w*(\/|[-_.])/i.test(f.file)) return REASON.spoof;
+    if (/(^|\/)(scan|scans|scanner|scanners|probe|probes|tlsprobe)(\/|[-_.])/i.test(f.file)) return REASON.scanner;
+    if (CONFIG_LANGS2.has(f.language)) {
+      const line = content.split("\n")[f.line - 1] ?? "";
+      const at2 = f.snippet ? line.indexOf(f.snippet.slice(0, 20)) : -1;
+      const cond = conditionAt(content, f.line, at2 > 0 ? at2 : 0);
+      if (cond) return REASON[cond];
+      configs ??= usedConfigs(ctx);
+      if (!configs.has(f.file)) return REASON.configUnused;
+      noListener ??= noTlsListenerConfigs(ctx);
+      if (noListener.has(f.file)) return REASON.noListener;
+      return tls12AtMost(ctx, f.file, f.line) ? REASON.noTls13 : null;
+    }
+    if (CODE_LANGS2.has(f.language)) {
+      reached ??= reachableFiles(ctx);
+      if (!reached.has(f.file)) return REASON.codeUnreached;
+      if (codeTls12AtMost(content, f.language, f.line)) return REASON.noTls13;
+      return f.language !== "go" || goFunctionReached(ctx, f.file, f.line, reached) ? null : REASON.functionUnreached;
+    }
+    if (f.language === "java" || f.language === "csharp") return REASON.notTraced;
+    return null;
+  };
+}
+function protocolRequired(path, content, line) {
+  if (PROTOCOL2.test(path.replace(/[/_.-]/g, " "))) return true;
+  const lines7 = content.split("\n");
+  return PROTOCOL2.test(lines7.slice(Math.max(0, line - 31), line + 30).join("\n"));
+}
+function goFunctionReached(ctx, path, line, reached) {
+  const dir = posix8.dirname(path);
+  const pkg = ctx.files.filter((g) => g.language === "go" && posix8.dirname(g.path) === dir && ctx.production.has(g.path));
+  if (pkg.some((g) => /^package\s+main\b/m.test(g.content))) return true;
+  const fns = [];
+  let target = null;
+  for (const g of pkg) {
+    const code2 = stripComments(g.content, "go");
+    const lineStart2 = g.path === path ? g.content.split("\n").slice(0, line - 1).join("\n").length + 1 : -1;
+    for (const fn of functionsIn(g.content, code2, "go")) {
+      fns.push({ fn, code: code2 });
+      if (lineStart2 >= 0 && fn.start <= lineStart2 && lineStart2 < fn.end) target = fn;
+    }
+  }
+  if (!target || target.name === "init") return true;
+  const outside = /* @__PURE__ */ new Set();
+  for (const g of pkg) {
+    for (const from of ctx.importers.get(g.path) ?? []) {
+      if (!reached.has(from) || posix8.dirname(from) === dir) continue;
+      const src2 = ctx.files.find((x) => x.path === from)?.content ?? "";
+      for (const m of src2.matchAll(/\.([A-Z]\w*)\b/g)) outside.add(m[1]);
+    }
+  }
+  const seen = /* @__PURE__ */ new Set();
+  const queue = fns.filter(({ fn }) => fn.name === "init" || outside.has(fn.name));
+  while (queue.length) {
+    const cur = queue.pop();
+    if (seen.has(cur.fn)) continue;
+    seen.add(cur.fn);
+    const body = cur.code.slice(cur.fn.bodyStart, cur.fn.end);
+    const called = new Set([...body.matchAll(/\b([A-Za-z_]\w*)\s*\(/g)].map((m) => m[1]));
+    for (const next of fns) if (!seen.has(next.fn) && called.has(next.fn.name)) queue.push(next);
+  }
+  return seen.has(target);
+}
+var LEGACY_RULE, isLegacyCipher, REASON, CONFIG_LANGS2, CODE_LANGS2, MAIN_CONFIG, LOADED_DIR, globToRegex, matches, EXAMPLE_WORD, EXAMPLE_DIR, JS_EXT3, TLS_LISTENER, NOT_SERVERS, SERVER_BLOCK, PROTOCOLS, DEV_IMAGE, TEST_IMAGE, PROTOCOL2;
+var init_reach = __esm({
+  "src/engine/reach.ts"() {
+    "use strict";
+    init_functions();
+    init_image_tls();
+    init_source();
+    init_weak_suites();
+    init_scope();
+    LEGACY_RULE = /\.(legacy-cipher|tls-weak-ciphers|tls-ciphers)$/;
+    isLegacyCipher = (f) => f.category === "weak-cipher" && LEGACY_RULE.test(f.ruleId);
+    REASON = {
+      protocol: "required by the protocol this code implements (such as DES inside NTLM), so it is not counted",
+      notTraced: "Java and C# code is not traced to a program entry point, so nothing shows this code runs",
+      functionUnreached: "in a package the program imports, but in a function nothing outside the package calls",
+      generated: "generated code",
+      scanner: "a scanner or probe, which has to speak old ciphers to test other servers",
+      tlsCopy: "a copy of Go's crypto/tls, which keeps old ciphers for compatibility",
+      conditional: "an alternate setting inside a template condition, used only in some setups",
+      versionGated: "a setting used only with some server versions",
+      configUnused: "no main config includes this file and no Dockerfile or compose file ships it",
+      codeUnreached: "library code that no program entry point in this repo reaches",
+      noListener: "this server config and the configs it connects to have no TLS listener, so the setting applies to no connection",
+      testImage: "a development or test image (it builds a test binary or is named for one), not one the project ships",
+      noTls13: "this server allows TLS 1.2 at most, and post-quantum key exchange needs TLS 1.3, so turn on TLS 1.3 first",
+      imageNoProgram: "no program in this repo is built or run on this image",
+      imageCannotBuild: "go.mod needs a newer Go than this image has, so the image cannot build the program",
+      imageNoTls: "the program built or run on this image shows no TLS connection in its code",
+      spoof: "builds a spoofed or decoy handshake, not a connection that carries data"
+    };
+    CONFIG_LANGS2 = /* @__PURE__ */ new Set(["nginx", "apache", "caddy"]);
+    CODE_LANGS2 = /* @__PURE__ */ new Set(["go", "js", "python"]);
+    MAIN_CONFIG = /^(?:etc\.(?:[\w-]+\.)*)?(?:(?:nginx|httpd|apache2)\.conf|Caddyfile|default(?:\.conf)?|default-ssl\.conf|ssl\.conf)(?:\.(?:template|tmpl|tpl|j2|jinja2?))?$/i;
+    LOADED_DIR = /(^|\/)(sites-enabled|conf\.d|conf-enabled|http\.d|vhosts\.d|stream\.d)\//;
+    globToRegex = (glob) => new RegExp(`(^|/)${glob.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]")}$`);
+    matches = (s, path) => s.prefix.some((p) => path === p || path.startsWith(`${p}/`)) || s.glob.some((g) => g.test(path));
+    EXAMPLE_WORD = /(?<!\bfor )\b(?:examples?|demo(?:s|nstrates?|nstration)?|samples?)\b/i;
+    EXAMPLE_DIR = /(^|\/)_?(examples?|demos?|samples?)(\/|$)/i;
+    JS_EXT3 = ["", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts", "/index.ts", "/index.js", "/index.mjs"];
+    TLS_LISTENER = {
+      nginx: /^\s*(?:listen\s+[^;]*\b(?:ssl|quic)\b|ssl_certificate\s|ssl\s+on\s*;)/m,
+      apache: /^\s*(?:SSLEngine\s+on\b|SSLCertificateFile\s)/im
+    };
+    NOT_SERVERS = /mime\.types|\.types$|fastcgi|uwsgi_params|scgi_params|proxy_params|koi-|win-utf|modules?-(?:enabled|available)|\.load$/i;
+    SERVER_BLOCK = { nginx: /^\s*server\s*\{/m, apache: /<VirtualHost\b/i };
+    PROTOCOLS = {
+      nginx: { re: /^[ \t]*ssl_protocols\s+([^;]+);/gm, tls13: (v) => /[{$@%<]/.test(v) ? null : /TLSv1\.3/i.test(v) },
+      // "all" includes TLS 1.3 unless "-TLSv1.3" takes it out; a list of only "-" entries starts from the default, all.
+      apache: {
+        re: /^[ \t]*SSLProtocol\s+(.+)$/gim,
+        tls13: (v) => {
+          if (/[{$@%<]/.test(v)) return null;
+          const t = v.trim().split(/\s+/);
+          if (t.some((x) => /^-TLSv1\.3$/i.test(x))) return false;
+          return t.some((x) => /^\+?(?:all|TLSv1\.3)$/i.test(x)) || t.every((x) => /^[+-]/.test(x)) && !t.some((x) => /^-all$/i.test(x));
+        }
+      }
+    };
+    DEV_IMAGE = /^(?:Dockerfile|Containerfile)[.-](?:dev|devel|development|test|tests|testing|ci|cover|coverage|debug)$|^(?:dev|test|ci|debug)\.Dockerfile$/i;
+    TEST_IMAGE = /^\s*RUN\b[^\n]*\bgo\s+test\b|^\s*(?:ENTRYPOINT|CMD)\b[^\n]*\.test\b/m;
+    PROTOCOL2 = /\b(?:ntlm\w*|lanman\w*|lm_?(?:hash|response|password)\w*|lmv?2\w*|ms-?chap\w*|vnc\w*|rfb|snmp\w*|usm|kerberos|krb5?\w*)\b/i;
+  }
+});
+
+// src/engine/usage.ts
+function cryptoUsage(files) {
+  const usage = { files: files.length, languages: {}, tlsConfigs: 0, cryptoCalls: 0 };
+  for (const f of files) {
+    usage.languages[f.language] = (usage.languages[f.language] ?? 0) + 1;
+    const tls2 = TLS[f.language];
+    const calls = CALLS[f.language];
+    const imports = IMPORTS[f.language];
+    if (!tls2 && !calls) continue;
+    const code2 = stripComments(f.content, f.language);
+    if (tls2?.test(code2)) usage.tlsConfigs++;
+    if (!calls || f.language === "go" && !GO_CRYPTO_IMPORT.test(code2)) continue;
+    for (const line of code2.split("\n")) if (calls.test(line) || imports?.test(line)) usage.cryptoCalls++;
+  }
+  return usage;
+}
+function cryptoFound(usage, findings) {
+  return usage.tlsConfigs + usage.cryptoCalls + findings > 0;
+}
+var TLS, CALLS, IMPORTS, GO_CRYPTO_IMPORT;
+var init_usage = __esm({
+  "src/engine/usage.ts"() {
+    "use strict";
+    init_source();
+    TLS = {
+      nginx: /\bssl_(?:protocols|ciphers|ecdh_curve|certificate|conf_command|prefer_server_ciphers|session_\w+|stapling)\b|\blisten\b[^;\n]*\bssl\b|\bproxy_ssl_\w+/,
+      apache: /\bSSL(?:Engine|Protocol|CipherSuite|OpenSSLConfCmd|CertificateFile|ProxyEngine|HonorCipherOrder)\b/,
+      caddy: /^\s*(?:tls\b|curves\b|protocols\b)|"tls_connection_policies"|"tls"\s*:/m,
+      openssl: /\b(?:MinProtocol|MaxProtocol|CipherString|Ciphersuites|Groups|Curves)\s*=/,
+      js: /\btls\.(?:createServer|connect|createSecureContext|TLSSocket)\b|\bhttps\.(?:createServer|Agent)\b|\b(?:ecdhCurve|secureProtocol|secureOptions|minVersion|maxVersion)\s*:/,
+      go: /\btls\.(?:Config|Listen|Dial|DialWithDialer|Server|Client|NewListener)\b|"crypto\/tls"/,
+      python: /\bssl\.(?:create_default_context|SSLContext|wrap_socket|PROTOCOL_\w+|TLSVersion)\b|\bset_(?:ecdh_curve|groups|ciphers)\(/,
+      java: /\bSSL(?:Context|Engine|ServerSocket|ServerSocketFactory|SocketFactory|Parameters)\b|\bsetNamedGroups\(|jdk\.tls\.|https\.protocols/,
+      csharp: /\bSslStream\b|\bSslProtocols\b|\bSsl(?:Server|Client)AuthenticationOptions\b|\bServicePointManager\.SecurityProtocol\b/
+    };
+    CALLS = {
+      js: /\bcrypto\.(?:createHash|createHmac|createCipheriv|createDecipheriv|createCipher|createDecipher|createSign|createVerify|sign|verify|generateKeyPair(?:Sync)?|generateKey(?:Sync)?|randomBytes|randomInt|randomUUID|scrypt(?:Sync)?|pbkdf2(?:Sync)?|hkdf(?:Sync)?|createECDH|createDiffieHellman|diffieHellman|publicEncrypt|privateDecrypt|privateEncrypt|publicDecrypt|getRandomValues|createPrivateKey|createPublicKey|createSecretKey|hash)\(|\bsubtle\.(?:encrypt|decrypt|sign|verify|digest|importKey|exportKey|generateKey|deriveKey|deriveBits|wrapKey|unwrapKey)\(|\bjwt\.(?:sign|verify)\(|\b(?:bcrypt|bcryptjs|argon2)\.(?:hash|compare|verify)\w*\(|\bCryptoJS\.\w+|\bforge\.(?:md|cipher|pki|hmac)\./,
+      go: /\b(?:sha1|sha256|sha512|sha3|md5|hmac|aes|cipher|rsa|ecdsa|ed25519|ecdh|elliptic|subtle|pbkdf2|bcrypt|scrypt|hkdf|argon2|chacha20poly1305|mlkem|x509)\.[A-Z]\w*\(|\brand\.(?:Read|Int|Prime)\(/,
+      python: /\b(?:hashlib|hmac|secrets)\.\w+\(|\b(?:Fernet|AESGCM|AESCCM|ChaCha20Poly1305|Cipher|PBKDF2HMAC|Scrypt|HKDF)\(|\b(?:rsa|ec|ed25519|x25519|dsa|dh)\.generate_private_key\(|\bAES\.new\(|\bjwt\.(?:encode|decode)\(|\bbcrypt\.\w+\(|\bnacl\.\w+\./,
+      java: /\b(?:MessageDigest|Cipher|Mac|Signature|KeyPairGenerator|KeyGenerator|KeyAgreement|SecretKeyFactory|KeyFactory|SecureRandom)\.getInstance\w*\(|\bnew\s+(?:SecureRandom|SecretKeySpec|GCMParameterSpec|PBEKeySpec)\(|\bJwts\.\w+\(|\bBCrypt\.\w+\(/,
+      csharp: /\b(?:SHA1|SHA256|SHA384|SHA512|MD5|HMACSHA1|HMACSHA256|HMACSHA384|HMACSHA512|Aes|RSA|ECDsa|ECDiffieHellman|TripleDES|DES|RC2|RandomNumberGenerator|Rfc2898DeriveBytes)\.(?:Create|HashData|Fill|GetBytes|GetInt32|Pbkdf2)\(|\bnew\s+(?:AesGcm|AesCcm|ChaCha20Poly1305|HMACSHA\d+|Rfc2898DeriveBytes|RNGCryptoServiceProvider)\(/
+    };
+    IMPORTS = {
+      js: /\b(?:require\(\s*|from\s+|import\s+)["'](?:node:crypto|crypto|jsonwebtoken|jose|bcrypt|bcryptjs|argon2|crypto-js|node-forge|tweetnacl|@noble\/[\w-]+)["']/,
+      python: /^\s*(?:from|import)\s+(?:hashlib|hmac|secrets|cryptography|Crypto|Cryptodome|nacl|jwt|bcrypt|argon2|passlib)\b/,
+      java: /^\s*import\s+(?:javax\.crypto|java\.security\.(?:MessageDigest|SecureRandom|Signature|KeyPair\w*|KeyFactory|spec)|org\.bouncycastle)\b/,
+      csharp: /^\s*using\s+System\.Security\.Cryptography\b/
+    };
+    GO_CRYPTO_IMPORT = /"(?:crypto\/[\w/]+|golang\.org\/x\/crypto\/[\w/]+)"/;
+  }
+});
+
 // src/engine/scan.ts
-import { posix as posix4 } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { posix as posix9 } from "node:path";
 function riskScore(tier, severity, contexts) {
   if (severity === "info") return 0;
   const ctx = contexts.reduce((s, c) => s + CONTEXT_ADD[c], 0);
@@ -18123,16 +19739,17 @@ function buildFinding(file, raw) {
     score: riskScore(raw.tier, raw.severity, contexts),
     fix: raw.fix,
     asset: raw.asset,
-    data: raw.data
+    data: raw.data,
+    ...raw.advisory ? { advisoryReason: raw.advisory } : {}
   };
 }
 function compatComment(content, code2, offset) {
   const end = content.indexOf("\n", offset);
   let start = content.lastIndexOf("\n", offset - 1) + 1;
   for (let n = 0; n < 15 && start > 0; n++) start = content.lastIndexOf("\n", start - 2) + 1;
-  const stop = end < 0 ? content.length : end;
+  const stop2 = end < 0 ? content.length : end;
   let text = "";
-  for (let i = start; i < stop; i++) text += content[i] !== code2[i] ? content[i] : content[i] === "\n" ? "\n" : " ";
+  for (let i = start; i < stop2; i++) text += content[i] !== code2[i] ? content[i] : content[i] === "\n" ? "\n" : " ";
   const m = text.match(COMPAT_COMMENT);
   if (!m) return null;
   const line = text.split("\n").find((l) => COMPAT_COMMENT.test(l)) ?? m[0];
@@ -18155,16 +19772,16 @@ function scanFile(file, facts) {
       fix: { kind: "none" }
     } : found;
     if (raw.category === "weak-hash" && /\.weak-hash\.non-security$/.test(raw.ruleId)) continue;
-    const compat = raw.category === "pq-key-exchange" && raw.fix.kind === "codemod" ? compatComment(file.content, ctx.code, raw.offset) : null;
+    const compat = raw.category === "pq-key-exchange" && (raw.fix.kind === "codemod" || raw.data?.runtime) ? compatComment(file.content, ctx.code, raw.offset) : null;
     const f = toFinding(
       file,
-      compat ? { ...raw, fix: { kind: "issue", reason: `A comment by this pin describes it as a compatibility workaround ("${compat}"). Adding the hybrid group changes the handshake those peers see, so it is not changed automatically: test against them, then put ${String(raw.data?.pqGroup ?? "X25519MLKEM768")} first in the list and keep the rest.` } } : raw
+      compat ? { ...raw, ...raw.data?.runtime ? { data: { ...raw.data, runtime: "person" } } : {}, fix: raw.fix.kind !== "codemod" ? raw.fix : { kind: "issue", reason: `A comment by this pin describes it as a compatibility workaround ("${compat}"). Adding the hybrid group changes the handshake those peers see, so it is not changed automatically: test against them, then put ${String(raw.data?.pqGroup ?? "X25519MLKEM768")} first in the list and keep the rest.` } } : raw
     );
     const quoted = quotedCode(file, raw.offset, raw.match);
     if (quoted) f.nonProduction = quoted;
-    const key = `${raw.ruleId}:${raw.offset}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const key2 = `${raw.ruleId}:${raw.offset}`;
+    if (seen.has(key2)) continue;
+    seen.add(key2);
     const n = nth.get(f.fingerprint) ?? 0;
     nth.set(f.fingerprint, n + 1);
     if (n > 0) f.fingerprint = fingerprint(f.fingerprint, n);
@@ -18184,17 +19801,54 @@ async function scanRepo(root, opts = {}) {
     const why = f.nonProduction ?? nonProductionContent(f);
     if (why) reason.set(f.path, why);
   }
+  const readme = /* @__PURE__ */ new Map();
+  const testReadme = (dir) => {
+    if (!readme.has(dir)) {
+      const hit = ["README.md", "README", "README.txt", "readme.md"].some((n) => {
+        const p = posix9.join(root, dir, n);
+        try {
+          return existsSync(p) && readmeSaysTests(readFileSync(p, "utf8").slice(0, 2e4));
+        } catch {
+          return false;
+        }
+      });
+      readme.set(dir, hit);
+    }
+    return readme.get(dir);
+  };
+  for (const f of walked.files) {
+    if (reason.has(f.path)) continue;
+    let dir = posix9.dirname(f.path);
+    for (let up = 0; up < 3 && dir !== "."; up++, dir = posix9.dirname(dir)) {
+      if (testReadme(dir)) {
+        reason.set(f.path, "its README says it is for tests");
+        break;
+      }
+    }
+  }
   const goModules = {};
   for (const f of walked.facts) {
-    const mod = posix4.basename(f.path) === "go.mod" ? f.content.match(/^module\s+(\S+)/m)?.[1] : null;
-    if (mod) goModules[posix4.dirname(f.path) === "." ? "" : posix4.dirname(f.path)] = mod;
+    const mod = posix9.basename(f.path) === "go.mod" ? f.content.match(/^module\s+(\S+)/m)?.[1] : null;
+    if (mod) goModules[posix9.dirname(f.path) === "." ? "" : posix9.dirname(f.path)] = mod;
+  }
+  if (!Object.keys(goModules).length) {
+    const goDirs = new Set(walked.files.filter((f) => f.language === "go").map((f) => posix9.dirname(f.path)).filter((d) => d !== "."));
+    const votes = /* @__PURE__ */ new Map();
+    for (const f of walked.files) {
+      if (f.language !== "go") continue;
+      for (const m of f.content.matchAll(/"([\w.-]+\.[\w.-]+\/[\w./-]+)"/g)) {
+        for (const d of goDirs) if (m[1].endsWith(`/${d}`)) votes.set(m[1].slice(0, -d.length - 1), (votes.get(m[1].slice(0, -d.length - 1)) ?? 0) + 1);
+      }
+    }
+    const best = [...votes].sort((a, b) => b[1] - a[1])[0];
+    if (best && best[0].split("/").length >= 2) goModules[""] = best[0];
   }
   const publishedJsDirs = [];
   const unpublishedJsDirs = [];
   const jsPackages = [];
   for (const f of walked.facts) {
-    if (posix4.basename(f.path) !== "package.json") continue;
-    const dir = posix4.dirname(f.path) === "." ? "" : posix4.dirname(f.path);
+    if (posix9.basename(f.path) !== "package.json") continue;
+    const dir = posix9.dirname(f.path) === "." ? "" : posix9.dirname(f.path);
     const deps = jsPackage(dir, f.content);
     if (deps) jsPackages.push(deps);
     try {
@@ -18207,7 +19861,8 @@ async function scanRepo(root, opts = {}) {
   const pythonLibrary = walked.facts.some((f) => /^(setup\.py|setup\.cfg|pyproject\.toml)$/.test(f.path) && (f.path !== "pyproject.toml" || /^\[(project|tool\.poetry)\]/m.test(f.content)));
   const isPublic = (p) => publicApi(p, { publishedJsDirs, unpublishedJsDirs, pythonLibrary });
   for (const [path, why] of devOnlyFiles(walked.files, jsPackages)) if (!reason.has(path)) reason.set(path, why);
-  for (const [path, why] of testOnlyFiles(walked.files, new Set(reason.keys()), goModules, isPublic)) reason.set(path, why);
+  const importers = importGraph(walked.files, goModules);
+  for (const [path, why] of testOnlyFiles(walked.files, new Set(reason.keys()), goModules, isPublic, importers)) reason.set(path, why);
   const production = walked.files.filter((f) => !reason.has(f.path));
   const facts = collectFacts(production, walked.facts);
   const all2 = [];
@@ -18216,15 +19871,53 @@ async function scanRepo(root, opts = {}) {
     all2.push(...scanFile(file, facts));
   }
   const split = splitNonProduction(all2, walked.files, reason);
-  const scoped = splitScope(split.production);
+  const readmeText = /* @__PURE__ */ new Map();
+  const readmeIn = (dir) => {
+    if (!readmeText.has(dir)) {
+      const name2 = ["README.md", "README", "README.txt", "readme.md"].find((n) => existsSync(posix9.join(root, dir, n)));
+      let text = "";
+      try {
+        text = name2 ? readFileSync(posix9.join(root, dir, name2), "utf8").slice(0, 5e4) : "";
+      } catch {
+        text = "";
+      }
+      readmeText.set(dir, text);
+    }
+    return readmeText.get(dir);
+  };
+  const reachCtx = { files: walked.files, facts: walked.facts, production: new Set(production.map((f) => f.path)), importers, readme: readmeIn };
+  const examples = exampleOnlyConfigs(reachCtx);
+  for (const f of split.production) {
+    const why = examples.get(f.file);
+    if (why && !f.advisoryReason && scopeOf(f) === "default") f.advisoryReason = why;
+  }
+  const copies = configCopies(production);
+  const kept = copies.length ? mergeCopies(split.production, copies, referencedConfigs(reachCtx)) : split.production;
+  const legacyReason = legacyCipherReach(reachCtx, facts);
+  const pqReason = quantumReach(reachCtx);
+  for (const f of kept) {
+    const why = f.advisoryReason ?? legacyReason(f) ?? pqReason(f);
+    if (!why) continue;
+    f.advisoryReason = why;
+    f.detail = `${f.detail} Advisory, not counted: ${why}.`;
+  }
+  if (opts.ruleGate !== false) {
+    for (const f of kept) {
+      if (f.advisoryReason || !ruleGateApplies(f.category) || isProvenRule(f.ruleId)) continue;
+      f.advisoryReason = UNPROVEN_REASON;
+    }
+  }
+  const scoped = splitScope(kept);
   return {
     findings: rankFindings(scoped.findings),
     advisory: rankFindings(scoped.advisory),
     nonProduction: rankFindings(splitScope(split.nonProduction).findings),
+    ignored: rankFindings(splitScope(split.ignored).findings),
     facts,
     filesScanned: production.length,
     filesSkipped: walked.skipped,
     touchedFiles: [...new Set(scoped.findings.map((f) => f.file))],
+    usage: cryptoUsage(production),
     files: production
   };
 }
@@ -18232,6 +19925,7 @@ var RULES, TIER_BASE, SEVERITY_ADD, CONTEXT_ADD, COMPAT_COMMENT;
 var init_scan = __esm({
   "src/engine/scan.ts"() {
     "use strict";
+    init_rule_gate();
     init_context();
     init_facts();
     init_files();
@@ -18245,7 +19939,10 @@ var init_scan = __esm({
     init_functions();
     init_pq();
     init_production();
+    init_copies();
+    init_reach();
     init_scope();
+    init_usage();
     init_source();
     init_types();
     RULES = {
@@ -18444,6 +20141,28 @@ function pqEdit(lang, fn, groupOf = () => "X25519MLKEM768") {
     return r.changes.length ? ok(r.content, r.changes, [`The repo pins ${rt.declared}, which supports ${group}. It is offered first; every existing group stays, in order, for clients without post-quantum support.`, NOTE_PQ_COMPLIANCE]) : fail("directive not found on the flagged lines");
   };
 }
+function opensslHybridEdit(lang, edit) {
+  return (file, findings, facts) => {
+    const rt = pqRuntime(lang, facts, file.path);
+    const fips = !!facts.fips;
+    const kinds = /* @__PURE__ */ new Set();
+    const groupsFor = (list2) => {
+      const nistOnly = opensslPqGroupFor(list2) === "SecP256r1MLKEM768";
+      kinds.add(!nistOnly ? "x25519" : fips ? "fips" : "both");
+      return hybridGroupsFor(nistOnly, fips).join(":");
+    };
+    if (!rt.ok) {
+      const want = hybridGroupsFor(findings.some((f) => f.data?.pqGroup === "SecP256r1MLKEM768"), fips);
+      return fail(`${want.join(" and ")} need${want.length > 1 ? "" : "s"} ${rt.need}`);
+    }
+    const r = editLines(file, lines(findings), (t) => edit(t, groupsFor));
+    if (!r.changes.length) return fail("directive not found on the flagged lines");
+    const notes = [...kinds].map(
+      (k) => k === "fips" ? `The repo pins ${rt.declared}, which supports SecP256r1MLKEM768. ${noteFips(facts.fips ?? "")}` : k === "both" ? `The repo pins ${rt.declared}, which supports X25519MLKEM768 and SecP256r1MLKEM768. ${NOTE_NIST_BOTH}` : `The repo pins ${rt.declared}, which supports X25519MLKEM768. It is offered first; every existing group stays, in order, for clients without post-quantum support.`
+    );
+    return ok(r.content, r.changes, [...notes, NOTE_PQ_COMPLIANCE]);
+  };
+}
 function caddyCiphers(file, findings) {
   const r = editLines(file, lines(findings), (t) => {
     const m = t.match(/^(\s*ciphers\s+)(.+)$/);
@@ -18463,11 +20182,11 @@ function caddyJsonHybridPq(file, findings, facts) {
     const line = content.slice(0, m.index).split("\n").length;
     const close = content.indexOf("]", m.index);
     if (!targets.has(line) || close < 0 || /mlkem/i.test(content.slice(m.index, close))) continue;
-    const at = m.index + m[0].length - 1;
+    const at2 = m.index + m[0].length - 1;
     const before = content.slice(m.index, close + 1);
     const insert = m[1].includes("\n") ? `"x25519mlkem768",
 ${m[2]}` : `"x25519mlkem768", `;
-    content = content.slice(0, at) + insert + content.slice(at);
+    content = content.slice(0, at2) + insert + content.slice(at2);
     changes.push({ file: file.path, line, before: before.replace(/\s+/g, " "), after: content.slice(m.index, content.indexOf("]", m.index) + 1).replace(/\s+/g, " ") });
   }
   if (!changes.length) return fail("no curves array on the flagged lines");
@@ -18493,14 +20212,16 @@ var init_config2 = __esm({
     NOTE_TLS = "Clients limited to TLS 1.0 or 1.1 (Android 4.3 and older, IE on Windows 7 without updates) can no longer connect.";
     nginxProtocols = lineEdit((t) => t.replace(/(ssl_protocols\s+)[^;]+;/, "$1TLSv1.2 TLSv1.3;"), [NOTE_TLS]);
     nginxCiphers = lineEdit((t) => t.replace(/(ssl_ciphers\s+)[^;]+;/, `$1${MOZILLA_INTERMEDIATE};`));
-    nginxHybridPq = pqEdit(
+    nginxHybridPq = opensslHybridEdit(
       "nginx",
-      (t) => t.replace(/(ssl_ecdh_curve\s+)([^;]+);/, (m, lead, v) => /mlkem/i.test(v) || v.trim() === "auto" ? m : `${lead}${opensslPqGroupFor(v.trim())}:${v.trim()};`),
-      (fs) => [...new Set(fs.map((f) => String(f.data?.pqGroup ?? "X25519MLKEM768")))].join(" / ")
+      (t, groupsFor) => t.replace(/(ssl_ecdh_curve\s+)([^;]+);/, (m, lead, v) => /mlkem/i.test(v) || v.trim() === "auto" ? m : `${lead}${groupsFor(v.trim())}:${v.trim()};`)
     );
     apacheProtocols = lineEdit((t) => t.replace(/(SSLProtocol\s+).+$/, "$1all -SSLv3 -TLSv1 -TLSv1.1"), [NOTE_TLS]);
     apacheCiphers = lineEdit((t) => t.replace(/(SSLCipherSuite\s+)(?:SSL\s+)?.+$/, `$1${MOZILLA_INTERMEDIATE}`));
-    apacheHybridPq = pqEdit("apache", (t) => t.replace(/(SSLOpenSSLConfCmd\s+(?:Curves|Groups)\s+)(\S+)/, (m, lead, v) => /mlkem/i.test(v) ? m : `${lead}X25519MLKEM768:${v}`));
+    apacheHybridPq = opensslHybridEdit(
+      "apache",
+      (t, groupsFor) => t.replace(/(SSLOpenSSLConfCmd\s+(?:Curves|Groups)\s+)(\S+)/, (m, lead, v) => /mlkem/i.test(v) ? m : `${lead}${groupsFor(v)}:${v}`)
+    );
     caddyProtocols = lineEdit(
       (t) => t.replace(/(protocols\s+)(\S+)(?:(\s+)(\S+))?/, (_m, lead, _min, sep3, max) => max && !/tls1\.[01]$/i.test(max) ? `${lead}tls1.2${sep3}${max}` : `${lead}tls1.2`),
       [NOTE_TLS]
@@ -18516,10 +20237,10 @@ var init_config2 = __esm({
 });
 
 // src/engine/fixes/compat.ts
-function legacyName(lang, name) {
-  if (lang === "python") return `_${name.replace(/^_+/, "")}_legacy`;
-  if (lang === "go") return `${name[0].toLowerCase()}${name.slice(1)}Legacy`;
-  return `${name}Legacy`;
+function legacyName(lang, name2) {
+  if (lang === "python") return `_${name2.replace(/^_+/, "")}_legacy`;
+  if (lang === "go") return `${name2[0].toLowerCase()}${name2.slice(1)}Legacy`;
+  return `${name2}Legacy`;
 }
 function hasPrefix(lang, expr, q = '"') {
   switch (lang) {
@@ -18543,17 +20264,17 @@ function choose(lang, cond, a, b) {
 function legacyCopy(content, fn, lang, newName, note) {
   const indent = indentAt(content, fn.start);
   let text = content.slice(fn.start, fn.end);
-  const at = fn.header.search(new RegExp(`\\b${fn.name}\\b`));
-  let head = text.slice(0, at);
+  const at2 = fn.header.search(new RegExp(`\\b${fn.name}\\b`));
+  let head = text.slice(0, at2);
   if (lang === "java" || lang === "csharp") head = /\b(public|protected|internal)\b/.test(head) ? head.replace(/\b(public|protected|internal)\b/, "private") : `private ${head}`;
-  text = head + newName + text.slice(at + fn.name.length);
+  text = head + newName + text.slice(at2 + fn.name.length);
   const gap = lang === "python" && indent === "" ? "\n\n\n" : "\n\n";
   return `${gap}${indent}${COMMENT[lang]} ${LEGACY_MARKER} ${note}
 ${indent}${text}`;
 }
 function lineFirst(content, line) {
-  const at = lineStart(content, line);
-  return at + (/^[ \t]*/.exec(content.slice(at))?.[0].length ?? 0);
+  const at2 = lineStart(content, line);
+  return at2 + (/^[ \t]*/.exec(content.slice(at2))?.[0].length ?? 0);
 }
 function applyEdits(text, edits) {
   const sorted = [...edits].sort((a, b) => b.start - a.start || b.end - b.start - (a.end - a.start));
@@ -18590,7 +20311,7 @@ function hashCompat(file, findings, lang, lineEdit2, opts = { algo: "SHA-256" })
     const body = code2.slice(fn.bodyStart, fn.end);
     const returns = fn.expression ? 1 : (body.match(/\breturn\b/g) ?? []).length;
     const verifiers = callers.filter((g) => sigParam(code2, g, fn, lang) !== null);
-    const reason = !callers.length ? STORED_DIGEST_REASON : verifiers.length !== callers.length ? `${fn.name}() is also used outside a verify function in this file, so a versioned output could reach code that does not expect it.` : returns !== 1 ? `${fn.name}() does not have a single return, so the new value cannot be marked with a version prefix.` : !STRINGY.test(fn.expression ? body : body.slice(body.search(/\breturn\b/))) ? `${fn.name}() does not return a string, so the new value cannot carry a version prefix.` : null;
+    const reason = !callers.length ? STORED_DIGEST_REASON : verifiers.length !== callers.length ? `${fn.name}() is also used outside a verify function in this file, so a versioned output could reach code that does not expect it.` : returns !== 1 ? `${fn.name}() has no single return, so the new value cannot carry a version prefix.` : !STRINGY.test(fn.expression ? body : body.slice(body.search(/\breturn\b/))) ? `${fn.name}() does not return a string, so the new value cannot carry a version prefix.` : null;
     if (reason) {
       fs.forEach((f) => declined.push({ line: f.line, reason }));
       continue;
@@ -18619,12 +20340,12 @@ function hashCompat(file, findings, lang, lineEdit2, opts = { algo: "SHA-256" })
     const legacy = legacyName(lang, f.name);
     edits.push({ start: f1.end, end: f1.end, text: legacyCopy(content, f, lang, legacy, `Checks values made before the ${opts.algo} migration. Delete once none remain.`) });
     if (f1.expression) {
-      const at = f1.bodyStart + (/^\s*/.exec(step1.slice(f1.bodyStart))?.[0].length ?? 0);
-      edits.push({ start: at, end: at, text: `${q}${VERSION_PREFIX}${q} + ` });
+      const at2 = f1.bodyStart + (/^\s*/.exec(step1.slice(f1.bodyStart))?.[0].length ?? 0);
+      edits.push({ start: at2, end: at2, text: `${q}${VERSION_PREFIX}${q} + ` });
     } else {
       const r = /\breturn\s+/.exec(code1.slice(f1.bodyStart, f1.end));
-      const at = f1.bodyStart + r.index + r[0].length;
-      edits.push({ start: at, end: at, text: `${q}${VERSION_PREFIX}${q} + ` });
+      const at2 = f1.bodyStart + r.index + r[0].length;
+      edits.push({ start: at2, end: at2, text: `${q}${VERSION_PREFIX}${q} + ` });
     }
     for (const g of v) {
       const g1 = fns1.find((x) => x.name === g.name);
@@ -18634,8 +20355,8 @@ function hashCompat(file, findings, lang, lineEdit2, opts = { algo: "SHA-256" })
       let m;
       while (m = re.exec(scope)) {
         const nameAt = g1.bodyStart + m.index + m[1].length;
-        const open2 = code1.indexOf("(", nameAt);
-        const close = matchBracket(code1, open2, lang);
+        const open3 = code1.indexOf("(", nameAt);
+        const close = matchBracket(code1, open3, lang);
         const call = step1.slice(nameAt, close + 1);
         const legacyCall = legacy + call.slice(f.name.length);
         edits.push({ start: nameAt, end: close + 1, text: choose(lang, hasPrefix(lang, sig, q), call, legacyCall) });
@@ -18670,9 +20391,9 @@ function hashCompat(file, findings, lang, lineEdit2, opts = { algo: "SHA-256" })
   const changes = [...genChanges];
   for (const { f, v } of pairs) {
     const legacy = legacyName(lang, f.name);
-    const show = (name, label, isNew = false) => {
-      const b = before.find((x) => x.name === name);
-      const a = after.find((x) => x.name === name);
+    const show = (name2, label, isNew = false) => {
+      const b = before.find((x) => x.name === name2);
+      const a = after.find((x) => x.name === name2);
       if (!a) return;
       changes.push({ file: file.path, line: lineOf(out, a.start), before: isNew || !b ? "" : withIndent(content, b), after: withIndent(out, a), label });
     };
@@ -18690,9 +20411,9 @@ function sigParam(code2, g, f, lang) {
   const body = code2.slice(g.bodyStart, g.end);
   const m = new RegExp(`(^|[^\\w.])${f.name}\\s*\\(`).exec(body);
   if (!m) return null;
-  const open2 = g.bodyStart + m.index + m[0].length - 1;
-  const close = matchBracket(code2, open2, lang);
-  const args = code2.slice(open2 + 1, close);
+  const open3 = g.bodyStart + m.index + m[0].length - 1;
+  const close = matchBracket(code2, open3, lang);
+  const args = code2.slice(open3 + 1, close);
   const rest = g.params.filter((p) => p !== "?" && !new RegExp(`\\b${p}\\b`).test(args));
   return rest.length === 1 ? rest[0] : null;
 }
@@ -18721,7 +20442,7 @@ function keygenGuard(file, findings, lang) {
     const fn = enclosing(fns, lineFirst(content, f.line));
     const scope = fn ? code2.slice(fn.start, fn.end) : code2.split("\n").slice(Math.max(0, f.line - 6), f.line + 6).join("\n");
     if (PERSISTS.test(scope)) {
-      declined.push({ line: f.line, reason: "The generated key is written to storage in the same place, so a larger key here would replace the existing key in place. Generate the new key under a new name or key id next to the old one, sign with it, keep verifying with the old key until everything it signed has expired, then retire the old key." });
+      declined.push({ line: f.line, reason: "The generated key is stored in the same place, so a larger key here would replace the existing one. Generate the new key under a new name or key id, sign with it, keep verifying with the old key until everything it signed has expired, then retire the old key." });
     } else allowed.push(f);
   }
   return { allowed, declined };
@@ -18774,11 +20495,11 @@ var init_compat = __esm({
     VERSION_PREFIX = "v2:";
     BINARY_HEADER = "kfv2gcm:";
     COMMENT = { js: "//", python: "#", go: "//", java: "//", csharp: "//" };
-    lineStartOf = (content, at) => content.lastIndexOf("\n", at - 1) + 1;
-    indentAt = (content, at) => content.slice(lineStartOf(content, at)).match(/^[ \t]*/)[0];
+    lineStartOf = (content, at2) => content.lastIndexOf("\n", at2 - 1) + 1;
+    indentAt = (content, at2) => content.slice(lineStartOf(content, at2)).match(/^[ \t]*/)[0];
     FRESH_INPUT = /time\.Now|time\.time|time_ns|Date\.now|performance\.now|\brandom|randomBytes|randint|uuid|nanoTime|currentTimeMillis|NewGuid|RandomNumberGenerator|SecureRandom|urandom|secrets\./i;
     STRINGY = /hex|Hex|digest|base64|Base64|ToString|EncodeToString|formatHex|String\(|\.decode\(|str\(/;
-    STORED_DIGEST_REASON = "This digest is computed here but compared or looked up somewhere else, so switching algorithms in place would stop existing values from matching. Migrate it in three steps: store the new digest next to the old one on every write, look up by either during the migration, then drop the old one once every row has both.";
+    STORED_DIGEST_REASON = "This digest is computed here but compared or looked up elsewhere, so switching algorithms in place would stop existing values from matching. Migrate in three steps: store the new digest beside the old one on every write, look up by either, then drop the old one once every row has both.";
     withIndent = (content, f) => indentAt(content, f.start) + content.slice(f.start, f.end);
     PERSISTS = /writeFile|fs\.write|createWriteStream|os\.WriteFile|ioutil\.WriteFile|os\.Create|\bopen\([^)]*['"][wa]b?['"]|write_bytes|write_text|Files\.write|FileOutputStream|File\.WriteAll|PutObject|put_object|\.save\(|\.store\(|setex\(|\.set\(/;
   }
@@ -18840,16 +20561,16 @@ function cipherToGcm(file, findings, facts) {
   const targets = lines2(findings);
   const rewrites = [];
   for (const m of all(METHOD, code2)) {
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "csharp");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "csharp");
     if (close < 0) continue;
-    const first = lineOf(code2, open2);
+    const first = lineOf(code2, open3);
     const last = lineOf(code2, close);
     if (!targets.some((l) => l >= first && l <= last)) continue;
     const param = m[2];
-    const body = code2.slice(open2 + 1, close);
+    const body = code2.slice(open3 + 1, close);
     if (LOCALS.some((l) => new RegExp(`\\b${l}\\b`).test(body) || l === param)) return fail(`${m[1]} already uses a name the rewrite needs`);
-    let key = null;
+    let key2 = null;
     let aesVar = null;
     let direction = null;
     let transformVar = null;
@@ -18862,11 +20583,11 @@ function cipherToGcm(file, findings, facts) {
         for (const prop of init.split(",").map((p) => p.trim()).filter(Boolean)) {
           const pm = prop.match(/^(\w+)\s*=\s*([\s\S]+)$/);
           if (!pm) return fail(`unexpected initializer in ${m[1]}`);
-          if (pm[1] === "Key") key = pm[2].trim();
+          if (pm[1] === "Key") key2 = pm[2].trim();
           else if (!["Mode", "Padding", "KeySize", "BlockSize"].includes(pm[1])) return fail(`${m[1]} sets ${pm[1]}, which the rewrite would drop`);
         }
       } else if (aesVar && (x = st.match(new RegExp(`^${aesVar}\\.(Key|Mode|Padding|KeySize|BlockSize)\\s*=\\s*([\\s\\S]+)$`)))) {
-        if (x[1] === "Key") key = x[2].trim();
+        if (x[1] === "Key") key2 = x[2].trim();
       } else if (aesVar && (x = st.match(new RegExp(`^(?:using\\s+)?(?:var|ICryptoTransform)\\s+(\\w+)\\s*=\\s*${aesVar}\\.Create(Encryptor|Decryptor)\\s*\\(\\s*\\)$`)))) {
         transformVar = x[1];
         direction = x[2] === "Encryptor" ? "Encrypt" : "Decrypt";
@@ -18876,13 +20597,13 @@ function cipherToGcm(file, findings, facts) {
         return fail(`${m[1]} has a statement the rewrite does not understand`);
       }
     }
-    if (!key || !direction || !returned || !/CipherMode\.ECB/.test(body)) return fail(`${m[1]} does not have the plain ECB encrypt or decrypt shape`);
-    if (new RegExp(`\\b${aesVar}\\b`).test(key)) return fail(`${m[1]} derives the key from the cipher object`);
+    if (!key2 || !direction || !returned || !/CipherMode\.ECB/.test(body)) return fail(`${m[1]} does not have the plain ECB encrypt or decrypt shape`);
+    if (new RegExp(`\\b${aesVar}\\b`).test(key2)) return fail(`${m[1]} derives the key from the cipher object`);
     const headerLine = content.slice(content.lastIndexOf("\n", m.index) + 1);
     const outer = indentOf(headerLine);
-    const firstStmt = content.slice(open2 + 1, close).split("\n").find((l) => l.trim());
+    const firstStmt = content.slice(open3 + 1, close).split("\n").find((l) => l.trim());
     const ind = firstStmt ? indentOf(firstStmt) : `${outer}    `;
-    const gcmNew = dotnet >= 8 ? `new AesGcm(${key}, 16)` : `new AesGcm(${key})`;
+    const gcmNew = dotnet >= 8 ? `new AesGcm(${key2}, 16)` : `new AesGcm(${key2})`;
     const legacy = legacyName("csharp", m[1]);
     const bodyLines = direction === "Encrypt" ? [
       `var gcmNonce = RandomNumberGenerator.GetBytes(12);`,
@@ -18911,14 +20632,14 @@ ${bodyLines.map((l) => ind + l).join("\n")}
 ${outer}`;
     const strip = (s) => s.split("\n").map((l) => l.slice(outer.length)).join("\n").trim();
     rewrites.push({
-      start: open2 + 1,
+      start: open3 + 1,
       end: close,
       text,
       direction,
-      change: { file: file.path, line: lineOf(content, m.index), before: strip(content.slice(content.lastIndexOf("\n", m.index) + 1, close + 1)), after: strip(`${headerLine.slice(0, open2 - (content.lastIndexOf("\n", m.index) + 1) + 1)}${text}}`), label: `${m[1]}() ${direction === "Encrypt" ? "writes the new format" : "reads both formats"}` },
+      change: { file: file.path, line: lineOf(content, m.index), before: strip(content.slice(content.lastIndexOf("\n", m.index) + 1, close + 1)), after: strip(`${headerLine.slice(0, open3 - (content.lastIndexOf("\n", m.index) + 1) + 1)}${text}}`), label: `${m[1]}() ${direction === "Encrypt" ? "writes the new format" : "reads both formats"}` },
       legacy: direction === "Decrypt" ? (() => {
         const start = m.index + (/^\s*/.exec(code2.slice(m.index))?.[0].length ?? 0);
-        const fn = { name: m[1], start, end: close + 1, bodyStart: open2 + 1, header: content.slice(start, open2 + 1), params: [param], expression: false };
+        const fn = { name: m[1], start, end: close + 1, bodyStart: open3 + 1, header: content.slice(start, open3 + 1), params: [param], expression: false };
         return { at: close + 1, text: legacyCopy(content, fn, "csharp", legacy, "Decrypts values written before the AES-GCM migration. Delete once none remain."), name: legacy, method: m[1] };
       })() : void 0
     });
@@ -18934,14 +20655,14 @@ ${outer}`;
   }
   if (!/^\s*using\s+System\.Security\.Cryptography\s*;/m.test(next)) {
     const usings = [...next.matchAll(/^\s*(?:global\s+)?using\s+[\w.]+\s*;[ \t]*$/gm)];
-    const at = usings.length ? usings[usings.length - 1].index + usings[usings.length - 1][0].length : 0;
-    next = `${next.slice(0, at)}${at ? "\n" : ""}using System.Security.Cryptography;${at ? "" : "\n"}${next.slice(at)}`;
+    const at2 = usings.length ? usings[usings.length - 1].index + usings[usings.length - 1][0].length : 0;
+    next = `${next.slice(0, at2)}${at2 ? "\n" : ""}using System.Security.Cryptography;${at2 ? "" : "\n"}${next.slice(at2)}`;
   }
   const legacyChanges = rewrites.flatMap((r) => {
     if (!r.legacy) return [];
-    const at = next.indexOf(r.legacy.text.trimStart());
+    const at2 = next.indexOf(r.legacy.text.trimStart());
     const text = r.legacy.text.replace(/^\n+/, "");
-    return [{ file: file.path, line: lineOf(next, at), before: "", after: text.split("\n").map((l) => l.replace(/^ {4}/, "")).join("\n").trim(), label: `${r.legacy.name}() added: legacy read path` }];
+    return [{ file: file.path, line: lineOf(next, at2), before: "", after: text.split("\n").map((l) => l.replace(/^ {4}/, "")).join("\n").trim(), label: `${r.legacy.name}() added: legacy read path` }];
   });
   const enc = rewrites.find((r) => r.direction === "Encrypt");
   const encName = enc.change.label.split("(")[0];
@@ -18967,7 +20688,7 @@ var init_csharp2 = __esm({
 });
 
 // src/engine/fixes/go.ts
-import { posix as posix5 } from "node:path";
+import { posix as posix10 } from "node:path";
 function fixImports(content, add2, remove) {
   const block = content.match(/^import\s*\(\n([\s\S]*?)\n\)/m);
   const single = content.match(/^import\s+"([^"]+)"\s*$/m);
@@ -19014,20 +20735,20 @@ function rewriteLiteral(file, findings, field, fn) {
   for (const m of hits) {
     const line = code2.slice(0, m.index).split("\n").length;
     if (!targets.has(line)) continue;
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "go");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
     if (close < 0) return null;
-    const items = splitArgs(code2, open2, close, "go").map(([a, b]) => content.slice(a, b).trim()).filter(Boolean);
+    const items = splitArgs(code2, open3, close, "go").map(([a, b]) => content.slice(a, b).trim()).filter(Boolean);
     const next = fn(items);
     if (!next) return null;
-    const inner = content.slice(open2 + 1, close);
+    const inner = content.slice(open3 + 1, close);
     const multiline = inner.includes("\n");
     const lineIndent = indentOf(content.slice(content.lastIndexOf("\n", m.index) + 1));
     const body = multiline ? `
 ${next.map((i) => `${lineIndent}	${i},`).join("\n")}
 ${lineIndent}` : next.join(", ");
     const before = content.slice(m.index, close + 1);
-    content = content.slice(0, open2 + 1) + body + content.slice(close);
+    content = content.slice(0, open3 + 1) + body + content.slice(close);
     changes.unshift({ file: file.path, line, before: before.replace(/\s+/g, " "), after: `${m[0]}${body}}`.replace(/\s+/g, " ") });
   }
   return { content, changes };
@@ -19050,48 +20771,56 @@ function tlsHybridPq(file, findings, facts) {
   for (const m of [...all(/\bCurvePreferences\s*(?::|=)\s*\[\]tls\.CurveID\s*\{/, code2)].reverse()) {
     const line = code2.slice(0, m.index).split("\n").length;
     if (!targets.has(line)) continue;
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "go");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
     if (close < 0) return fail("CurvePreferences literal is not closed");
-    const inner = code2.slice(open2 + 1, close);
+    const inner = code2.slice(open3 + 1, close);
     if (/MLKEM/.test(inner)) continue;
-    const group = goPqGroupFor(inner);
+    const nistOnly = goPqGroupFor(inner) === "SecP256r1MLKEM768";
+    const want = hybridGroupsFor(nistOnly, !!facts.fips);
+    const group = want[0];
     const side = tlsConfigSide(code2, m.index, cross, file.path);
     if (side !== "server") {
-      declined.push({ line, reason: clientReason(side, group) });
+      declined.push({ line, reason: clientReason(side, want) });
       continue;
     }
     const rt = pqRuntime("go", facts, file.path, { goGroup: group });
     if (!rt.ok) return fail(`tls.${group} needs ${rt.need}`);
-    used.set(group, rt.declared);
+    const groups = [group, ...want.slice(1).filter((g) => pqRuntime("go", facts, file.path, { goGroup: g }).ok)];
+    const key2 = !nistOnly ? "x25519" : facts.fips ? "fips" : groups.length > 1 ? "both" : "both-no-p256";
+    used.set(key2, rt.declared);
     const first = inner.search(/\S/);
     let insert;
-    let at;
+    let at2;
     if (first < 0) return fail("CurvePreferences is empty; Go's defaults already include X25519MLKEM768");
     if (inner.slice(0, first).includes("\n")) {
-      const lineStartAt = open2 + 1 + inner.lastIndexOf("\n", first) + 1;
-      at = lineStartAt;
-      insert = `${indentOf(content.slice(lineStartAt))}tls.${group},
-`;
+      const lineStartAt = open3 + 1 + inner.lastIndexOf("\n", first) + 1;
+      at2 = lineStartAt;
+      const indent = indentOf(content.slice(lineStartAt));
+      insert = groups.map((g) => `${indent}tls.${g},
+`).join("");
     } else {
-      at = open2 + 1 + first;
-      insert = `tls.${group}, `;
+      at2 = open3 + 1 + first;
+      insert = groups.map((g) => `tls.${g}, `).join("");
     }
     const before = content.slice(m.index, close + 1);
-    content = content.slice(0, at) + insert + content.slice(at);
+    content = content.slice(0, at2) + insert + content.slice(at2);
     const after = content.slice(m.index, close + 1 + insert.length);
     changes.unshift({ file: file.path, line, before: before.replace(/\s+/g, " "), after: after.replace(/\s+/g, " ") });
   }
   if (!changes.length) return declined.length ? ok(file.content, [], [], { declined: declined.reverse() }) : fail("CurvePreferences literal not found on the flagged lines");
   const notes = [...used].map(
-    ([g, declared]) => g === "SecP256r1MLKEM768" ? `${declared} supports tls.SecP256r1MLKEM768. The list holds only NIST curves, so the NIST hybrid (P-256 + ML-KEM-768) is offered first rather than X25519MLKEM768; every existing curve stays, in order, for clients without post-quantum support.` : `${declared} supports tls.X25519MLKEM768. It is offered first; every existing curve stays, in order, for clients without post-quantum support.`
+    ([k, declared]) => k === "fips" ? `${declared} supports tls.SecP256r1MLKEM768. ${noteFips(facts.fips ?? "")}` : k === "both" ? `${declared} supports tls.X25519MLKEM768 and tls.SecP256r1MLKEM768. ${NOTE_NIST_BOTH}` : k === "both-no-p256" ? `${declared} supports tls.X25519MLKEM768, which goes first: it is the hybrid browsers and OpenSSL clients offer by default. The list held only NIST curves; tls.SecP256r1MLKEM768, for clients that offer only NIST groups, needs Go 1.26, so add it second once go.mod declares go 1.26. Every existing curve stays, in order.` : `${declared} supports tls.X25519MLKEM768. It is offered first; every existing curve stays, in order, for clients without post-quantum support.`
   );
   return ok(content, changes, [...notes, NOTE_PQ_COMPLIANCE], { declined: declined.reverse() });
 }
-function clientReason(side, group) {
+function clientReason(side, groups) {
+  const gs = Array.isArray(groups) ? groups : [groups];
+  const group = gs[0];
+  const adds = gs.map((g) => `tls.${g}`).join(" and ");
   const lead = side === "client" ? "This CurvePreferences list is on a TLS client: the code uses it to connect to other servers. Keytate Fix opens pull requests only for server-side TLS settings, so this is an issue." : "Keytate Fix could not show that this CurvePreferences list belongs to a TLS server (an http.Server, a tls.Listen or tls.NewListener listener, or gRPC server credentials), from this file or from the files in its Go module that use it. It opens pull requests only for server-side TLS settings, so it treats this list as a client's and reports an issue.";
-  const go = group === "SecP256r1MLKEM768" ? "Go 1.26" : "Go 1.24";
-  return `${lead} On a client, adding tls.${group} makes every ClientHello this code sends carry a 1,216-byte ML-KEM-768 key share, so the message no longer fits in one network packet. Most servers accept that, but some servers and middleboxes mishandle a ClientHello split across packets, and the handshake stalls until it times out. Keytate saw this happen when it tested its pull requests against real projects' CI: in gan-of-culture/get-sauce, an HTTP client with this change timed out in the TLS handshake with one public site on both runs, while the unchanged list connected on both. To fix it, put tls.${group} first in the list (needs ${go} or later in go.mod), then test the change against every host this client connects to before merging.`;
+  const go = group === "SecP256r1MLKEM768" ? "Go 1.26" : gs.includes("SecP256r1MLKEM768") ? "Go 1.24, Go 1.26 for tls.SecP256r1MLKEM768" : "Go 1.24";
+  return `${lead} On a client, adding tls.${group} makes every ClientHello this code sends carry a 1,216-byte ML-KEM-768 key share, so the message no longer fits in one network packet. Most servers accept that, but some servers and middleboxes mishandle a ClientHello split across packets, and the handshake stalls until it times out. Keytate saw this happen when it tested its pull requests against real projects' CI: in gan-of-culture/get-sauce, an HTTP client with this change timed out in the TLS handshake with one public site on both runs, while the unchanged list connected on both. To fix it, put ${adds} first in the list (needs ${go} or later in go.mod), then test the change against every host this client connects to before merging.`;
 }
 function add(t, side, pos, what) {
   t.found.add(side);
@@ -19104,11 +20833,11 @@ function tlsConfigSideDetail(code2, offset, cross, path = "this file") {
   const t = { code: code2, path, found: /* @__PURE__ */ new Set(), evidence: [], seen: /* @__PURE__ */ new Set(), roots: cross ? [] : null };
   const assign = code2.slice(0, offset).match(/([\w.]+)\.\s*$/);
   if (assign && /^\s*CurvePreferences\s*=/.test(code2.slice(offset))) {
-    const name = assign[1];
-    const at = offset - assign[0].length;
-    traceName(t, name, at, 0);
-    const scope = scopeOf2(code2, name, at);
-    const n = esc(name.split(".").at(-1));
+    const name2 = assign[1];
+    const at2 = offset - assign[0].length;
+    traceName(t, name2, at2, 0);
+    const scope = scopeOf2(code2, name2, at2);
+    const n = esc(name2.split(".").at(-1));
     const field = new RegExp(`(?<![\\w])${n}\\.(?:${SERVER_ONLY_FIELDS})\\s*=`).exec(scope.text);
     if (field) add(t, "server", scope.base + field.index, "server-only field");
     const def = scope.text.match(new RegExp(`(?<![\\w])${n}\\s*(?::=|=)\\s*&?\\s*tls\\.Config\\s*\\{`));
@@ -19123,10 +20852,10 @@ function tlsConfigSideDetail(code2, offset, cross, path = "this file") {
     const close = matchBracket(code2, o.i, "go");
     if (new RegExp(`(?:^|[{,\\s])(?:${SERVER_ONLY_FIELDS})\\s*:`).test(code2.slice(o.i + 1, close < 0 ? offset : close))) add(t, "server", o.i, "server-only field");
     const start = exprStart(code2, o.i);
-    const name = code2.slice(Math.max(0, start - 120), start).match(/(?:^|[^\w.])(\w+)\s*(?::=|=)\s*$/)?.[1];
-    if (name) {
-      const sc = scopeOf2(code2, name, start);
-      const f = new RegExp(`(?<![\\w.])${esc(name)}\\.(?:${SERVER_ONLY_FIELDS})\\s*=(?!=)`).exec(sc.text);
+    const name2 = code2.slice(Math.max(0, start - 120), start).match(/(?:^|[^\w.])(\w+)\s*(?::=|=)\s*$/)?.[1];
+    if (name2) {
+      const sc = scopeOf2(code2, name2, start);
+      const f = new RegExp(`(?<![\\w.])${esc(name2)}\\.(?:${SERVER_ONLY_FIELDS})\\s*=(?!=)`).exec(sc.text);
       if (f) add(t, "server", sc.base + f.index, "server-only field");
     }
     traceValue(t, start, 0);
@@ -19145,11 +20874,11 @@ function followAcrossFiles(t, cross) {
       const lead = peer.qualifier ? "(?<![\\w.])" : r.kind === "func" ? "(?<![\\w])" : r.kind === "field" ? "\\." : "(?<![\\w.])";
       const tail = r.kind === "func" ? "\\s*\\(" : "(?![\\w(])";
       for (const m of peer.code.matchAll(new RegExp(`${lead}${q}${esc(r.name)}${tail}`, "g"))) {
-        const at = m.index + (r.kind === "field" && !peer.qualifier ? 1 : 0);
+        const at2 = m.index + (r.kind === "field" && !peer.qualifier ? 1 : 0);
         const end = m.index + m[0].length;
-        if (r.kind === "func" && /\bfunc\s+(?:\([^)]*\)\s*)?$/.test(peer.code.slice(Math.max(0, at - 80), at))) continue;
+        if (r.kind === "func" && /\bfunc\s+(?:\([^)]*\)\s*)?$/.test(peer.code.slice(Math.max(0, at2 - 80), at2))) continue;
         if (r.kind !== "func" && /^\s*(?::=|=(?!=))/.test(peer.code.slice(end))) continue;
-        traceValue(pt, exprStart(peer.code, at), 0);
+        traceValue(pt, exprStart(peer.code, at2), 0);
       }
     }
   }
@@ -19184,33 +20913,33 @@ function enclosingFunc(code2, pos) {
   const sigStart = /^func\b/.test(sig) ? code2.lastIndexOf("\n", outer.i) + 1 : funcAt + 1;
   return { name: fn[1], body: code2.slice(outer.i, close < 0 ? code2.length : close + 1), start: outer.i, sigStart };
 }
-function scopeOf2(code2, name, at) {
-  if (name.includes(".")) return { text: code2, base: 0 };
-  const fn = enclosingFunc(code2, at);
+function scopeOf2(code2, name2, at2) {
+  if (name2.includes(".")) return { text: code2, base: 0 };
+  const fn = enclosingFunc(code2, at2);
   return fn ? { text: fn.body, base: fn.start } : { text: code2, base: 0 };
 }
-function traceName(t, name, at, depth) {
+function traceName(t, name2, at2, depth) {
   const { code: code2 } = t;
-  const fn = name.includes(".") ? null : enclosingFunc(code2, at);
-  const key = `${name}@${fn?.start ?? 0}`;
-  if (t.seen.has(key) || depth > MAX_DEPTH) return;
-  t.seen.add(key);
-  if (t.roots && (name.includes(".") || !fn)) t.roots.push({ kind: name.includes(".") ? "field" : "var", name: name.split(".").at(-1) });
-  const scope = scopeOf2(code2, name, at);
-  const dotted = name.includes(".");
-  const re = dotted ? new RegExp(`\\.${esc(name.split(".").at(-1))}(?![\\w(])`, "g") : new RegExp(`(?<![\\w.])${esc(name)}(?![\\w(])`, "g");
+  const fn = name2.includes(".") ? null : enclosingFunc(code2, at2);
+  const key2 = `${name2}@${fn?.start ?? 0}`;
+  if (t.seen.has(key2) || depth > MAX_DEPTH) return;
+  t.seen.add(key2);
+  if (t.roots && (name2.includes(".") || !fn)) t.roots.push({ kind: name2.includes(".") ? "field" : "var", name: name2.split(".").at(-1) });
+  const scope = scopeOf2(code2, name2, at2);
+  const dotted = name2.includes(".");
+  const re = dotted ? new RegExp(`\\.${esc(name2.split(".").at(-1))}(?![\\w(])`, "g") : new RegExp(`(?<![\\w.])${esc(name2)}(?![\\w(])`, "g");
   for (const m of scope.text.matchAll(re)) {
     const pos = scope.base + m.index + (dotted ? 1 : 0);
     if (/^\s*(?::=|=(?!=))/.test(code2.slice(pos + m[0].length - (dotted ? 1 : 0)))) continue;
     traceValue(t, exprStart(code2, pos), depth + 1);
   }
 }
-function traceFunc(t, name, depth) {
+function traceFunc(t, name2, depth) {
   const { code: code2 } = t;
-  if (t.seen.has(`${name}()`) || depth > MAX_DEPTH) return;
-  t.seen.add(`${name}()`);
-  t.roots?.push({ kind: "func", name });
-  for (const m of code2.matchAll(new RegExp(`(?<![\\w])${esc(name)}\\s*\\(`, "g"))) {
+  if (t.seen.has(`${name2}()`) || depth > MAX_DEPTH) return;
+  t.seen.add(`${name2}()`);
+  t.roots?.push({ kind: "func", name: name2 });
+  for (const m of code2.matchAll(new RegExp(`(?<![\\w])${esc(name2)}\\s*\\(`, "g"))) {
     if (/\bfunc\s+(?:\([^)]*\)\s*)?$/.test(code2.slice(Math.max(0, m.index - 80), m.index))) continue;
     traceValue(t, exprStart(code2, m.index), depth + 1);
   }
@@ -19272,16 +21001,16 @@ function traceCreds(t, start) {
   if (fn === "grpc.Creds") add(t, "server", start, "grpc.Creds");
   else if (fn === "grpc.WithTransportCredentials") add(t, "client", start, "grpc.WithTransportCredentials");
 }
-function isServerVar(code2, name, at) {
-  const fn = name.includes(".") ? null : enclosingFunc(code2, at);
+function isServerVar(code2, name2, at2) {
+  const fn = name2.includes(".") ? null : enclosingFunc(code2, at2);
   const scope = fn ? code2.slice(fn.sigStart, fn.start + fn.body.length) : code2;
-  const n = esc(name.split(".").at(-1));
+  const n = esc(name2.split(".").at(-1));
   return new RegExp(`(?:^|[^\\w])${n}\\s*(?::=|=)\\s*&?\\s*(?:http|http3|httptest)\\.(?:Server\\s*\\{|NewUnstartedServer\\()|\\bvar\\s+${n}\\s+\\*?(?:http|http3|httptest)\\.Server\\b|\\b${n}\\s+\\*?(?:http|http3)\\.Server\\b`).test(scope);
 }
 function goCrossFile(file, facts) {
   const sources = facts.goSources;
   if (!sources) return void 0;
-  const dir = posix5.dirname(file.path) === "." ? "" : posix5.dirname(file.path);
+  const dir = posix10.dirname(file.path) === "." ? "" : posix10.dirname(file.path);
   const pkg = stripComments(file.content, "go").match(/^\s*package\s+(\w+)/m)?.[1];
   if (!pkg) return void 0;
   const modDir = Object.keys(facts.goModuleByDir ?? {}).filter((d) => d === "" || dir === d || dir.startsWith(`${d}/`)).sort((a, b) => b.length - a.length)[0];
@@ -19289,7 +21018,7 @@ function goCrossFile(file, facts) {
   const peers = [];
   for (const s of sources) {
     if (s.path === file.path) continue;
-    const sdir = posix5.dirname(s.path) === "." ? "" : posix5.dirname(s.path);
+    const sdir = posix10.dirname(s.path) === "." ? "" : posix10.dirname(s.path);
     if (sdir === dir) {
       const code3 = stripComments(s.content, "go");
       if (code3.match(/^\s*package\s+(\w+)/m)?.[1] === pkg) peers.push({ path: s.path, code: code3, qualifier: null });
@@ -19318,9 +21047,9 @@ function jwtPin(file, findings) {
     const line = code2.slice(0, m.index).split("\n").length;
     const alg = targets.get(line);
     if (!alg) continue;
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "go");
-    const args = splitArgs(code2, open2, close, "go");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "go");
+    const args = splitArgs(code2, open3, close, "go");
     if (!args.length) continue;
     const lastEnd = args[args.length - 1][1];
     const trimmedEnd = lastEnd - (content.slice(0, lastEnd).length - content.slice(0, lastEnd).trimEnd().length);
@@ -19378,9 +21107,9 @@ function matchHelper(fn, content) {
   const decl = body[idx].declarations[0];
   if (decl.id.type !== "Identifier") return null;
   const c = cipherCall(decl.init);
-  const name = decl.id.name;
+  const name2 = decl.id.name;
   if (c.args.length < 2) return null;
-  const key = src(content, c.args[1]);
+  const key2 = src(content, c.args[1]);
   const pre = body.slice(0, idx);
   const callIds = identifiers(decl.init);
   for (const s of pre) {
@@ -19397,13 +21126,13 @@ function matchHelper(fn, content) {
       fn,
       dir: c.dir,
       ns: c.ns,
-      key,
+      key: key2,
       input: src(content, input),
       plainEnc: strIo ? c.dir === "enc" ? inEnc : outEnc : null,
       cipherEnc: strIo ? c.dir === "enc" ? outEnc : inEnc : null,
       start,
       end: last.end,
-      freed: /* @__PURE__ */ new Set([name, ...pre.flatMap((p) => p.declarations.map((d) => d.id.name)), ...rest.filter((r) => r.type === "VariableDeclaration").flatMap((r) => r.declarations.map((d) => d.id.name))]),
+      freed: /* @__PURE__ */ new Set([name2, ...pre.flatMap((p) => p.declarations.map((d) => d.id.name)), ...rest.filter((r) => r.type === "VariableDeclaration").flatMap((r) => r.declarations.map((d) => d.id.name))]),
       keep: /* @__PURE__ */ new Set([...identifiers(c.args[1]), ...identifiers(input)]),
       alg: lit(c.args[0]) ?? src(content, c.args[0]),
       passwordBased: !decl.init.callee.property.name.endsWith("iv")
@@ -19411,23 +21140,23 @@ function matchHelper(fn, content) {
   };
   if (rest.length === 3 && rest[0].type === "VariableDeclaration" && rest[0].declarations.length === 1) {
     const d = rest[0].declarations[0];
-    const upd = methodCall(d.init, name, "update");
+    const upd = methodCall(d.init, name2, "update");
     const e = d.id.name;
-    const fin = rest[1].type === "ExpressionStatement" && rest[1].expression.type === "AssignmentExpression" && rest[1].expression.operator === "+=" && rest[1].expression.left.name === e ? methodCall(rest[1].expression.right, name, "final") : null;
+    const fin = rest[1].type === "ExpressionStatement" && rest[1].expression.type === "AssignmentExpression" && rest[1].expression.operator === "+=" && rest[1].expression.left.name === e ? methodCall(rest[1].expression.right, name2, "final") : null;
     const ret = rest[2].type === "ReturnStatement" && rest[2].argument?.type === "Identifier" && rest[2].argument.name === e;
     if (upd && fin && ret && upd.length === 3 && fin.length === 1 && lit(upd[2]) === lit(fin[0])) return done(upd[0], lit(upd[1]), lit(upd[2]), rest[2]);
   }
   if (rest.length === 1 && rest[0].type === "ReturnStatement") {
     const arg = rest[0].argument;
     if (arg?.type === "BinaryExpression" && arg.operator === "+") {
-      const upd = methodCall(arg.left, name, "update");
-      const fin = methodCall(arg.right, name, "final");
+      const upd = methodCall(arg.left, name2, "update");
+      const fin = methodCall(arg.right, name2, "final");
       if (upd && fin && upd.length === 3 && fin.length === 1 && lit(upd[2]) === lit(fin[0])) return done(upd[0], lit(upd[1]), lit(upd[2]), rest[0]);
     }
     const parts = bufferConcat(arg);
     if (parts?.length === 2) {
-      const upd = methodCall(parts[0], name, "update");
-      const fin = methodCall(parts[1], name, "final");
+      const upd = methodCall(parts[0], name2, "update");
+      const fin = methodCall(parts[1], name2, "final");
       if (upd?.length === 1 && fin?.length === 0) return done(upd[0], void 0, void 0, rest[0]);
     }
   }
@@ -19565,12 +21294,12 @@ function cipherToGcm2(file, _findings) {
   walk(after, (n) => {
     if (n.type === "FunctionDeclaration" && n.id) named.set(n.id.name, n);
   });
-  const lineOfAt = (t, at) => t.slice(0, at).split("\n").length;
+  const lineOfAt = (t, at2) => t.slice(0, at2).split("\n").length;
   for (const h of helpers) {
-    const name = h.fn.id?.name;
-    const a = name ? named.get(name) : null;
+    const name2 = h.fn.id?.name;
+    const a = name2 ? named.get(name2) : null;
     if (!a) continue;
-    changes.push({ file: file.path, line: lineOfAt(out, a.start), before: indentAt(content, h.fn.start) + content.slice(h.fn.start, h.fn.end), after: indentAt(out, a.start) + out.slice(a.start, a.end), label: `${name}() ${h.dir === "enc" ? "writes the new format" : "reads both formats"}` });
+    changes.push({ file: file.path, line: lineOfAt(out, a.start), before: indentAt(content, h.fn.start) + content.slice(h.fn.start, h.fn.end), after: indentAt(out, a.start) + out.slice(a.start, a.end), label: `${name2}() ${h.dir === "enc" ? "writes the new format" : "reads both formats"}` });
   }
   for (const h of decs) {
     const legacy = legacyName("js", h.fn.id.name);
@@ -19625,16 +21354,16 @@ function addJavaImports(content, imports) {
   const all2 = [...content.matchAll(/^\s*import\s+[\w.*]+\s*;[ \t]*$/gm)];
   if (all2.length) {
     const last = all2[all2.length - 1];
-    const at = last.index + last[0].length;
-    return `${content.slice(0, at)}
-${block}${content.slice(at)}`;
+    const at2 = last.index + last[0].length;
+    return `${content.slice(0, at2)}
+${block}${content.slice(at2)}`;
   }
   const pkg = content.match(/^\s*package\s+[\w.]+\s*;[ \t]*$/m);
   if (pkg) {
-    const at = pkg.index + pkg[0].length;
-    return `${content.slice(0, at)}
+    const at2 = pkg.index + pkg[0].length;
+    return `${content.slice(0, at2)}
 
-${block}${content.slice(at)}`;
+${block}${content.slice(at2)}`;
   }
   return `${block}
 
@@ -19656,16 +21385,16 @@ function tlsProtocols2(file, findings) {
   for (const m of [...all(/\bsetEnabledProtocols\s*\(\s*new\s+String\s*\[\s*\]\s*\{/, code2)].reverse()) {
     const line = lineOf(code2, m.index);
     if (!targets.has(line)) continue;
-    const open2 = m.index + m[0].length - 1;
-    const close = matchBracket(code2, open2, "java");
+    const open3 = m.index + m[0].length - 1;
+    const close = matchBracket(code2, open3, "java");
     if (close < 0) return fail("setEnabledProtocols array is not closed");
-    const items = splitArgs(code2, open2, close, "java").map(([a, b]) => content.slice(a, b).trim());
+    const items = splitArgs(code2, open3, close, "java").map(([a, b]) => content.slice(a, b).trim());
     if (!items.every((i) => /^"[\w.]+"$/.test(i))) return fail("setEnabledProtocols lists something other than string literals");
     const kept = items.filter((i) => !/^"(SSLv2|SSLv3|TLSv1|TLSv1\.1)"$/.test(i));
     const next = kept.length ? kept : ['"TLSv1.3"', '"TLSv1.2"'];
-    const before = content.slice(open2, close + 1);
+    const before = content.slice(open3, close + 1);
     const after = `{${next.join(", ")}}`;
-    content = content.slice(0, open2) + after + content.slice(close + 1);
+    content = content.slice(0, open3) + after + content.slice(close + 1);
     changes.unshift({ file: file.path, line, before: `${m[0].slice(0, -1).trim()}${before.replace(/\s+/g, " ")}`, after: `${m[0].slice(0, -1).trim()}${after}` });
   }
   return changes.length ? ok(content, changes, ["Peers limited to TLS 1.0 or 1.1 can no longer connect."]) : fail("setEnabledProtocols not on the flagged lines");
@@ -19689,63 +21418,63 @@ function cipherToGcm3(file, findings) {
   let handled = 0;
   const methods = functionsIn(content, code2, "java");
   const touched = [];
-  const used = (name) => new RegExp(`\\b${name}\\b`).test(code2);
+  const used = (name2) => new RegExp(`\\b${name2}\\b`).test(code2);
   const fresh2 = (base) => {
     if (!used(base)) return base;
     for (let i = 2; ; i++) if (!used(`${base}${i}`)) return `${base}${i}`;
   };
   for (const m of all(/(?:\b(?:final\s+)?(?:Cipher|var)\s+)(\w+)\s*=\s*Cipher\.getInstance\s*\(\s*("AES(?:\/ECB\/\w+)?")\s*\)\s*;/i, code2)) {
     if (!targets.has(lineOf(code2, m.index))) continue;
-    const name = m[1];
+    const name2 = m[1];
     const after2 = m.index + m[0].length;
-    const initRe = new RegExp(`\\b${name}\\.init\\s*\\(`, "g");
+    const initRe = new RegExp(`\\b${name2}\\.init\\s*\\(`, "g");
     initRe.lastIndex = after2;
     const init = initRe.exec(code2);
-    if (!init) return fail(`${name}.init not found`);
+    if (!init) return fail(`${name2}.init not found`);
     const initOpen = init.index + init[0].length - 1;
     const initClose = matchBracket(code2, initOpen, "java");
     const initArgs = initClose > 0 ? splitArgs(code2, initOpen, initClose, "java").map(([a, b]) => content.slice(a, b).trim()) : [];
-    if (initArgs.length !== 2) return fail(`${name}.init does not take exactly a mode and a key`);
+    if (initArgs.length !== 2) return fail(`${name2}.init does not take exactly a mode and a key`);
     const mode = initArgs[0].match(/^Cipher\.(ENCRYPT_MODE|DECRYPT_MODE)$/)?.[1];
-    if (!mode) return fail(`${name}.init mode is not Cipher.ENCRYPT_MODE or Cipher.DECRYPT_MODE`);
-    const key = initArgs[1];
-    const finRe = new RegExp(`\\b${name}\\.doFinal\\s*\\(`, "g");
+    if (!mode) return fail(`${name2}.init mode is not Cipher.ENCRYPT_MODE or Cipher.DECRYPT_MODE`);
+    const key2 = initArgs[1];
+    const finRe = new RegExp(`\\b${name2}\\.doFinal\\s*\\(`, "g");
     finRe.lastIndex = initClose;
     const fin = finRe.exec(code2);
-    if (!fin) return fail(`${name}.doFinal not found`);
+    if (!fin) return fail(`${name2}.doFinal not found`);
     const between = code2.slice(after2, fin.index);
-    if (new RegExp(`\\b${name}\\.(update|updateAAD|init)\\b|\\b${name}\\s*=`).test(between.slice(initClose - after2 + 1))) return fail(`${name} is used in a streaming or re-initialised way`);
+    if (new RegExp(`\\b${name2}\\.(update|updateAAD|init)\\b|\\b${name2}\\s*=`).test(between.slice(initClose - after2 + 1))) return fail(`${name2} is used in a streaming or re-initialised way`);
     const finOpen = fin.index + fin[0].length - 1;
     const finClose = matchBracket(code2, finOpen, "java");
     const finArgs = finClose > 0 ? splitArgs(code2, finOpen, finClose, "java").map(([a, b]) => content.slice(a, b).trim()) : [];
-    if (finArgs.length !== 1) return fail(`${name}.doFinal does not take a single input`);
+    if (finArgs.length !== 1) return fail(`${name2}.doFinal does not take a single input`);
     const input = finArgs[0];
     const finLineStart = lineStart(content, lineOf(content, fin.index));
     const prevChar = code2.slice(0, finLineStart).trimEnd().slice(-1);
-    if (![";", "{", "}"].includes(prevChar)) return fail(`${name}.doFinal is inside a multi-line statement`);
-    if (lineOf(content, fin.index) <= lineOf(content, initClose)) return fail(`${name}.doFinal shares a line with init`);
+    if (![";", "{", "}"].includes(prevChar)) return fail(`${name2}.doFinal is inside a multi-line statement`);
+    if (lineOf(content, fin.index) <= lineOf(content, initClose)) return fail(`${name2}.doFinal shares a line with init`);
     const initLineStart = lineStart(content, lineOf(content, init.index));
-    if (code2.slice(initLineStart, init.index).trim()) return fail(`${name}.init does not start its line`);
+    if (code2.slice(initLineStart, init.index).trim()) return fail(`${name2}.init does not start its line`);
     const initEnd = code2.indexOf(";", initClose);
-    if (initEnd < 0 || code2.slice(initClose + 1, initEnd).trim()) return fail(`${name}.init is part of a larger expression`);
+    if (initEnd < 0 || code2.slice(initClose + 1, initEnd).trim()) return fail(`${name2}.init is part of a larger expression`);
     const indent = indentOf(content.slice(initLineStart));
-    const literal = m.index + m[0].indexOf(m[2]);
+    const literal2 = m.index + m[0].indexOf(m[2]);
     const regionStart = lineStart(content, lineOf(content, m.index));
     const regionEnd = (() => {
       const n = content.indexOf("\n", finClose);
       return n === -1 ? content.length : n;
     })();
-    const local = [{ start: literal, end: literal + m[2].length, text: '"AES/GCM/NoPadding"' }];
+    const local = [{ start: literal2, end: literal2 + m[2].length, text: '"AES/GCM/NoPadding"' }];
     const method = enclosing(methods, m.index);
-    if (!method || method.expression) return fail(`${name} is not inside a plain method`);
+    if (!method || method.expression) return fail(`${name2} is not inside a plain method`);
     const methodBody = code2.slice(method.bodyStart, method.end);
     if (mode === "ENCRYPT_MODE") {
       const beforeName = method.header.slice(0, method.header.search(new RegExp(`\\b${method.name}\\s*\\(`)));
       if (!/\bString\s+$/.test(beforeName)) return fail(`${method.name}() does not return a String, so its ciphertext cannot carry a version prefix`);
       const returns = [...methodBody.matchAll(/\breturn\s+/g)];
       if (returns.length !== 1) return fail(`${method.name}() does not have a single return`);
-      const at = method.bodyStart + returns[0].index + returns[0][0].length;
-      local.push({ start: at, end: at, text: `"${VERSION_PREFIX}" + ` });
+      const at2 = method.bodyStart + returns[0].index + returns[0][0].length;
+      local.push({ start: at2, end: at2, text: `"${VERSION_PREFIX}" + ` });
     } else {
       const param = method.params.filter((p) => new RegExp(`\\b${p}\\b`).test(input) && new RegExp(`(?<!final\\s+)\\bString\\s+${p}\\b`).test(method.header));
       if (param.length !== 1) return fail(`${method.name}() does not decrypt a String parameter, so it cannot check the version first`);
@@ -19760,14 +21489,14 @@ ${ind}${P} = ${P}.substring(${VERSION_PREFIX.length});
     }
     touched.push({ fn: method, mode });
     if (mode === "ENCRYPT_MODE") {
-      const iv = fresh2(`${name}Iv`);
-      const out = fresh2(`${name}Out`);
+      const iv = fresh2(`${name2}Iv`);
+      const out = fresh2(`${name2}Out`);
       local.push({ start: initLineStart, end: initLineStart, text: `${indent}byte[] ${iv} = new byte[12];
 ${indent}new SecureRandom().nextBytes(${iv});
 ` });
-      local.push({ start: init.index, end: initClose + 1, text: `${name}.init(Cipher.ENCRYPT_MODE, ${key}, new GCMParameterSpec(128, ${iv}))` });
+      local.push({ start: init.index, end: initClose + 1, text: `${name2}.init(Cipher.ENCRYPT_MODE, ${key2}, new GCMParameterSpec(128, ${iv}))` });
       const finIndent = indentOf(content.slice(finLineStart));
-      local.push({ start: finLineStart, end: finLineStart, text: `${finIndent}byte[] ${out} = ${name}.doFinal(${input});
+      local.push({ start: finLineStart, end: finLineStart, text: `${finIndent}byte[] ${out} = ${name2}.doFinal(${input});
 ` });
       local.push({ start: fin.index, end: finClose + 1, text: `ByteBuffer.allocate(${iv}.length + ${out}.length).put(${iv}).put(${out}).array()` });
       needsBuffer = true;
@@ -19776,13 +21505,13 @@ ${indent}new SecureRandom().nextBytes(${iv});
       if (!/^\w+$/.test(input)) {
         const idents = [...input.matchAll(/(?<![.\w])([a-z_]\w*)/g)].map((x) => x[1]);
         const declaredBetween = idents.some((id) => new RegExp(`\\b[\\w<>\\[\\]]+\\s+${id}\\s*[=;]`).test(code2.slice(initClose, fin.index)));
-        if (declaredBetween) return fail(`${name}.doFinal input depends on values computed after init`);
-        source = fresh2(`${name}In`);
+        if (declaredBetween) return fail(`${name2}.doFinal input depends on values computed after init`);
+        source = fresh2(`${name2}In`);
         local.push({ start: initLineStart, end: initLineStart, text: `${indent}byte[] ${source} = ${input};
 ` });
       }
-      local.push({ start: init.index, end: initClose + 1, text: `${name}.init(Cipher.DECRYPT_MODE, ${key}, new GCMParameterSpec(128, ${source}, 0, 12))` });
-      local.push({ start: fin.index, end: finClose + 1, text: `${name}.doFinal(${source}, 12, ${source}.length - 12)` });
+      local.push({ start: init.index, end: initClose + 1, text: `${name2}.init(Cipher.DECRYPT_MODE, ${key2}, new GCMParameterSpec(128, ${source}, 0, 12))` });
+      local.push({ start: fin.index, end: finClose + 1, text: `${name2}.doFinal(${source}, 12, ${source}.length - 12)` });
     }
     directions.add(mode);
     edits.push(...local);
@@ -19858,11 +21587,11 @@ function ensureCrypto(file, content) {
   const existing = cryptoBinding(code2);
   if (existing) return { name: existing, content, added: null };
   const taken = /\b(?:const|let|var|function|class)\s+crypto\b|\bimport\s+crypto\b/.test(code2);
-  const name = taken ? "nodeCrypto" : "crypto";
+  const name2 = taken ? "nodeCrypto" : "crypto";
   const q = quoteOf(content);
   const s = semiOf(content);
   const esm = /\.(mjs|mts|ts|tsx)$/.test(file.path) || /^\s*(import|export)\s/m.test(code2);
-  const stmt = esm ? `import * as ${name} from ${q}node:crypto${q}${s}` : `const ${name} = require(${q}node:crypto${q})${s}`;
+  const stmt = esm ? `import * as ${name2} from ${q}node:crypto${q}${s}` : `const ${name2} = require(${q}node:crypto${q})${s}`;
   const linesArr = content.split("\n");
   let insertAt = 0;
   const codeLines = code2.split("\n");
@@ -19873,10 +21602,10 @@ function ensureCrypto(file, content) {
     else if (/\S/.test(l) && insertAt > 0 && !/^\s*$/.test(l) && !/^\s*(import|const|let|var)\b/.test(l)) break;
   }
   linesArr.splice(insertAt, 0, stmt);
-  return { name, content: linesArr.join("\n"), added: stmt };
+  return { name: name2, content: linesArr.join("\n"), added: stmt };
 }
 function secureRandom(file, findings) {
-  const { name, content: withImport, added } = ensureCrypto(file, file.content);
+  const { name: name2, content: withImport, added } = ensureCrypto(file, file.content);
   const shift = added ? 1 : 0;
   let content = withImport;
   const changes = [];
@@ -19888,22 +21617,22 @@ function secureRandom(file, findings) {
     const before = content.slice(start, end);
     const code2 = stripComments(content, "js");
     const hits = [...all(/\bMath\.random\s*\(\s*\)/, code2.slice(start, end))].map((m) => start + m.index).reverse();
-    for (const at of hits) {
-      const rest = content.slice(at);
+    for (const at2 of hits) {
+      const rest = content.slice(at2);
       const t36 = rest.match(/^Math\.random\(\)\.toString\(\s*36\s*\)(?:\.(?:substring|substr|slice)\(\s*2\s*(?:,\s*\d+\s*)?\))?/);
       if (t36) {
-        content = content.slice(0, at) + `${name}.randomBytes(16).toString(${quoteOf(content)}hex${quoteOf(content)})` + content.slice(at + t36[0].length);
+        content = content.slice(0, at2) + `${name2}.randomBytes(16).toString(${quoteOf(content)}hex${quoteOf(content)})` + content.slice(at2 + t36[0].length);
         continue;
       }
-      const floorAt = content.slice(0, at).search(/Math\.floor\(\s*$/);
+      const floorAt = content.slice(0, at2).search(/Math\.floor\(\s*$/);
       const mul = rest.match(/^Math\.random\(\)\s*\*\s*/);
       if (floorAt >= 0 && mul) {
-        const open2 = content.indexOf("(", floorAt);
-        const close = matchBracket(content, open2, "js");
+        const open3 = content.indexOf("(", floorAt);
+        const close = matchBracket(content, open3, "js");
         if (close < 0) continue;
-        const expr = content.slice(at + mul[0].length, close).trim();
+        const expr = content.slice(at2 + mul[0].length, close).trim();
         if (!expr) continue;
-        content = content.slice(0, floorAt) + `${name}.randomInt(${expr})` + content.slice(close + 1);
+        content = content.slice(0, floorAt) + `${name2}.randomInt(${expr})` + content.slice(close + 1);
       }
     }
     const newEnd = content.indexOf("\n", start);
@@ -19932,32 +21661,38 @@ function tlsCiphers2(file, findings) {
 function tlsHybridPq3(file, findings, facts) {
   const rt = pqRuntime("js", facts, file.path);
   if (!rt.ok) return fail(`X25519MLKEM768 needs ${rt.need}`);
-  const groupAt = new Map(findings.map((f) => [f.line, String(f.data?.pqGroup ?? "X25519MLKEM768")]));
+  const fips = !!facts.fips;
+  const nistAt = new Map(findings.map((f) => [f.line, f.data?.pqGroup === "SecP256r1MLKEM768"]));
+  const groupsAt = (line) => hybridGroupsFor(nistAt.get(line) ?? false, fips);
   const r = editLines(file, lines5(findings), (t, line) => {
-    const group = groupAt.get(line) ?? "X25519MLKEM768";
+    const groups = groupsAt(line);
+    const group = groups.join(":");
     return t.replace(
       /\b(ecdhCurve\s*:\s*|DEFAULT_ECDH_CURVE\s*=\s*)(['"])([^'"]+)\2/,
       (m, lead, q, curves) => /mlkem/i.test(curves) || curves.trim().toLowerCase() === "auto" ? m : `${lead}${q}${group}:${curves}${q}`
-    ).replace(/\b(ecdhCurve\s*:\s*\[\s*)(?=(['"]))(?=[^\]]*\]\s*\.join)/, (m, lead, q) => /mlkem/i.test(t) ? m : `${lead}${q}${group}${q}, `);
+    ).replace(/\b(ecdhCurve\s*:\s*\[\s*)(?=(['"]))(?=[^\]]*\]\s*\.join)/, (m, lead, q) => /mlkem/i.test(t) ? m : `${lead}${groups.map((g) => `${q}${g}${q}, `).join("")}`);
   });
   let content = r.content;
   const targets = new Set(lines5(findings));
   for (const m of [...content.matchAll(/\becdhCurve\s*:\s*\[[ \t]*\n([ \t]*)(['"])/g)].reverse()) {
     const line = content.slice(0, m.index).split("\n").length;
     if (!targets.has(line)) continue;
-    const open2 = content.indexOf("[", m.index);
-    const close = matchBracket(content, open2, "js");
+    const open3 = content.indexOf("[", m.index);
+    const close = matchBracket(content, open3, "js");
     if (close < 0 || /mlkem/i.test(content.slice(m.index, close))) continue;
-    const at = m.index + m[0].length - m[1].length - 1;
+    const at2 = m.index + m[0].length - m[1].length - 1;
     const before = content.slice(m.index, close + 1);
-    content = content.slice(0, at) + `${m[1]}${m[2]}${groupAt.get(line) ?? "X25519MLKEM768"}${m[2]},
-` + content.slice(at);
-    r.changes.push({ file: file.path, line, before: before.replace(/\s+/g, " "), after: content.slice(m.index, matchBracket(content, open2, "js") + 1).replace(/\s+/g, " ") });
+    content = content.slice(0, at2) + groupsAt(line).map((g) => `${m[1]}${m[2]}${g}${m[2]},
+`).join("") + content.slice(at2);
+    r.changes.push({ file: file.path, line, before: before.replace(/\s+/g, " "), after: content.slice(m.index, matchBracket(content, open3, "js") + 1).replace(/\s+/g, " ") });
   }
   r.content = content;
   if (!r.changes.length) return fail("no ecdhCurve list on the flagged lines");
-  const groups = [...new Set(findings.map((f) => String(f.data?.pqGroup ?? "X25519MLKEM768")))].join(" / ");
-  return ok(r.content, r.changes, [`${rt.declared} bundles OpenSSL 3.5, which knows ${groups}. It is offered first; every existing curve stays, in order, for clients without post-quantum support.`, NOTE_PQ_COMPLIANCE]);
+  const kinds = new Set(findings.map((f) => f.data?.pqGroup !== "SecP256r1MLKEM768" ? "x25519" : fips ? "fips" : "both"));
+  const notes = [...kinds].map(
+    (k) => k === "fips" ? `${rt.declared} bundles OpenSSL 3.5, which knows SecP256r1MLKEM768. ${noteFips(facts.fips ?? "")}` : k === "both" ? `${rt.declared} bundles OpenSSL 3.5, which knows X25519MLKEM768 and SecP256r1MLKEM768. ${NOTE_NIST_BOTH}` : `${rt.declared} bundles OpenSSL 3.5, which knows X25519MLKEM768. It is offered first; every existing curve stays, in order, for clients without post-quantum support.`
+  );
+  return ok(r.content, r.changes, [...notes, NOTE_PQ_COMPLIANCE]);
 }
 function rsaKeySize4(file, findings) {
   const content = file.content;
@@ -19969,13 +21704,13 @@ function rsaKeySize4(file, findings) {
   for (const m of hits) {
     const line = code2.slice(0, m.index).split("\n").length;
     if (!targets.has(line)) continue;
-    const open2 = code2.indexOf("(", m.index);
-    const close = matchBracket(code2, open2, "js");
+    const open3 = code2.indexOf("(", m.index);
+    const close = matchBracket(code2, open3, "js");
     if (close < 0) continue;
-    const seg = out.slice(open2, close);
+    const seg = out.slice(open3, close);
     const next = seg.replace(/(modulusLength\s*:\s*)(\d+)/, (mm, p, n) => Number(n) < 2048 ? `${p}3072` : mm);
     if (next === seg) continue;
-    out = out.slice(0, open2) + next + out.slice(close);
+    out = out.slice(0, open3) + next + out.slice(close);
     changes.unshift({ file: file.path, line, before: seg.match(/modulusLength\s*:\s*\d+/)?.[0] ?? "", after: "modulusLength: 3072" });
   }
   return changes.length ? ok(out, changes, ["Only newly generated keys change. Keys already issued at the old size should be rotated."]) : fail("no RSA keygen on the flagged lines");
@@ -19989,8 +21724,8 @@ function jwtPin2(file, findings) {
     const r = editLines(
       { ...file, content },
       noneLines,
-      (t) => t.replace(/(algorithms\s*:\s*\[)([^\]]*)\]/, (_m, head, list) => {
-        const kept = list.split(",").map((s) => s.trim()).filter((s) => s && !/^['"]none['"]$/i.test(s));
+      (t) => t.replace(/(algorithms\s*:\s*\[)([^\]]*)\]/, (_m, head, list2) => {
+        const kept = list2.split(",").map((s) => s.trim()).filter((s) => s && !/^['"]none['"]$/i.test(s));
         return `${head}${kept.join(", ")}]`;
       }).replace(/(algorithm\s*:\s*)(['"])none\2/i, `$1${q}HS256${q}`)
     );
@@ -20005,15 +21740,15 @@ function jwtPin2(file, findings) {
   if (names.length && targets.size) {
     const calls = [...all(new RegExp(`(?:^|[^\\w$.])(${names.join("|")})\\s*\\(`), code2)].reverse();
     for (const m of calls) {
-      const at = m.index + m[0].indexOf(m[1]);
-      const line = code2.slice(0, at).split("\n").length;
+      const at2 = m.index + m[0].indexOf(m[1]);
+      const line = code2.slice(0, at2).split("\n").length;
       const alg = targets.get(line);
       if (!alg) continue;
-      const open2 = m.index + m[0].length - 1;
-      const close = matchBracket(code2, open2, "js");
-      const args = splitArgs(code2, open2, close, "js");
+      const open3 = m.index + m[0].length - 1;
+      const close = matchBracket(code2, open3, "js");
+      const args = splitArgs(code2, open3, close, "js");
       const opt = `algorithms: [${q}${alg}${q}]`;
-      const before = content.slice(at, close + 1);
+      const before = content.slice(at2, close + 1);
       if (args.length === 2) {
         content = content.slice(0, args[1][1]) + `, { ${opt} }` + content.slice(args[1][1]);
       } else {
@@ -20037,11 +21772,11 @@ ${indent}${opt},` + content.slice(pos + 1);
           content = content.slice(0, pos) + `{ ${opt} }, ` + content.slice(pos);
         }
       }
-      const newClose = matchBracket(content, open2, "js");
-      changes.unshift({ file: file.path, line, before: before.replace(/\s+/g, " "), after: content.slice(at, newClose + 1).replace(/\s+/g, " ") });
+      const newClose = matchBracket(content, open3, "js");
+      changes.unshift({ file: file.path, line, before: before.replace(/\s+/g, " "), after: content.slice(at2, newClose + 1).replace(/\s+/g, " ") });
     }
   }
-  return changes.length ? ok(content, changes, ["Tokens signed with any other algorithm are now rejected. That is the point, but check any second issuer (another service, a test fixture) signs with the pinned algorithm."]) : fail("no JWT call to change");
+  return changes.length ? ok(content, changes, ["Tokens signed with any other algorithm are now rejected. Check that any second issuer (another service, a test fixture) signs with the pinned algorithm."]) : fail("no JWT call to change");
 }
 var lines5;
 var init_js2 = __esm({
@@ -20067,22 +21802,22 @@ function hashUpgrade5(file, findings) {
 function ensureImport(content, module) {
   if (new RegExp(`^import\\s+${module}\\b|^from\\s+${module}\\s+import`, "m").test(content)) return { content, added: false, at: 0 };
   const ls = content.split("\n");
-  let at = 0;
+  let at2 = 0;
   let inDoc = false;
   for (let i = 0; i < ls.length; i++) {
     const l = ls[i];
-    if (i === 0 && /^#!/.test(l)) at = 1;
-    if (/^("""|''')/.test(l) && i <= at + 1) {
+    if (i === 0 && /^#!/.test(l)) at2 = 1;
+    if (/^("""|''')/.test(l) && i <= at2 + 1) {
       inDoc = !(l.length > 3 && /("""|''')\s*$/.test(l.slice(3)));
-      at = i + 1;
+      at2 = i + 1;
       continue;
     }
     if (inDoc) {
       if (/("""|''')/.test(l)) inDoc = false;
-      at = i + 1;
+      at2 = i + 1;
       continue;
     }
-    if (/^(import|from)\s+\S+/.test(l)) at = i + 1;
+    if (/^(import|from)\s+\S+/.test(l)) at2 = i + 1;
   }
   const block = [];
   for (let i = 0; i < ls.length; i++) {
@@ -20091,10 +21826,10 @@ function ensureImport(content, module) {
   }
   if (block.length) {
     const after = block.find((i) => ls[i].replace(/^import\s+/, "").trim() > module);
-    at = after ?? block[block.length - 1] + 1;
+    at2 = after ?? block[block.length - 1] + 1;
   }
-  ls.splice(at, 0, `import ${module}`);
-  return { content: ls.join("\n"), added: true, at: at + 1 };
+  ls.splice(at2, 0, `import ${module}`);
+  return { content: ls.join("\n"), added: true, at: at2 + 1 };
 }
 function secureRandom2(file, findings) {
   let content = file.content;
@@ -20110,16 +21845,16 @@ function secureRandom2(file, findings) {
       const seg = code3.slice(start, cursor);
       const idx = Math.max(seg.lastIndexOf("random.choice("), seg.lastIndexOf("random.choices("), seg.lastIndexOf("random.getrandbits("), seg.lastIndexOf("random.randint("), seg.lastIndexOf("random.randrange("));
       if (idx < 0) break;
-      const at = start + idx;
-      if (at > 0 && /[\w.]/.test(content[at - 1])) {
-        cursor = at;
+      const at2 = start + idx;
+      if (at2 > 0 && /[\w.]/.test(content[at2 - 1])) {
+        cursor = at2;
         continue;
       }
-      const fn = content.slice(at).match(/^random\.(\w+)\(/)[1];
-      const open2 = at + `random.${fn}`.length;
-      const close = matchBracket(code3, open2, "python");
+      const fn = content.slice(at2).match(/^random\.(\w+)\(/)[1];
+      const open3 = at2 + `random.${fn}`.length;
+      const close = matchBracket(code3, open3, "python");
       if (close < 0) break;
-      const args = splitArgs(code3, open2, close, "python").map(([a, b]) => content.slice(a, b).trim());
+      const args = splitArgs(code3, open3, close, "python").map(([a, b]) => content.slice(a, b).trim());
       let repl = null;
       if (fn === "choice") repl = `secrets.choice(${args.join(", ")})`;
       else if (fn === "getrandbits") repl = `secrets.randbits(${args.join(", ")})`;
@@ -20127,13 +21862,13 @@ function secureRandom2(file, findings) {
       else if (fn === "randint" && args.length === 2 && args.every((a) => /^\d+$/.test(a))) {
         const lo = Number(args[0]);
         const hi = Number(args[1]);
-        const wrapped = content[at - 1] === "(" && content[close + 1] === ")";
+        const wrapped = content[at2 - 1] === "(" && content[close + 1] === ")";
         repl = lo === 0 ? `secrets.randbelow(${hi + 1})` : wrapped ? `secrets.randbelow(${hi - lo + 1}) + ${lo}` : `(secrets.randbelow(${hi - lo + 1}) + ${lo})`;
       } else if (fn === "choices" && args.length === 2 && /^k\s*=/.test(args[1])) {
         repl = `[secrets.choice(${args[0]}) for _ in range(${args[1].replace(/^k\s*=\s*/, "")})]`;
       }
-      if (repl) content = content.slice(0, at) + repl + content.slice(close + 1);
-      cursor = at;
+      if (repl) content = content.slice(0, at2) + repl + content.slice(close + 1);
+      cursor = at2;
     }
     const newEnd = content.indexOf("\n", start);
     const after = content.slice(start, newEnd === -1 ? content.length : newEnd);
@@ -20188,22 +21923,22 @@ function jwtPin3(file, findings) {
   for (const f of [...findings].sort((a, b) => b.line - a.line)) {
     const code2 = stripComments(content, "python");
     const start = lineStart(content, f.line);
-    const at = code2.indexOf("jwt.decode", start);
-    if (at < 0) continue;
-    const open2 = code2.indexOf("(", at);
-    const close = matchBracket(code2, open2, "python");
+    const at2 = code2.indexOf("jwt.decode", start);
+    if (at2 < 0) continue;
+    const open3 = code2.indexOf("(", at2);
+    const close = matchBracket(code2, open3, "python");
     if (close < 0) continue;
-    const before = content.slice(at, close + 1);
+    const before = content.slice(at2, close + 1);
     let after = before;
     if (f.ruleId === "py.jwt-alg-none") {
-      after = before.replace(/(algorithms\s*=\s*\[)([^\]]*)\]/, (_m, h, list) => `${h}${list.split(",").map((s) => s.trim()).filter((s) => s && !/^['"]none['"]$/i.test(s)).join(", ")}]`);
+      after = before.replace(/(algorithms\s*=\s*\[)([^\]]*)\]/, (_m, h, list2) => `${h}${list2.split(",").map((s) => s.trim()).filter((s) => s && !/^['"]none['"]$/i.test(s)).join(", ")}]`);
       if (/algorithms\s*=\s*\[\s*\]/.test(after)) return fail("removing none would leave no accepted algorithm");
     } else if (f.ruleId === "py.jwt-unpinned" && f.data?.alg) {
       const inner = before.slice(0, -1).replace(/[\s,]*$/, "");
       after = `${inner}, algorithms=[${q}${f.data.alg}${q}])`;
     }
     if (after === before) continue;
-    content = content.slice(0, at) + after + content.slice(close + 1);
+    content = content.slice(0, at2) + after + content.slice(close + 1);
     changes.unshift({ file: file.path, line: f.line, before: before.replace(/\s+/g, " "), after: after.replace(/\s+/g, " ") });
   }
   return changes.length ? ok(content, changes, ["Tokens signed with any other algorithm are now rejected."]) : fail("no jwt.decode call to change");
@@ -20329,11 +22064,20 @@ var init_confidence = __esm({
       // 2026-12-08, release (manual): scripts/release-eval.ts reran the tuned sets gate-off (docs/accuracy.json).
       // 2026-12-08, release (manual): scripts/release-eval.ts reran the tuned sets gate-off (docs/accuracy.json).
       // 2026-12-09, release v0.1.0: scripts/release-eval.ts reran the tuned sets gate-off (docs/accuracy.json).
+      // 2026-12-20, project CI of the new patch (#95: NIST-only lists get X25519MLKEM768 then SecP256r1MLKEM768, FIPS repos
+      // the P-256 hybrid alone). pq-key-exchange:go and :nginx now count only these runs, not the older patches: the 15 fork
+      // PRs that passed CI before were refreshed in place and each fork's own CI ran (docs/CI-VALIDATION.md rules, results
+      // scripts/eval-real-world/results/project-ci-nist-2026-12-20.json, write-up docs/PROOF-RUN.md). Go: 13 PRs, 10
+      // measurable, 10 passed (gogs and symfony-cli: same red on a rerun baseline; sonic-gnmi: Actions would not start).
+      // nginx: 2 of 2. nginx is now below MIN_SAMPLES, so it is issue-only until 8 more nginx PRs pass CI.
+      // scripts/release-eval.ts rewrites these two rows from the tuned-set eval when it next runs.
+      // 2026-12-21, release v0.2.0: scripts/release-eval.ts reran the tuned sets gate-off (docs/accuracy.json).
+      // 2026-12-25, release v0.2.1: scripts/release-eval.ts reran the tuned sets gate-off (docs/accuracy.json).
       "jwt:js": { prs: 3, ok: 2 },
       "pq-key-exchange:caddy": { prs: 3, ok: 3 },
-      "pq-key-exchange:go": { prs: 24, ok: 24 },
-      "pq-key-exchange:js": { prs: 2, ok: 2 },
-      "pq-key-exchange:nginx": { prs: 15, ok: 15 },
+      "pq-key-exchange:go": { prs: 10, ok: 10 },
+      "pq-key-exchange:js": { prs: 1, ok: 1 },
+      "pq-key-exchange:nginx": { prs: 2, ok: 2 },
       "randomness:python": { prs: 2, ok: 2 },
       "rsa-key-size:go": { prs: 1, ok: 1 },
       "tls:csharp": { prs: 2, ok: 2 },
@@ -20353,14 +22097,14 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename as basename2, join as join2 } from "node:path";
 function run(cmd, args, input, cwd, timeoutMs = 2e4) {
-  return new Promise((resolve3) => {
+  return new Promise((resolve4) => {
     let stdout = "";
     let stderr = "";
     let settled = false;
     const done = (r) => {
       if (!settled) {
         settled = true;
-        resolve3(r);
+        resolve4(r);
       }
     };
     const child = spawn(cmd, args, { cwd, stdio: ["pipe", "pipe", "pipe"], env: { PATH: process.env.PATH ?? "/usr/bin:/bin", HOME: "/nonexistent" } });
@@ -20524,19 +22268,524 @@ var init_format = __esm({
   }
 });
 
-// src/engine/fixes/validate.ts
+// src/engine/fixes/config-check.ts
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir as tmpdir2 } from "node:os";
+import { join as join3 } from "node:path";
+function toolEnv(home, extra = {}) {
+  return { PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin", HOME: home, XDG_DATA_HOME: home, XDG_CONFIG_HOME: home, ...extra };
+}
+function run2(cmd, args, env, cwd) {
+  const r = spawnSync(cmd, args, { encoding: "utf8", timeout: 2e4, env, cwd, stdio: ["ignore", "ignore", "pipe"] });
+  const missing = r.error?.code === "ENOENT";
+  return { ok: !r.error && r.status === 0, missing, err: missing ? `${cmd} not installed` : r.error ? r.error.message : r.stderr ?? "" };
+}
+function changedLines(before, after) {
+  const a = before.split("\n");
+  const b = after.split("\n");
+  if (a.length !== b.length) return [];
+  return b.map((l, i) => ({ before: a[i], after: l })).filter((x) => x.before !== x.after);
+}
+function withTemp(fn) {
+  const d = mkdtempSync(join3(tmpdir2(), "kf-cfg-"));
+  try {
+    return fn(d);
+  } finally {
+    rmSync(d, { recursive: true, force: true });
+  }
+}
+function nginxConfigCheck(before, after) {
+  const lines7 = changedLines(before, after);
+  if (!lines7.length) return { result: "not checked", method: "nginx -t: patch is not a line-for-line rewrite" };
+  if (lines7.some((l) => /\{\{|\{%|\$\{|@\w+@/.test(l.after))) return { result: "not checked", method: "nginx -t: changed line is templated" };
+  return withTemp((d) => {
+    const env = toolEnv(d);
+    const cert = run2(bin("openssl"), ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", "/CN=keytate-check", "-days", "2", "-keyout", join3(d, "k.pem"), "-out", join3(d, "c.pem")], env);
+    if (cert.missing) return { result: "unavailable", method: "nginx -t", detail: "openssl not installed (needed for the test certificate)" };
+    if (!cert.ok) return { result: "unavailable", method: "nginx -t", detail: "could not make a test certificate" };
+    const test = (directives) => {
+      const conf = join3(d, "t.conf");
+      writeFileSync(conf, `pid ${d}/n.pid;
+error_log ${d}/e.log;
+events {}
+http {
+ server {
+  listen 127.0.0.1:18443 ssl;
+  ssl_certificate ${d}/c.pem;
+  ssl_certificate_key ${d}/k.pem;
+${directives.map((x) => `  ${x.trim()}`).join("\n")}
+ }
+}
+`);
+      const r = run2(bin("nginx"), ["-t", "-q", "-p", d, "-e", join3(d, "e.log"), "-c", conf], env);
+      return { ...r, err: (r.err.split("\n").find((l) => l.trim()) ?? "").replaceAll(`${d}/`, "") };
+    };
+    if (!nginxPq) nginxPq = test(["ssl_ecdh_curve X25519MLKEM768:X25519;"]).ok || void 0;
+    if (!nginxPq) {
+      const probe = test([]);
+      return { result: "unavailable", method: "nginx -t", detail: probe.missing ? "nginx not installed" : probe.ok ? "this nginx's OpenSSL does not know X25519MLKEM768 (needs OpenSSL 3.5+)" : `nginx -t fails on a minimal config: ${probe.err}` };
+    }
+    let pre = test(lines7.map((l) => l.before));
+    let optional = [];
+    if (!pre.ok) {
+      const groups = [...new Set(lines7.flatMap((l) => l.before.match(/^\s*ssl_ecdh_curve\s+([^;]+);/)?.[1].trim().split(":") ?? []))];
+      optional = groups.filter((g) => !test([`ssl_ecdh_curve ${g};`]).ok);
+      const mark = (l) => l.replace(/^(\s*ssl_ecdh_curve\s+)([^;]+);/, (_m, lead, v) => `${lead}${v.split(":").map((g) => optional.includes(g) ? `?${g}` : g).join(":")};`);
+      if (optional.length) {
+        lines7.forEach((l) => (l.before = mark(l.before), l.after = mark(l.after)));
+        pre = test(lines7.map((l) => l.before));
+      }
+      if (!pre.ok) return { result: "not checked", method: "nginx -t: original directive fails outside its file", detail: pre.err };
+    }
+    const post = test(lines7.map((l) => l.after));
+    const method = `nginx -t (OpenSSL-linked) on the changed directives${optional.length ? `; ${optional.join(", ")} unknown to this OpenSSL, marked optional` : ""}`;
+    return { result: post.ok ? "ok" : "failed", method, detail: post.ok ? void 0 : post.err };
+  });
+}
+function caddyError(stderr) {
+  const out = [];
+  for (const l of stderr.split("\n")) {
+    if (!/"error"|Error:/.test(l)) continue;
+    try {
+      const j = JSON.parse(l);
+      out.push([j.msg, j.error].filter(Boolean).join(": "));
+    } catch {
+      out.push(l.trim());
+    }
+  }
+  return out.join(" ");
+}
+function caddyConfigCheck(path, before, after) {
+  const json = isCaddyJson2(path, before);
+  return withTemp((d) => {
+    const exec = (src2, cmd, asJson = json) => {
+      writeFileSync(join3(d, "Caddyfile"), src2);
+      const vars = Object.fromEntries([...src2.matchAll(/\{\$(\w+)(:[^}]*)?\}/g)].filter((m) => !m[2]).map((m) => [m[1], caddyDummy(m[1])]));
+      const r = run2(bin("caddy"), [cmd, "--config", join3(d, "Caddyfile"), ...asJson ? [] : ["--adapter", "caddyfile"]], toolEnv(d, vars), d);
+      return { ...r, err: r.missing ? r.err : caddyError(r.err).replaceAll(`${d}/`, "").slice(0, 300) };
+    };
+    const site = (curves) => `localhost {
+	tls internal {
+		curves ${curves.join(" ")}
+	}
+	respond ok
+}
+`;
+    if (!caddyPq) {
+      const probe = exec(site(["x25519mlkem768", "x25519"]), "validate", false);
+      if (probe.missing) return { result: "unavailable", method: "caddy validate", detail: "caddy not installed" };
+      if (!probe.ok) return { result: "unavailable", method: "caddy validate", detail: "this Caddy does not know x25519mlkem768 (needs Caddy 2.10+)" };
+      caddyPq = true;
+    }
+    for (const cmd of ["validate", "adapt"]) {
+      const pre = exec(before, cmd);
+      if (!pre.ok) continue;
+      const post = exec(after, cmd);
+      return { result: post.ok ? "ok" : "failed", method: `caddy ${cmd}${json ? " (JSON)" : ""} on the whole file`, detail: post.ok ? void 0 : post.err };
+    }
+    const lists = (src2) => json ? [...src2.matchAll(/"curves"\s*:\s*\[([^\]]*)\]/g)].map((m) => [...m[1].matchAll(/"([^"]*)"/g)].map((x) => x[1])) : [...src2.matchAll(/^[ \t]*curves[ \t]+(.+)$/gm)].map((m) => m[1].trim().split(/\s+/));
+    const a = lists(before);
+    const b = lists(after);
+    const changed = b.map((l, i) => ({ before: a[i], after: l })).filter((x) => x.before && x.before.join(" ") !== x.after.join(" "));
+    if (!changed.length || a.length !== b.length) return { result: "not checked", method: "caddy: original does not load alone and the change is not a curves list" };
+    for (const c of changed) {
+      const pre = exec(site(c.before), "validate", false);
+      if (!pre.ok) return { result: "not checked", method: "caddy validate on the curves line in a minimal site: the original line fails too", detail: pre.err };
+      const post = exec(site(c.after), "validate", false);
+      if (!post.ok) return { result: "failed", method: "caddy validate on the curves line in a minimal site", detail: post.err };
+    }
+    return { result: "ok", method: "caddy validate on the changed curves line(s) in a minimal site (the whole file needs plugins or files absent here)" };
+  });
+}
+var bin, nginxPq, caddyDummy, isCaddyJson2, caddyPq;
+var init_config_check = __esm({
+  "src/engine/fixes/config-check.ts"() {
+    "use strict";
+    bin = (name2) => process.env[`${name2.toUpperCase()}_BIN`] || name2;
+    caddyDummy = (name2) => /MAIL/i.test(name2) ? "ops@example.com" : /(?:^|_)(?:CA|URL|ENDPOINT|DIR)(?:_|$)/i.test(name2) ? "https://example.com/directory" : /PORT/i.test(name2) ? "8443" : "example.com";
+    isCaddyJson2 = (path, content) => /\.json$/i.test(path) || /^\s*\{\s*"/.test(content);
+  }
+});
+
+// src/engine/fixes/patch-result.ts
+function combine(files) {
+  if (!files.length) return { result: "couldn't check", method: "no check", reason: "no changed files", files };
+  const failed = files.find((f) => f.result === "failed");
+  const unchecked = files.find((f) => f.result === "couldn't check");
+  const head = failed ?? unchecked ?? files[0];
+  const methods = [...new Set(files.map((f) => f.method))];
+  return { result: head.result, method: methods.join("; "), ...head.reason ? { reason: head.reason } : {}, files };
+}
+function validationLine(v) {
+  if (v.result === "passed") return `Checked before this pull request opened: ${v.method} passed on the patched code.`;
+  if (v.result === "failed") return `Checked before this pull request opened: ${v.method} failed (${v.reason ?? "error"}).`;
+  return `Not checked before this pull request opened (${v.reason ?? v.method}), so it opened on this kind of fix's measured record.`;
+}
+function failedReason(v) {
+  return `The fix did not pass ${v.method} on the patched code (${v.reason ?? "error"}), so Keytate Fix opens no pull request for it.`;
+}
+var REASON_MAX, clip;
+var init_patch_result = __esm({
+  "src/engine/fixes/patch-result.ts"() {
+    "use strict";
+    REASON_MAX = 300;
+    clip = (s) => {
+      const t = s.replace(/\s+/g, " ").trim();
+      return t.length > REASON_MAX ? `${t.slice(0, REASON_MAX - 3)}...` : t;
+    };
+  }
+});
+
+// src/engine/fixes/patch-check.ts
 import { spawn as spawn2 } from "node:child_process";
+import { cpSync, existsSync as existsSync2, lstatSync, mkdirSync, mkdtempSync as mkdtempSync2, readdirSync, readFileSync as readFileSync2, rmSync as rmSync2, statSync, writeFileSync as writeFileSync2 } from "node:fs";
+import { tmpdir as tmpdir3 } from "node:os";
+import { basename as basename3, join as join4, posix as posix11 } from "node:path";
+import { createSecureContext } from "node:tls";
+async function validatePatch(language, files, opts) {
+  const late = () => opts.deadline != null && Date.now() > opts.deadline;
+  const skip = (method, reason) => combine(files.map((f) => ({ file: f.path, result: "couldn't check", method, reason })));
+  if (late()) return skip("no check", "time budget for checks used up");
+  switch (language) {
+    case "nginx":
+      return combine(files.map((f) => fromConfig(f.path, nginxConfigCheck(f.before, f.after))));
+    case "caddy":
+      return combine(files.map((f) => fromConfig(f.path, caddyConfigCheck(f.path, f.before, f.after))));
+    case "go":
+      return combine(await goCheck(files, opts));
+    case "js": {
+      const out = [];
+      for (const f of files) out.push(late() ? { file: f.path, result: "couldn't check", method: "node --check", reason: "time budget for checks used up" } : await nodeCheck(f, opts));
+      return combine(out);
+    }
+    default:
+      return skip("no check", `no build or config check for ${language ?? "these"} files yet`);
+  }
+}
+function fromConfig(file, c) {
+  if (c.result === "ok") return { file, result: "passed", method: c.method };
+  if (c.result === "failed") return { file, result: "failed", method: c.method, reason: clip(c.detail ?? "error") };
+  return { file, result: "couldn't check", method: c.method.split(":")[0], reason: clip(c.detail ?? c.method) };
+}
+function run3(cmd, args, opts) {
+  return new Promise((resolve4) => {
+    let out = "";
+    let settled = false;
+    let timedOut = false;
+    const done = (r) => {
+      if (!settled) {
+        settled = true;
+        resolve4(r);
+      }
+    };
+    const child = spawn2(cmd, args, { cwd: opts.cwd, env: opts.env, stdio: ["ignore", "pipe", "pipe"], detached: true });
+    const timer = setTimeout(() => {
+      timedOut = true;
+      try {
+        process.kill(-child.pid, "SIGKILL");
+      } catch {
+        child.kill("SIGKILL");
+      }
+    }, opts.timeoutMs);
+    const take = (d) => {
+      if (out.length < 8e3) out += d.toString();
+    };
+    child.stdout.on("data", take);
+    child.stderr.on("data", take);
+    child.on("error", (e) => {
+      clearTimeout(timer);
+      done({ code: null, out: e.message, missing: e.code === "ENOENT", timedOut: false });
+    });
+    child.on("close", (code2) => {
+      clearTimeout(timer);
+      done({ code: code2, out, missing: false, timedOut });
+    });
+  });
+}
+function removeTree(d) {
+  try {
+    rmSync2(d, { recursive: true, force: true });
+  } catch {
+    void run3("chmod", ["-R", "u+w", d], { env: baseEnv(), timeoutMs: 2e4 }).then(() => rmSync2(d, { recursive: true, force: true, maxRetries: 2 }));
+  }
+}
+function noNetworkAvailable() {
+  if (process.env.KEYTATE_NO_NETNS === "1") return Promise.resolve(false);
+  netnsOk ??= run3("unshare", ["-rn", "--", "true"], { env: baseEnv(), timeoutMs: 5e3 }).then((r) => r.code === 0);
+  return netnsOk;
+}
+function goError(out, root) {
+  const lines7 = out.split("\n").map((l) => l.replaceAll(`${root}/`, "").replaceAll(root, "")).filter((l) => l.trim() && !/^#\s/.test(l));
+  return clip(lines7.slice(0, 3).join("; ") || "error");
+}
+function moduleRoot(dir, path) {
+  let d = posix11.dirname(path);
+  for (; ; ) {
+    const rel = d === "." ? "" : d;
+    if (existsSync2(join4(dir, rel, "go.mod"))) return rel;
+    if (rel === "") return null;
+    d = posix11.dirname(rel);
+  }
+}
+function treeBytes(d, cap) {
+  let total = 0;
+  const visit = (p) => {
+    if (total > cap) return;
+    const st = lstatSync(p);
+    if (st.isDirectory()) {
+      for (const e of readdirNames(p)) visit(join4(p, e));
+    } else if (st.isFile()) total += st.size;
+  };
+  visit(d);
+  return total;
+}
+async function goCheck(files, opts) {
+  const method = "go build ./... and go vet on the changed packages";
+  const all2 = (result, reason, fs = files, m = method) => fs.map((f) => ({ file: f.path, result, method: m, reason }));
+  if (!opts.dir) return all2("couldn't check", "no checkout on disk to build");
+  const byModule = /* @__PURE__ */ new Map();
+  for (const f of files) {
+    const root = moduleRoot(opts.dir, f.path);
+    if (root == null) return all2("couldn't check", "no go.mod above the changed file");
+    byModule.set(root, [...byModule.get(root) ?? [], f]);
+  }
+  const version = await run3(goBin(), ["version"], { env: baseEnv(), timeoutMs: 1e4 });
+  if (version.missing || version.code !== 0) return all2("couldn't check", "the Go toolchain is not installed here");
+  const out = [];
+  let n = 0;
+  for (const [root, fs] of byModule) {
+    if (++n > STEP_LIMITS.maxModules) {
+      out.push(...all2("couldn't check", `more than ${STEP_LIMITS.maxModules} Go modules changed in one patch`, fs));
+      continue;
+    }
+    if (opts.deadline != null && Date.now() > opts.deadline) {
+      out.push(...all2("couldn't check", "time budget for checks used up", fs));
+      continue;
+    }
+    out.push(...await goModuleCheck(opts.dir, root, fs, opts.deadline));
+  }
+  return out;
+}
+async function goModuleCheck(dir, root, files, deadline) {
+  const where2 = root || "the repository root";
+  const method = `go build ./... and go vet on the changed packages (module in ${where2})`;
+  const res = (result, reason, m = method) => files.map((f) => ({ file: f.path, result, method: m, ...reason ? { reason } : {} }));
+  const src2 = join4(dir, root);
+  if (treeBytes(src2, STEP_LIMITS.maxModuleBytes) > STEP_LIMITS.maxModuleBytes) return res("couldn't check", "the module is too large to copy for a build");
+  const t = mkdtempSync2(join4(tmpdir3(), "kf-go-"));
+  try {
+    const mod = join4(t, "m");
+    cpSync(src2, mod, { recursive: true, filter: (p) => !lstatSync(p).isSymbolicLink() && !/(^|\/)\.git$/.test(p) });
+    for (const d of ["home", "gopath", "modcache", "cache"]) mkdirSync(join4(t, d), { recursive: true });
+    const seed = process.env.KEYTATE_GO_CACHE_SEED;
+    if (seed && existsSync2(seed)) cpSync(seed, join4(t, "cache"), { recursive: true });
+    const env = (online) => ({
+      PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin",
+      ...process.env.GOROOT ? { GOROOT: process.env.GOROOT } : {},
+      HOME: join4(t, "home"),
+      GOPATH: join4(t, "gopath"),
+      GOMODCACHE: join4(t, "modcache"),
+      GOCACHE: join4(t, "cache"),
+      GOENV: "off",
+      GOWORK: "off",
+      GOTOOLCHAIN: "local",
+      CGO_ENABLED: "0",
+      GOFLAGS: "-mod=mod -modcacherw",
+      GOVCS: "*:off",
+      GIT_TERMINAL_PROMPT: "0",
+      GOTELEMETRY: "off",
+      ...online ? {
+        GOPROXY: "https://proxy.golang.org",
+        GOSUMDB: "sum.golang.org",
+        ...Object.fromEntries(["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "NO_PROXY", "no_proxy", "SSL_CERT_FILE", "SSL_CERT_DIR"].filter((k) => process.env[k]).map((k) => [k, process.env[k]]))
+      } : { GOPROXY: "off", GOSUMDB: "off", HTTPS_PROXY: "http://127.0.0.1:9", HTTP_PROXY: "http://127.0.0.1:9" }
+    });
+    const remaining = (ms) => Math.max(1e3, Math.min(ms, deadline != null ? deadline - Date.now() : ms));
+    const offline = await noNetworkAvailable();
+    const go = (args, online, ms) => online || !offline ? run3(goBin(), args, { cwd: mod, env: env(online), timeoutMs: remaining(ms) }) : run3("unshare", ["-rn", "--", goBin(), ...args], { cwd: mod, env: env(false), timeoutMs: remaining(ms) });
+    const pkgs = [...new Set(files.map((f) => `./${posix11.dirname(posix11.relative(root || ".", f.path)) || "."}`.replace(/\/\.$/, "")))].map((p) => p === "./." ? "." : p);
+    const needsFetch = /^\s*require\b/m.test(readFileSync2(join4(mod, "go.mod"), "utf8"));
+    if (needsFetch) {
+      const a = await go(["list", "-e", "-deps", "./..."], true, STEP_LIMITS.fetchMs);
+      const b = a.timedOut ? a : await go(["list", "-e", "-deps", "-test", ...pkgs], true, STEP_LIMITS.fetchMs);
+      if (a.timedOut || b.timedOut) return res("couldn't check", "fetching the module's dependencies timed out");
+    }
+    const net2 = offline ? "offline, in a network namespace" : "offline (GOPROXY=off)";
+    const pre = await go(["build", "-o", "/dev/null", "./..."], false, STEP_LIMITS.buildMs);
+    if (pre.timedOut) return res("couldn't check", "go build timed out");
+    if (pre.code !== 0) return res("couldn't check", `the module does not build here before the fix either: ${goError(pre.out, mod)}`);
+    const preVet = await go(["vet", ...pkgs], false, STEP_LIMITS.vetMs);
+    for (const f of files) writeFileSync2(join4(mod, posix11.relative(root || ".", f.path)), f.after);
+    const post = await go(["build", "-o", "/dev/null", "./..."], false, STEP_LIMITS.buildMs);
+    if (post.timedOut) return res("couldn't check", "go build timed out on the patched module");
+    if (post.code !== 0) return res("failed", `go build: ${goError(post.out, mod)}`);
+    if (preVet.code !== 0 || preVet.timedOut) return res("passed", void 0, `go build ./... (module in ${where2}, ${net2}); go vet not compared: it fails on the original too`);
+    const postVet = await go(["vet", ...pkgs], false, STEP_LIMITS.vetMs);
+    if (postVet.timedOut) return res("couldn't check", "go vet timed out on the patched module");
+    if (postVet.code !== 0) return res("failed", `go vet: ${goError(postVet.out, mod)}`);
+    return res("passed", void 0, `go build ./... and go vet on the changed packages (module in ${where2}, ${net2})`);
+  } finally {
+    removeTree(t);
+  }
+}
+function literal(n) {
+  if (!n) return null;
+  if (n.type === "StringLiteral") return n.value;
+  if (n.type === "TemplateLiteral" && !n.expressions.length) return n.quasis.map((q) => q.value.cooked).join("");
+  if (n.type === "CallExpression" && n.callee?.type === "MemberExpression" && n.callee.object?.type === "ArrayExpression" && (n.callee.property?.name === "join" || n.callee.property?.value === "join")) {
+    const sep3 = n.arguments.length ? literal(n.arguments[0]) : ",";
+    const parts = n.callee.object.elements.map((e) => literal(e));
+    return sep3 != null && parts.every((p) => p != null) ? parts.join(sep3) : null;
+  }
+  return null;
+}
+function tlsValues(path, content) {
+  let ast;
+  try {
+    ast = parseJs(path, content);
+  } catch {
+    return null;
+  }
+  const out = [];
+  const keyName = (k) => k?.type === "Identifier" ? k.name : k?.type === "StringLiteral" ? k.value : null;
+  walk(ast.program, (n) => {
+    if ((n.type === "ObjectProperty" || n.type === "Property") && !n.computed) {
+      const k = keyName(n.key);
+      if (k === "ecdhCurve" || k === "ciphers") out.push({ option: k, value: literal(n.value), raw: content.slice(n.value.start, n.value.end) });
+    } else if (n.type === "AssignmentExpression" && n.left?.type === "MemberExpression" && keyName(n.left.property) === "DEFAULT_ECDH_CURVE") {
+      out.push({ option: "ecdhCurve", value: literal(n.right), raw: content.slice(n.right.start, n.right.end) });
+    }
+  });
+  return out;
+}
+function tlsAccepts(option, value) {
+  try {
+    createSecureContext({ [option]: value });
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}
+function packageType(dir, path) {
+  if (!dir) return null;
+  let d = posix11.dirname(path);
+  for (; ; ) {
+    const rel = d === "." ? "" : d;
+    const p = join4(dir, rel, "package.json");
+    if (existsSync2(p) && statSync(p).size < 1024 * 1024) {
+      try {
+        const t = JSON.parse(readFileSync2(p, "utf8")).type;
+        return typeof t === "string" ? t : "commonjs";
+      } catch {
+        return null;
+      }
+    }
+    if (rel === "") return null;
+    d = posix11.dirname(rel);
+  }
+}
+async function nodeParse(path, content, type) {
+  const t = mkdtempSync2(join4(tmpdir3(), "kf-node-"));
+  try {
+    if (type) writeFileSync2(join4(t, "package.json"), JSON.stringify({ type }));
+    const f = join4(t, basename3(path));
+    writeFileSync2(f, content);
+    const ts = /\.(ts|mts|cts)$/.test(path);
+    const [maj, min] = process.versions.node.split(".").map(Number);
+    const flags = ts && (maj < 23 || maj === 23 && min < 6) ? ["--experimental-strip-types", "--no-warnings"] : ["--no-warnings"];
+    return await run3(process.execPath, [...flags, "--check", f], { cwd: t, env: { PATH: baseEnv().PATH, HOME: t }, timeoutMs: STEP_LIMITS.nodeCheckMs });
+  } finally {
+    removeTree(t);
+  }
+}
+async function nodeCheck(f, opts) {
+  const parts = [];
+  let unchecked = null;
+  if (/\.(jsx|tsx)$/.test(f.path)) unchecked = "node --check does not read JSX (Babel parsed it)";
+  else {
+    const type = packageType(opts.dir, f.path);
+    const pre = await nodeParse(f.path, f.before, type);
+    if (pre.timedOut) unchecked = "node --check timed out";
+    else if (pre.code !== 0) unchecked = `node --check fails on the original file too: ${nodeErr(pre.out, f.path)}`;
+    else {
+      const post = await nodeParse(f.path, f.after, type);
+      if (post.timedOut) unchecked = "node --check timed out";
+      else if (post.code !== 0) return { file: f.path, result: "failed", method: "node --check", reason: nodeErr(post.out, f.path) };
+      else parts.push("node --check");
+    }
+  }
+  const a = tlsValues(f.path, f.before);
+  const b = tlsValues(f.path, f.after);
+  const same = a && b && a.length === b.length && a.every((x, i) => x.option === b[i].option);
+  const changed = same ? b.map((x, i) => ({ option: x.option, before: a[i].value, after: x.value, moved: a[i].raw !== x.raw })).filter((x) => x.before !== x.after || x.moved) : null;
+  if (changed === null) unchecked ??= "the TLS options could not be matched up before and after the fix";
+  else if (changed.some((c) => c.before == null || c.after == null)) unchecked ??= "a changed TLS option value is not a literal, so it cannot be tried here";
+  else if (changed.some((c) => c.before !== c.after)) {
+    const tls2 = tlsCheck(f.path, changed.filter((c) => c.before !== c.after), opts.facts);
+    if (tls2.result === "failed") return { file: f.path, result: "failed", method: [...parts, tls2.method].join(" and "), reason: tls2.reason };
+    if (tls2.result === "passed") parts.push(tls2.method);
+    else unchecked ??= tls2.reason ?? "TLS values not checked";
+  }
+  const method = parts.length ? parts.join(" and ") : "node --check";
+  if (unchecked) return { file: f.path, result: "couldn't check", method, reason: clip(unchecked) };
+  return { file: f.path, result: "passed", method };
+}
+function tlsCheck(path, changed, facts) {
+  const method = `tls.createSecureContext on Node ${process.versions.node} (OpenSSL ${process.versions.openssl})`;
+  const declared = nearest(facts.nodeVersionByDir ?? {}, path);
+  if (declared == null) return { result: "couldn't check", method, reason: "can't verify on this runtime: the repo does not declare its Node version" };
+  const pq = changed.some((c) => /mlkem/i.test(c.after));
+  if (pq && !nodeSupportsPq(declared)) return { result: "couldn't check", method, reason: `can't verify on this runtime: the repo's Node ${nodeLabel2(declared)} does not bundle OpenSSL 3.5` };
+  const [maj, min] = process.versions.node.split(".").map(Number);
+  if (pq && !nodeSupportsPq(nodeVersionCode(maj, min))) return { result: "couldn't check", method, reason: `can't verify on this runtime: this worker's Node ${process.versions.node} does not bundle OpenSSL 3.5` };
+  for (const c of changed) {
+    if (!tlsAccepts(c.option, c.before).ok) return { result: "couldn't check", method, reason: `can't verify on this runtime: this Node rejects the original ${c.option} value too` };
+    const r = tlsAccepts(c.option, c.after);
+    if (!r.ok) return { result: "failed", method, reason: clip(`${c.option} "${c.after}": ${r.error}`) };
+  }
+  return { result: "passed", method };
+}
+var STEP_LIMITS, baseEnv, netnsOk, goBin, readdirNames, nodeErr, nodeLabel2;
+var init_patch_check = __esm({
+  "src/engine/fixes/patch-check.ts"() {
+    "use strict";
+    init_facts();
+    init_pq();
+    init_config_check();
+    init_js_ast();
+    init_patch_result();
+    init_patch_result();
+    STEP_LIMITS = { fetchMs: 9e4, buildMs: 12e4, vetMs: 6e4, nodeCheckMs: 15e3, maxModuleBytes: 200 * 1024 * 1024, maxModules: 2 };
+    baseEnv = () => ({ PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin" });
+    goBin = () => process.env.GO_BIN || "go";
+    readdirNames = (d) => {
+      try {
+        return readdirSync(d);
+      } catch {
+        return [];
+      }
+    };
+    nodeErr = (out, path) => clip(
+      out.split("\n").filter((l) => /Error|error:/.test(l)).map((l) => l.replace(/\/[^\s:]*kf-node-[^/\s]+\//g, "")).slice(0, 1).join(" ") || `${basename3(path)} does not parse`
+    );
+    nodeLabel2 = (v) => v % 1e3 === 999 ? `${Math.floor(v / 1e3)}` : `${Math.floor(v / 1e3)}.${v % 1e3}`;
+  }
+});
+
+// src/engine/fixes/validate.ts
+import { spawn as spawn3 } from "node:child_process";
 function pipe(cmd, args, input, timeoutMs = 15e3) {
-  return new Promise((resolve3) => {
+  return new Promise((resolve4) => {
     let stderr = "";
     let settled = false;
     const done = (r) => {
       if (!settled) {
         settled = true;
-        resolve3(r);
+        resolve4(r);
       }
     };
-    const child = spawn2(cmd, args, { stdio: ["pipe", "ignore", "pipe"], env: { PATH: process.env.PATH ?? "/usr/bin:/bin", HOME: "/nonexistent" } });
+    const child = spawn3(cmd, args, { stdio: ["pipe", "ignore", "pipe"], env: { PATH: process.env.PATH ?? "/usr/bin:/bin", HOME: "/nonexistent" } });
     const timer = setTimeout(() => {
       child.kill("SIGKILL");
       done({ code: null, stderr: "timed out", missing: false });
@@ -20612,7 +22861,7 @@ function lexicalError(src2, lang) {
   const close = { ")": "(", "]": "[", "}": "{" };
   let line = 1;
   let i = 0;
-  const at = (k) => src2[i + k];
+  const at2 = (k) => src2[i + k];
   while (i < src2.length) {
     const ch = src2[i];
     if (ch === "\n") {
@@ -20620,11 +22869,11 @@ function lexicalError(src2, lang) {
       i++;
       continue;
     }
-    if (ch === "/" && at(1) === "/") {
+    if (ch === "/" && at2(1) === "/") {
       while (i < src2.length && src2[i] !== "\n") i++;
       continue;
     }
-    if (ch === "/" && at(1) === "*") {
+    if (ch === "/" && at2(1) === "*") {
       const end = src2.indexOf("*/", i + 2);
       if (end < 0) return `unterminated comment on line ${line}`;
       line += src2.slice(i, end).split("\n").length - 1;
@@ -20667,8 +22916,8 @@ function lexicalError(src2, lang) {
     }
     i++;
   }
-  const open2 = stack.pop();
-  return open2 ? `unclosed ${open2.ch} from line ${open2.line}` : null;
+  const open3 = stack.pop();
+  return open3 ? `unclosed ${open3.ch} from line ${open3.line}` : null;
 }
 var init_validate = __esm({
   "src/engine/fixes/validate.ts"() {
@@ -20680,7 +22929,7 @@ var init_validate = __esm({
 
 // src/engine/fixes/plan.ts
 function prDetail(p) {
-  return { changes: p.changes.map(storedChange), notes: [...new Set(p.notes)], validations: p.validations.map((v) => ({ file: v.file, method: v.v.method, ok: v.v.ok })), assisted: p.assisted, migrations: p.migrations, formatChanging: p.formatChanging };
+  return { changes: p.changes.map(storedChange), notes: [...new Set(p.notes)], validations: p.validations.map((v) => ({ file: v.file, method: v.v.method, ok: v.v.ok })), assisted: p.assisted, migrations: p.migrations, formatChanging: p.formatChanging, ...p.validation ? { patchCheck: p.validation } : {} };
 }
 async function check(original, content, targeted, facts) {
   const next = { ...original, content };
@@ -20750,7 +22999,7 @@ async function fixFile(file, findings, facts, assistant) {
     }
     if (r.content === current.content) continue;
     if (CODEMOD_KIND[id] === "format-changing" && !r.migrations?.length) {
-      failed.push({ codemod: id, error: "the fix changes a stored data format and no compatibility path could be built for it", findings: fs.filter((f) => !declined.some((d) => d.finding === f)) });
+      failed.push({ codemod: id, error: "the fix changes a stored data format and no compatibility path could be built", findings: fs.filter((f) => !declined.some((d) => d.finding === f)) });
       continue;
     }
     content = r.content;
@@ -20776,21 +23025,36 @@ async function fixFile(file, findings, facts, assistant) {
   const fixed = findings.filter((f) => !declinedSet.has(f));
   if (content === file.content || !fixed.length) return { ok: false, reason: declined[0]?.reason ?? "The automatic fix made no change.", declined };
   const fmt = await formatPatched(file, file.content, content, facts);
-  if (!fmt.ok) return { ok: false, reason: `The fix would not pass the repository's format check (${fmt.method}: ${fmt.detail ?? "error"}).` };
+  if (!fmt.ok) return { ok: false, reason: `The fix fails the repository's format check (${fmt.method}: ${fmt.detail ?? "error"}).` };
   content = fmt.content;
   const c = await check(file, content, fixed, facts);
   if (!c.ok) return { ok: false, reason: c.reason };
   return { ok: true, content, changes, notes, migrations, formatChanging, validation: { ...c.validation, method: `${c.validation.method}; ${fmt.method}` }, assisted, fixed, declined };
 }
+function issuesWithPrsOff(plan) {
+  const byCategory = new Map(plan.issues.map((i) => [i.category, [...i.items]]));
+  for (const p of plan.prs) {
+    const items = byCategory.get(p.category) ?? [];
+    for (const f of p.findings) if (!isAdvisory(f)) items.push({ finding: f, reason: PRS_OFF_REASON, guide: p.changes.filter((c) => c.file === f.file), confidence: p.confidence });
+    if (items.length) byCategory.set(p.category, items);
+  }
+  return [...byCategory.entries()].map(([category, items]) => ({ category, items }));
+}
 async function planFixes(scan, opts) {
   if (!opts.allowPrs) return { prs: [], issues: [], demoted: [] };
-  const inScope = opts.scope === "all" ? scan.findings : scan.findings.filter((f) => !isAdvisory(f));
+  const graded2 = opts.scope === "all" ? scan.findings : scan.findings.filter((f) => !isAdvisory(f));
+  const fixOnly = new Set(
+    opts.scope === "all" ? [] : [.../* @__PURE__ */ new Set([...scan.findings, ...scan.advisory ?? []])].filter((f) => f.advisoryReason === UNPROVEN_REASON && clearsFixBar(f.ruleId, opts.fixBarRules))
+  );
+  const inScope = [...graded2, ...fixOnly];
   const minConfidence = opts.minConfidence ?? MIN_PR_CONFIDENCE;
   const demoted = [];
   const files = new Map(scan.files.map((f) => [f.path, f]));
   const prs = [];
   const issues = /* @__PURE__ */ new Map();
-  const toIssue = (f, reason, guide, confidence) => issues.set(f.category, [...issues.get(f.category) ?? [], { finding: f, reason, ...guide?.length ? { guide } : {}, ...confidence != null ? { confidence } : {} }]);
+  const records = [];
+  const deadline = opts.validate ? Date.now() + (opts.validate.budgetMs ?? VALIDATE_BUDGET_MS) : void 0;
+  const toIssue = (f, reason, guide, confidence) => !fixOnly.has(f) && issues.set(f.category, [...issues.get(f.category) ?? [], { finding: f, reason, ...guide?.length ? { guide } : {}, ...confidence != null ? { confidence } : {} }]);
   for (const f of inScope) {
     if (f.severity === "info" && f.category !== "pq-inventory") continue;
     if (f.fix.kind === "issue") toIssue(f, f.fix.reason);
@@ -20805,14 +23069,14 @@ async function planFixes(scan, opts) {
       opts.onFile?.(path);
       const file = files.get(path);
       if (!file) {
-        fs.forEach((f) => toIssue(f, "File could not be read for fixing."));
+        fs.forEach((f) => toIssue(f, "Could not read the file."));
         continue;
       }
       if (opts.signal?.aborted) throw new Error("job deadline reached");
       const r = await fixFile(file, fs, scan.facts, opts.assistant ?? null);
       if (!r.ok) {
-        const own = new Map((r.declined ?? []).map((d) => [d.finding, d.reason]));
-        fs.forEach((f) => toIssue(f, own.get(f) ?? r.reason));
+        const own2 = new Map((r.declined ?? []).map((d) => [d.finding, d.reason]));
+        fs.forEach((f) => toIssue(f, own2.get(f) ?? r.reason));
         continue;
       }
       r.declined.forEach((d) => toIssue(d.finding, d.reason));
@@ -20838,24 +23102,52 @@ async function planFixes(scan, opts) {
     const issueOnly = opts.scope !== "all" && ISSUE_ONLY.includes(category);
     const byLanguage = /* @__PURE__ */ new Map();
     for (const f of fixed) byLanguage.set(f.language ?? "", [...byLanguage.get(f.language ?? "") ?? [], f]);
-    const parts = [...byLanguage.values()].map((part) => ({ part, plan: build(part) }));
-    const passing = issueOnly ? [] : parts.filter((p) => p.plan.confidence >= minConfidence);
-    if (passing.length) prs.push(build(fixed.filter((f) => passing.some((p) => p.part.includes(f)))));
+    const parts = [...byLanguage.entries()].map(([language, part]) => ({ part, plan: build(part), language }));
+    if (opts.validate) {
+      for (const p of parts) {
+        if (opts.signal?.aborted) throw new Error("job deadline reached");
+        const originals = new Map(p.part.map((f) => [f.path, files.get(f.path).content]));
+        p.plan.validation = await validatePatch(p.part[0].language, p.part.map((f) => ({ path: f.path, before: originals.get(f.path) ?? "", after: f.r.content })), { dir: opts.validate.dir, facts: scan.facts, deadline });
+      }
+    }
+    const opens = (p) => p.plan.validation?.result !== "failed" && (p.plan.validation?.result === "passed" || p.plan.confidence >= minConfidence);
+    const passing = issueOnly ? [] : parts.filter(opens);
+    if (passing.length) {
+      const pr = build(fixed.filter((f) => passing.some((p) => p.part.includes(f))));
+      const checked = passing.map((p) => p.plan.validation).filter((v) => !!v);
+      if (checked.length) {
+        const all2 = checked.flatMap((v) => v.files);
+        const worst2 = checked.find((v) => v.result === "couldn't check") ?? checked[0];
+        pr.validation = { result: worst2.result, method: [...new Set(checked.map((v) => v.method))].join("; "), ...worst2.reason ? { reason: worst2.reason } : {}, files: all2 };
+      }
+      prs.push(pr);
+    }
+    for (const p of parts) {
+      const v = p.plan.validation;
+      if (v) records.push(patchRecord(category, p.language, v, passing.includes(p) ? "pr" : p.plan.findings.every((f) => fixOnly.has(f)) ? "held back" : "issue"));
+    }
     for (const { plan } of parts) {
       if (passing.some((p) => p.plan === plan)) continue;
-      demoted.push({ category, confidence: plan.confidence, findings: plan.findings, changes: plan.changes });
-      const pct = Math.round(plan.confidence * 100);
-      const reason = issueOnly ? ISSUE_ONLY_REASON : plan.confidence === 0 ? "Keytate Fix has no real-world measurement for this kind of fix in this ecosystem yet, so it is offered as a suggested change instead of a pull request." : `This kind of fix succeeded in ${pct}% of measured real-world pull requests, below the ${Math.round(minConfidence * 100)}% bar for opening one automatically. The suggested change passed every check; apply it by hand after review.`;
+      if (plan.validation?.result === "failed") {
+        const reason2 = failedReason(plan.validation);
+        for (const f of plan.findings) toIssue(f, reason2);
+        continue;
+      }
+      if (plan.findings.every((f) => fixOnly.has(f))) continue;
+      demoted.push({ category, confidence: plan.confidence, findings: plan.findings.filter((f) => !fixOnly.has(f)), changes: plan.changes });
+      const pct2 = Math.round(plan.confidence * 100);
+      const reason = issueOnly ? ISSUE_ONLY_REASON : plan.confidence === 0 ? "This kind of fix has no real-world measurement in this ecosystem yet, so it is a suggested change, not a pull request." : `This kind of fix succeeded in ${pct2}% of measured real-world pull requests, below the ${Math.round(minConfidence * 100)}% bar for opening one automatically. The suggested change passed every check; apply it by hand after review.`;
       for (const f of plan.findings) toIssue(f, reason, plan.changes.filter((c) => c.file === f.file), issueOnly ? void 0 : plan.confidence);
     }
   }
-  return { prs, issues: [...issues.entries()].map(([category, items]) => ({ category, items })), demoted };
+  return { prs, issues: [...issues.entries()].map(([category, items]) => ({ category, items })), demoted, ...opts.validate ? { validations: records } : {} };
 }
-var PR_CATEGORIES, ISSUE_ONLY, ISSUE_ONLY_REASON, ALL_CODEMOD_CATEGORIES, storedChange;
+var PR_CATEGORIES, ISSUE_ONLY, ISSUE_ONLY_REASON, ALL_CODEMOD_CATEGORIES, patchRecord, VALIDATE_BUDGET_MS, storedChange, PRS_OFF_REASON;
 var init_plan = __esm({
   "src/engine/fixes/plan.ts"() {
     "use strict";
     init_scan();
+    init_rule_gate();
     init_scope();
     init_source();
     init_js_ast();
@@ -20863,12 +23155,25 @@ var init_plan = __esm({
     init_registry();
     init_confidence();
     init_format();
+    init_patch_check();
+    init_patch_result();
     init_validate();
     PR_CATEGORIES = ["pq-key-exchange", "weak-cipher"];
     ISSUE_ONLY = ["weak-cipher"];
-    ISSUE_ONLY_REASON = "Weak ciphers are reported as an issue, never a pull request: changing a cipher or a cipher-suite list changes stored data or which old clients can still connect, so it needs a person's decision. The suggested change below passed every check; apply it after review.";
+    ISSUE_ONLY_REASON = "Weak ciphers are always an issue, never a pull request: the change affects stored data or which old clients can connect, so a person decides. The suggested change below passed every check; apply it after review.";
     ALL_CODEMOD_CATEGORIES = ["tls", "pq-key-exchange", "weak-hash", "weak-cipher", "randomness", "jwt", "rsa-key-size"];
+    patchRecord = (category, language, v, outcome) => ({
+      category,
+      language,
+      result: v.result,
+      method: v.method,
+      ...v.reason ? { reason: v.reason } : {},
+      files: v.files.map((f) => ({ file: f.file, result: f.result, ...f.reason ? { reason: f.reason } : {} })),
+      outcome
+    });
+    VALIDATE_BUDGET_MS = 15e4;
     storedChange = (c) => ({ file: c.file, line: c.line, ...c.label ? { label: c.label } : {} });
+    PRS_OFF_REASON = "Pull requests are off for this repo, so this checked change comes as a guide. It passed every check Keytate Fix runs before opening a pull request. Apply it by hand after review.";
   }
 });
 
@@ -20890,7 +23195,7 @@ function migrationSection(migrations) {
     `## Data migration (read before merging)`,
     ``,
     `> [!IMPORTANT]`,
-    `> This PR changes a stored format: how data is encrypted, signed, hashed or keyed. Existing data keeps working through the compatibility path below. Nothing is re-written in bulk and nothing is deleted.`,
+    `> This PR changes a stored format: how data is encrypted, signed, hashed or keyed. Existing data keeps working through the compatibility path below. Nothing is rewritten in bulk or deleted.`,
     ...migrations.flatMap((m) => [
       ``,
       `### ${m.subject}`,
@@ -20921,10 +23226,11 @@ function prBody(opts) {
   const migrations = opts.migrations ?? [];
   const formatChanging = !!(opts.formatChanging || migrations.length);
   const files = new Set(changes.map((c) => c.file)).size;
+  const belowGrade = [...new Set(findings.filter((f) => f.advisoryReason === UNPROVEN_REASON).map((f) => f.ruleId))].map((r) => belowGradeLine(r, RULE_FIX[r] ? MEASURED[RULE_FIX[r]] : void 0)).filter((l) => !!l);
   return [
     `**${info.line}** ${plural(files, "file")}, ${plural(findings.length, "finding")}.`,
     ``,
-    ...formatChanging ? migrationSection(migrations) : [`> **Drop-in fix.** Changes configuration or newly created values only. No stored data is read differently, so there is nothing to migrate.`, ``],
+    ...formatChanging ? migrationSection(migrations) : [`> **Drop-in fix.** Changes only configuration or new values. Stored data reads the same, so there is nothing to migrate.`, ``],
     `## What changed`,
     ...rows.length ? [`| File | Line | Before | After |`, `| --- | --- | --- | --- |`, ...rows] : [],
     ...blocks,
@@ -20932,9 +23238,11 @@ function prBody(opts) {
     `## Why it is safe`,
     ...info.safe.map((x) => `- ${x}`),
     ...opts.validations.map(({ file, v }) => `- \`${file}\`: ${v.method} ${v.ok ? "passed" : v.unavailable ? "not available, relying on CI" : "failed"}.`),
-    `- Re-scanned: the findings this resolves no longer fire.`,
+    `- Re-scanned: the findings this fixes are gone.`,
+    ...opts.patchCheck ? [`- ${validationLine(opts.patchCheck)}`] : [],
     ...opts.confidence != null ? [`- Confidence ${Math.round(opts.confidence * 100)}%: the measured success rate of this kind of fix on real repositories. Keytate Fix opens a pull request only at 95% or above.`] : [],
     ...opts.assisted.length ? [`- ${opts.assisted.map((f) => `\`${f}\``).join(", ")}: no template matched, so Claude drafted the rewrite under the constraints above. It was kept only because it passed the same checks and changed no unrelated code.`] : [],
+    ...belowGrade.length ? [``, `## How the rule measured`, ...belowGrade.map((l) => `- ${l}`)] : [],
     ...opts.notes.length ? [``, `## Before you merge`, ...[...new Set(opts.notes)].map((n) => `- ${n}`)] : [],
     ``,
     `## How to verify`,
@@ -20942,7 +23250,7 @@ function prBody(opts) {
     `- Your CI runs on this PR. Keytate Fix labels it \`keytate-fix: ci-passed\` or \`keytate-fix: ci-failed\` and comments when CI finishes.`,
     ``,
     `## How to roll back`,
-    formatChanging ? `Revert this PR before any value is written in the new format. After that, the old code cannot read those values: keep the change and fix forward, using the compatibility path in Data migration.` : `Revert this PR. Nothing else needs undoing: no stored data changes.`,
+    formatChanging ? `Revert this PR before any value is written in the new format. After that, old code cannot read those values: fix forward with the compatibility path in Data migration.` : `Revert this PR. Nothing else needs undoing: no stored data changes.`,
     ``,
     `<details><summary>Details: why this was flagged, and the findings it resolves</summary>`,
     ``,
@@ -20964,14 +23272,14 @@ function prBody(opts) {
   ].join("\n");
 }
 function issueTitle(category) {
-  return `Keytate Fix: ${CATEGORY[category].title} (needs a human)`;
+  return `Keytate Fix: ${CATEGORY[category].title} (manual fix)`;
 }
 function issueBody(opts) {
   const { category, items } = opts;
   if (category === "pq-inventory") return inventoryBody(opts);
   const info = CATEGORY[category];
   return [
-    `**Fix:** ${info.line}`,
+    `**What to do:** ${info.todo ?? info.line}`,
     ``,
     ...fixGuide(items),
     `## ${plural(items.length, "finding")}`,
@@ -20985,6 +23293,8 @@ function issueBody(opts) {
       `**Why not a pull request:** ${reason}`,
       ``
     ]),
+    IGNORE_HINT,
+    ``,
     `<details><summary>Why this matters</summary>`,
     ``,
     [info.why, ...info.safe].join(" "),
@@ -21003,7 +23313,7 @@ function fixGuide(items) {
   for (const i of items) for (const c of i.guide ?? []) if (!(byFile.get(c.file) ?? []).some((x) => x.line === c.line && x.after === c.after)) byFile.set(c.file, [...byFile.get(c.file) ?? [], c]);
   if (!byFile.size) return [];
   const conf = items.find((i) => i.confidence != null)?.confidence;
-  const out = [`## Fix guide`, ``, `Checked (parse${conf != null ? `, confidence ${Math.round(conf * 100)}%` : ""}) but not opened as a pull request. Apply by hand after review.`, ``];
+  const out = [`## Fix guide`, ``, `A suggested change. Keytate Fix checked that it parses and removes the finding.${conf != null ? ` This kind of fix succeeds ${Math.round(conf * 100)}% of the time on real repositories.` : ""} It is not a pull request; each finding below says why. Review it, then apply it by hand.`, ``];
   for (const [file, changes] of byFile) {
     out.push(`**\`${file}\`**`, ``, "```diff");
     for (const c of changes) {
@@ -21024,9 +23334,9 @@ function inventoryBody(opts) {
   const order = ["key-exchange", "key-transport", "signature", "key-generation", "certificate"];
   const info = CATEGORY["pq-inventory"];
   const out = [
-    `**Fix:** ${info.line}`,
+    `**What to do:** ${info.todo ?? info.line}`,
     ``,
-    `${info.why} Nothing here is broken today. These are the places a large quantum computer would break. Data protected by key exchange or encryption can be recorded now and decrypted later, so those go first. TLS key exchange settings are handled separately (the **pq-key-exchange** pull request or issue).`,
+    `${info.why} Nothing here is broken today, but a large quantum computer would break all of it. Data protected by key exchange or encryption can be recorded now and decrypted later, so do those first. TLS key exchange settings get their own pull request or issue.`,
     ``,
     `| Use | Count |`,
     `| --- | --- |`,
@@ -21051,39 +23361,43 @@ function inventoryBody(opts) {
     }
     out.push(``);
   }
-  if (opts.items.length > rows) out.push(`${opts.items.length - rows} more uses are listed in the CBOM (\`cbom.json\`).`, ``);
+  if (opts.items.length > rows) out.push(`${opts.items.length - rows} more uses are in the CBOM (\`cbom.json\`).`, ``);
   out.push(`---`, ISSUE_FOOTER, marker);
   return out.join("\n");
 }
-var TEXT, CATEGORY, ACCURACY_URL, esc2, worst, MARKER_MAX_FPS, MARKER, plural, ISSUE_FOOTER, INVENTORY_MAX_ROWS, BODY_LIMIT;
+var TEXT, CATEGORY, ACCURACY_URL, esc2, worst, MARKER_MAX_FPS, MARKER, plural, ISSUE_FOOTER, IGNORE_HINT, INVENTORY_MAX_ROWS, BODY_LIMIT;
 var init_text = __esm({
   "src/engine/fixes/text.ts"() {
     "use strict";
     init_types();
     init_source();
+    init_patch_result();
     init_pq();
+    init_rule_gate();
+    init_confidence();
     TEXT = {
       tls: {
         title: "Require TLS 1.2 or later",
         short: "Require TLS 1.2 or later",
-        blurb: "Old TLS versions or disabled certificate checks. Weak cipher-suite lists are reported under weak ciphers.",
+        blurb: "Old TLS versions or disabled certificate checks. Weak cipher-suite lists count as weak ciphers.",
         line: "Raises the minimum TLS version to 1.2.",
-        why: "TLS settings in this repo allowed protocol versions with known practical attacks.",
+        why: "This repo allowed TLS versions with known practical attacks.",
         safe: ["Clients on TLS 1.2 or later connect as before."],
         verify: ["Deploy to staging and connect with a current browser.", "`openssl s_client -connect HOST:443 -tls1_1` should now fail, and `-tls1_2` should succeed.", "Run the free check at https://keytate.com against the staging hostname."]
       },
       "pq-key-exchange": {
-        title: "Turn on hybrid post-quantum key exchange (ML-KEM-768)",
+        title: "Turn on post-quantum key exchange",
         short: "Turn on post-quantum key exchange",
-        blurb: "Key exchange was pinned to classical curves. A hybrid ML-KEM-768 group is now offered first; every classical group stays.",
-        line: "Offers a hybrid post-quantum group (ML-KEM-768) first in each pinned TLS key exchange list. Every existing group stays.",
-        why: "The TLS key exchange was pinned to classical groups only, so traffic recorded today can be decrypted once a large quantum computer exists.",
+        blurb: "Key exchange was pinned to classical curves. A hybrid ML-KEM-768 group now comes first; every classical group stays.",
+        line: "Lets clients that support it use post-quantum key exchange (X25519MLKEM768). Traffic on those connections stays private even if someone records it now and has a quantum computer later. X25519MLKEM768 goes first in each pinned TLS key exchange list. Every existing entry stays, so all other clients connect as before.",
+        todo: "Put the post-quantum option X25519MLKEM768 first in each pinned TLS key exchange list below. Keep every existing entry after it. Each finding says why it was not changed for you.",
+        why: "TLS key exchange was pinned to classical groups, so traffic recorded today can be decrypted once a large quantum computer exists.",
         safe: [
-          "Every existing group stays, in the same order, so clients without post-quantum support negotiate exactly as before.",
-          "The new group is X25519MLKEM768 (ML-KEM-768 with X25519), or SecP256r1MLKEM768 (with P-256) where the list holds only NIST curves, so it stays within NIST curves.",
+          "Every existing group stays, in the same order, so clients without post-quantum support negotiate as before.",
+          "The new group is X25519MLKEM768 (ML-KEM-768 with X25519). Where the list holds only NIST curves, X25519MLKEM768 goes first and SecP256r1MLKEM768 (with P-256) second; a repo that requires FIPS gets SecP256r1MLKEM768 alone.",
           "Opened only because this repo declares a runtime that supports the hybrid group."
         ],
-        verify: ["Deploy to staging, then run `openssl s_client -connect HOST:443 -groups X25519MLKEM768` (or `-groups SecP256r1MLKEM768` for a NIST-only list) with OpenSSL 3.5+. The handshake should complete.", "`openssl s_client -connect HOST:443 -groups X25519` (or `-groups P-256`) should still complete (classical fallback).", "Chrome and Firefox show X25519MLKEM768 under Security > Connection in DevTools.", "Run the free check at https://keytate.com against the staging hostname."]
+        verify: ["Deploy to staging, then run `openssl s_client -connect HOST:443 -groups X25519MLKEM768` (or `-groups SecP256r1MLKEM768` in a FIPS repo) with OpenSSL 3.5+. The handshake should complete.", "`openssl s_client -connect HOST:443 -groups X25519` (or `-groups P-256`) should still complete (classical fallback).", "Chrome and Firefox show X25519MLKEM768 under Security > Connection in DevTools.", "Run the free check at https://keytate.com against the staging hostname."]
       },
       "weak-hash": {
         title: "Replace MD5 and SHA-1 used for security with SHA-256",
@@ -21096,12 +23410,12 @@ var init_text = __esm({
           "Fresh tokens built from time or randomness switch to SHA-256.",
           "Digests looked up elsewhere are left alone and opened as an issue."
         ],
-        verify: ["Run the test suite.", "Create and verify one token or signature end to end in staging.", "Check that nothing stores digests in a fixed-width column sized for the old length."]
+        verify: ["Run the test suite.", "Create and verify one token or signature end to end in staging.", "Check that no fixed-width column is sized for the old digest length."]
       },
       "weak-cipher": {
         title: "Replace weak ciphers and TLS cipher suites",
         short: "Replace weak ciphers",
-        blurb: "Legacy ciphers, ECB, and TLS cipher lists with RC4, 3DES, NULL, export or only CBC suites. Reported as an issue with a checked suggested change, never a pull request.",
+        blurb: "Legacy ciphers, ECB, and TLS cipher lists with RC4, 3DES, NULL, export or only CBC suites. Always an issue with a checked suggested change, never a pull request.",
         line: "Replace ECB and retired ciphers with AES-GCM, and weak TLS cipher-suite lists with the Mozilla intermediate list.",
         why: "Encryption here used ECB mode, a retired cipher (DES, 3DES, RC4, Blowfish), Node's crypto.createCipher, or a TLS cipher-suite list that enables RC4, 3DES, NULL, export-grade or only CBC suites.",
         safe: [
@@ -21117,13 +23431,13 @@ var init_text = __esm({
         line: "Tokens and secrets now come from the operating system's secure random generator.",
         why: "Tokens and secrets were built from a predictable random number generator.",
         safe: ["Only values generated from now on change."],
-        verify: ["Run the test suite.", "Generate a token in staging and check its length against any validators or column sizes."]
+        verify: ["Run the test suite.", "Generate a token in staging and check its length fits your validators and columns."]
       },
       jwt: {
         title: "Pin JWT algorithms and reject alg none",
         short: "Pin the JWT algorithm",
-        blurb: "Verification trusted the algorithm in the token header. It now accepts only the one the app signs with.",
-        line: "JWT verification now accepts only the one algorithm the app signs with.",
+        blurb: "Verification trusted the algorithm in the token header. It now accepts only the app's signing algorithm.",
+        line: "JWT verification now accepts only the app's signing algorithm.",
         why: "JWT verification trusted the algorithm named in the token header, or accepted unsigned tokens.",
         safe: ["Tokens signed by the app keep verifying. Tokens with another algorithm or alg none are rejected."],
         verify: ["Run the test suite.", "Log in on staging and call an authenticated endpoint.", "A token re-signed with alg none or a different algorithm should now be rejected."]
@@ -21131,17 +23445,18 @@ var init_text = __esm({
       "rsa-key-size": {
         title: "Generate RSA keys at 3072 bits",
         short: "Generate 3072-bit RSA keys",
-        blurb: "New keys were under 2048 bits. New keys are now 3072 bits; existing keys are untouched.",
+        blurb: "New keys were under 2048 bits. They are now 3072 bits; existing keys are untouched.",
         line: "Newly generated RSA keys are 3072 bits (NIST's 128-bit security level).",
-        why: "New RSA keys were generated below 2048 bits, under every current standard.",
+        why: "New RSA keys were under 2048 bits, below every current standard.",
         safe: ["Existing keys are never touched. Rotate them alongside the new ones."],
         verify: ["Run the test suite.", "Rotate any keys already issued at the old size."]
       },
       "pq-inventory": {
-        title: "Post-quantum inventory: RSA and elliptic-curve key exchange and signatures",
+        title: "RSA and elliptic-curve uses to plan for (post-quantum inventory)",
         short: "Post-quantum inventory",
         blurb: "Every RSA, ECDH, ECDSA and EdDSA use, with the post-quantum path for each.",
         line: "Plan each classical public-key use below onto its post-quantum replacement: ML-KEM (FIPS 203) for key exchange and encryption, ML-DSA (FIPS 204) for signatures.",
+        todo: "Plan to replace each RSA and elliptic-curve use below with its post-quantum version: ML-KEM (FIPS 203) for key exchange and encryption, ML-DSA (FIPS 204) for signatures. Start with key exchange and encryption.",
         why: "Every classical public-key use in this repo, grouped by what it does. The same list is in the CBOM.",
         safe: ["Nothing here is broken today."],
         verify: []
@@ -21164,8 +23479,9 @@ var init_text = __esm({
     worst = (fs) => TIERS.find((t) => fs.some((f) => f.tier === t));
     MARKER_MAX_FPS = 1e3;
     MARKER = (category, fps) => `<!-- keytate-fix:category=${category} fingerprints=${markerFingerprints(fps).join(",")} -->`;
-    plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-    ISSUE_FOOTER = "Opened by Keytate Fix, which tracks post-quantum readiness: TLS key exchange, the RSA and elliptic-curve inventory, and broken ciphers. Updated on every scan.";
+    plural = (n, word2) => `${n} ${word2}${n === 1 ? "" : "s"}`;
+    ISSUE_FOOTER = "Opened by Keytate Fix, which tracks post-quantum readiness: TLS key exchange, the RSA and elliptic-curve inventory, and broken ciphers. Updated on every scan. Closing this issue does not dismiss it. The next scan opens it again while the findings are still in the code.";
+    IGNORE_HINT = "**If a finding is on purpose** (a scanner that must speak old ciphers, a test double, a reviewed compatibility path), add a comment `keytate:ignore <reason>` on its line or the line above. The finding then gets no pull request or issue, never fails the pull request check, and shows on the dashboard as ignored, with your reason.";
     INVENTORY_MAX_ROWS = 150;
     BODY_LIMIT = 6e4;
   }
@@ -21180,20 +23496,32 @@ var init_rubric = __esm({
       base: {
         clean: { grade: "A", reason: "No broken or exposed cryptography, and post-quantum key exchange is not blocked anywhere it is configured" },
         pqGap: { grade: "B", reason: "Only quantum exposure: classical key exchange is pinned where hybrid post-quantum is available" },
-        exposed: { grade: "C", reason: "Implementation weaknesses an attacker (or an AI-assisted one) can find and exploit" },
+        exposed: { grade: "C", reason: "Implementation weaknesses an attacker can find and exploit, by hand or with automated tools" },
         broken: { grade: "D", reason: "Cryptography that is broken today" }
       },
+      /** No cryptography or TLS code or config at all (src/engine/usage.ts): nothing to judge, so no letter. Hosted dashboard only. */
+      noCrypto: { grade: "N/A", reason: "No cryptography or TLS code or config found, so there is nothing to grade" },
       /** Any critical broken finding is an F regardless of everything else. */
       fail: "A critical, exploitable-today finding (forgeable tokens, passwords in a fast hash, or similar)",
       /** Each additional category with broken or exposed findings takes one letter off. */
       floor: "D",
       meaning: {
         // Not CNSA 2.0: ML-KEM-768 hybrids are not CNSA 2.0 compliant (CNSA 2.0 asks for ML-KEM-1024).
-        A: "Meets current NIST guidance and the NSA's December 2026 advisory for everything this scan checks.",
+        A: "Meets current NIST guidance and the NSA's December 2026 advisory for everything this scan checks. RSA and elliptic-curve uses are not graded. They are in the inventory.",
         B: "No broken cryptography. Post-quantum key exchange is switched off somewhere it could be on.",
         C: "Weaknesses in how cryptography is used. Not broken outright, but findable.",
         D: "Cryptography in this repo is broken today.",
-        F: "At least one finding lets an attacker forge, decrypt or log in today."
+        F: "At least one finding lets an attacker forge, decrypt or log in today.",
+        "N/A": "No cryptography or TLS code or config was found, so there is nothing to grade."
+      },
+      /** The grade scale in one short line per grade, for the dashboard's "Why?" panel. */
+      scale: {
+        A: "Cryptography found. Nothing broken, exposed or quantum-vulnerable.",
+        B: "Only quantum exposure: classical key exchange where hybrid post-quantum is available.",
+        C: "Weaknesses in how cryptography is used. Not broken, but findable.",
+        D: "Cryptography that is broken today.",
+        F: "A finding an attacker can use today to forge, decrypt or log in.",
+        "N/A": "No cryptography or TLS code or config found. Nothing to grade."
       }
     };
   }
@@ -21209,9 +23537,21 @@ var init_tokens = __esm({
 });
 
 // src/engine/grade.ts
-function gradeRepo(findings) {
+function severityCounts(findings) {
+  const shown = findings.filter((f) => (!isAdvisory(f) || f.advisoryReason === UNPROVEN_REASON) && f.severity !== "info" && !(f.tier === "quantum" && f.category === "pq-inventory"));
+  return Object.fromEntries(TIERS.map((t) => [t, shown.filter((f) => f.tier === t).length]));
+}
+function severityHeadline(counts, noCrypto = false) {
+  if (noCrypto) return "No cryptography found.";
+  const parts = TIERS.filter((t) => (counts[t] ?? 0) > 0).map((t) => `${counts[t]} ${TIER_WORD[t]}`);
+  if (!parts.length) return "Nothing to fix.";
+  const total = TIERS.reduce((n, t) => n + (counts[t] ?? 0), 0);
+  return `${parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0]} ${total === 1 ? "finding" : "findings"}.`;
+}
+function gradeRepo(findings, usage, otherFindings = 0) {
   const live = findings.filter(graded);
   const counts = Object.fromEntries(TIERS.map((t) => [t, live.filter((f) => f.tier === t).length]));
+  if (usage && !cryptoFound(usage, findings.length + otherFindings)) return { grade: "N/A", base: REPO_RUBRIC.noCrypto, deductions: [], failReason: null, counts };
   const critical = live.some((f) => f.tier === "broken" && f.severity === "critical");
   const base = counts.broken ? REPO_RUBRIC.base.broken : counts.exposed ? REPO_RUBRIC.base.exposed : counts.quantum ? REPO_RUBRIC.base.pqGap : REPO_RUBRIC.base.clean;
   const worstTier = counts.broken ? "broken" : counts.exposed ? "exposed" : null;
@@ -21225,15 +23565,18 @@ function gradeRepo(findings) {
   }
   return { grade, base, deductions, failReason: critical ? REPO_RUBRIC.fail : null, counts };
 }
-var graded;
+var graded, TIER_WORD;
 var init_grade = __esm({
   "src/engine/grade.ts"() {
     "use strict";
     init_rubric();
     init_tokens();
+    init_rule_gate();
     init_scope();
     init_types();
+    init_usage();
     graded = (f) => !isAdvisory(f) && f.severity !== "info" && !(f.tier === "quantum" && f.category === "pq-inventory");
+    TIER_WORD = { broken: "broken", exposed: "exposed", quantum: "quantum" };
   }
 });
 
@@ -21318,12 +23661,12 @@ var init_client = __esm({
       post = (path, body) => this.request("POST", path, body);
       patch = (path, body) => this.request("PATCH", path, body);
       /** All pages of a list endpoint (max 10 pages). */
-      async paginate(path, key) {
+      async paginate(path, key2) {
         const out = [];
         for (let page = 1; page <= 10; page++) {
           const sep3 = path.includes("?") ? "&" : "?";
           const res = await this.get(`${path}${sep3}per_page=100&page=${page}`);
-          const items = key ? res[key] : res;
+          const items = key2 ? res[key2] : res;
           out.push(...items);
           if (items.length < 100) break;
         }
@@ -21339,7 +23682,7 @@ function runEngine(input, opts = {}) {
   const ms = opts.timeoutMs ?? ENGINE_LIMITS.timeoutMs;
   const worker = new Worker(new URL("./isolate-worker.ts", import.meta.url), { workerData: input, resourceLimits: { maxOldGenerationSizeMb: ENGINE_LIMITS.maxOldGenerationSizeMb } });
   let current = null;
-  return new Promise((resolve3, reject) => {
+  return new Promise((resolve4, reject) => {
     let settled = false;
     const finish = (err, result) => {
       if (settled) return;
@@ -21348,7 +23691,7 @@ function runEngine(input, opts = {}) {
       opts.signal?.removeEventListener("abort", onAbort);
       void worker.terminate();
       if (err) reject(err);
-      else resolve3(result);
+      else resolve4(result);
     };
     const timer = setTimeout(() => finish(new EngineTimeoutError(current?.stage ?? null, current?.path ?? null, ms)), ms);
     const onAbort = () => finish(new Error("job deadline reached"));
@@ -21383,9 +23726,100 @@ var init_isolate = __esm({
   }
 });
 
+// src/engine/domains.ts
+import { domainToASCII } from "node:url";
+import { isIP as isIP2 } from "node:net";
+function normalizeDomain(input) {
+  let s = input.trim().toLowerCase();
+  if (!s || s.length > 300) return null;
+  s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//, "");
+  s = s.split(/[/?#]/)[0];
+  if (s.includes("@")) return null;
+  const port = /:(\d+)$/.exec(s);
+  if (port) {
+    if (port[1] !== "443") return null;
+    s = s.slice(0, -port[0].length);
+  }
+  s = s.replace(/\.$/, "");
+  if (s.startsWith("*.")) s = s.slice(2);
+  if (!s || isIP2(s) || s.startsWith("[")) return null;
+  const ascii = domainToASCII(s);
+  if (!ascii || ascii.length > 253) return null;
+  const labels = ascii.split(".");
+  if (labels.length < 2) return null;
+  if (!labels.every((l) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(l))) return null;
+  if (!/^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/.test(labels[labels.length - 1])) return null;
+  if (RESERVED.test(ascii)) return null;
+  return ascii;
+}
+function own(raw) {
+  const d = normalizeDomain(raw);
+  return d && !NOT_OWN.test(d) ? d : null;
+}
+function parseJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+function fromVercel(text) {
+  const j = parseJson(text);
+  if (!j || typeof j !== "object") return [];
+  const out = [];
+  const alias = j.alias;
+  for (const a of Array.isArray(alias) ? alias : [alias]) if (typeof a === "string") out.push(a);
+  const walk2 = (v, depth) => {
+    if (!v || typeof v !== "object" || depth > 6) return;
+    if (Array.isArray(v)) return v.forEach((x) => walk2(x, depth + 1));
+    const o = v;
+    if (o.type === "host" && typeof o.value === "string" && !/[()[\]*|\\^$]/.test(o.value)) out.push(o.value);
+    for (const x of Object.values(o)) walk2(x, depth + 1);
+  };
+  walk2(j, 0);
+  return out;
+}
+function fromPackage(text) {
+  const h = parseJson(text)?.homepage;
+  return typeof h === "string" ? [h] : [];
+}
+function detectDomains(files, homepage) {
+  const found = [];
+  const add2 = (raws, source) => {
+    for (const r of raws) {
+      const d = own(r);
+      if (d && !found.some((f) => f.domain === d)) found.push({ domain: d, source });
+    }
+  };
+  if (homepage) add2([homepage], "homepage");
+  for (const p of ["CNAME", "docs/CNAME"]) if (files[p]) add2(fromCname(files[p]), "CNAME");
+  if (files["vercel.json"]) add2(fromVercel(files["vercel.json"]), "vercel.json");
+  if (files["netlify.toml"]) add2(fromNetlify(files["netlify.toml"]), "netlify.toml");
+  if (files["fly.toml"]) add2(fromFly(files["fly.toml"]), "fly.toml");
+  if (files["package.json"]) add2(fromPackage(files["package.json"]), "package.json");
+  return found.slice(0, MAX_DOMAINS);
+}
+var DOMAIN_FILES, MAX_DOMAINS, RESERVED, NOT_OWN, urlHosts, fromNetlify, fromFly, fromCname;
+var init_domains = __esm({
+  "src/engine/domains.ts"() {
+    "use strict";
+    DOMAIN_FILES = ["CNAME", "docs/CNAME", "vercel.json", "netlify.toml", "fly.toml", "package.json"];
+    MAX_DOMAINS = 5;
+    RESERVED = /(^|\.)(localhost|local|test|invalid|example|internal|intranet|lan|corp|home|private|home\.arpa)$|^example\.(com|net|org)$|(^|\.)example\.(com|net|org)$/;
+    NOT_OWN = /(^|\.)(github\.com|github\.io|githubusercontent\.com|gitlab\.com|gitlab\.io|bitbucket\.org|npmjs\.com|npmjs\.org|npm\.im|vercel\.app|vercel\.com|now\.sh|netlify\.app|netlify\.com|fly\.dev|herokuapp\.com|pages\.dev|workers\.dev|web\.app|firebaseapp\.com|onrender\.com|railway\.app|azurewebsites\.net|amazonaws\.com|cloudfront\.net|appspot\.com|surge\.sh|readthedocs\.io|codesandbox\.io|stackblitz\.com|glitch\.me|repl\.co|replit\.app|deno\.dev|shields\.io|googleapis\.com|gstatic\.com|google\.com|twitter\.com|x\.com|discord\.gg|discord\.com|youtube\.com|medium\.com)$/;
+    urlHosts = (text) => [...text.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,63})(?::\d+)?/gi)].map((m) => m[1]);
+    fromNetlify = (text) => [...text.matchAll(/^\s*from\s*=\s*["'](https?:\/\/[^"']+)["']/gim)].flatMap((m) => urlHosts(m[1]));
+    fromFly = (text) => [...text.matchAll(/^\s*["']?([A-Za-z0-9_]*(?:URL|HOST|HOSTNAME|DOMAIN|ORIGIN)[A-Za-z0-9_]*)["']?\s*=\s*["']([^"']+)["']/gm)].flatMap((m) => /^https?:\/\//i.test(m[2]) ? urlHosts(m[2]) : [m[2]]);
+    fromCname = (text) => {
+      const first = text.split(/\r?\n/).find((l) => l.trim());
+      return first ? [first.trim()] : [];
+    };
+  }
+});
+
 // src/github/extract.ts
-import { mkdir, open } from "node:fs/promises";
-import { dirname as dirname2, posix as posix6, resolve, sep as sep2 } from "node:path";
+import { mkdir, open as open2 } from "node:fs/promises";
+import { dirname as dirname3, posix as posix12, resolve as resolve2, sep as sep2 } from "node:path";
 import { createGunzip } from "node:zlib";
 function cstring(buf, start, len) {
   const end = buf.indexOf(0, start);
@@ -21415,18 +23849,18 @@ function paxRecords(data) {
   }
   return out;
 }
-function safeRelative(name, stripComponents = 1) {
-  if (!name || name.includes("\0") || name.startsWith("/") || /^[A-Za-z]:/.test(name)) return null;
-  const parts = name.split("/").filter((p) => p !== "" && p !== ".");
+function safeRelative(name2, stripComponents = 1) {
+  if (!name2 || name2.includes("\0") || name2.startsWith("/") || /^[A-Za-z]:/.test(name2)) return null;
+  const parts = name2.split("/").filter((p) => p !== "" && p !== ".");
   if (parts.some((p) => p === "..")) return null;
   const rest = parts.slice(stripComponents);
   if (!rest.length) return null;
-  const rel = posix6.normalize(rest.join("/"));
+  const rel = posix12.normalize(rest.join("/"));
   return rel.startsWith("../") || rel === ".." ? null : rel;
 }
 async function extractTarGz(source, dest, keep, opts = {}) {
   const L = { ...EXTRACT_LIMITS, ...opts.limits };
-  const root = resolve(dest);
+  const root = resolve2(dest);
   const gunzip = createGunzip();
   source.on("error", (e) => gunzip.destroy(e));
   gunzip.on("error", () => void 0);
@@ -21459,7 +23893,7 @@ async function extractTarGz(source, dest, keep, opts = {}) {
     let size = octal(header, 124, 12);
     if (pax.size) size = Number(pax.size) || 0;
     const prefix2 = cstring(header, 345, 155);
-    const name = pax.path ?? longName ?? (prefix2 ? `${prefix2}/${cstring(header, 0, 100)}` : cstring(header, 0, 100));
+    const name2 = pax.path ?? longName ?? (prefix2 ? `${prefix2}/${cstring(header, 0, 100)}` : cstring(header, 0, 100));
     if (type !== "x" && type !== "g" && type !== "L") {
       pax = {};
       longName = null;
@@ -21476,7 +23910,7 @@ async function extractTarGz(source, dest, keep, opts = {}) {
       sink = { kind: "skip" };
       return;
     }
-    const rel = safeRelative(name);
+    const rel = safeRelative(name2);
     if (!rel) {
       stats.skipped.unsafe++;
       sink = { kind: "skip" };
@@ -21493,22 +23927,22 @@ async function extractTarGz(source, dest, keep, opts = {}) {
       sink = { kind: "skip" };
       return;
     }
-    const target = resolve(root, rel);
+    const target = resolve2(root, rel);
     if (!target.startsWith(root + sep2) || made.has(target)) {
       stats.skipped.unsafe++;
       sink = { kind: "skip" };
       return;
     }
     if (stats.written + size > L.maxWrittenBytes) throw new ArchiveLimitError("repository files to scan exceed the size limit");
-    await mkdir(dirname2(target), { recursive: true, mode: 448 });
-    const fh = await open(target, "wx", 384);
+    await mkdir(dirname3(target), { recursive: true, mode: 448 });
+    const fh = await open2(target, "wx", 384);
     made.add(target);
     stats.files++;
     sink = { kind: "file", fh, allowed };
   };
   try {
     for await (const chunk of gunzip) {
-      if (opts.signal?.aborted) throw new ArchiveLimitError("archive download timed out");
+      if (opts.signal?.aborted) throw new ArchiveLimitError("archive download timed out", false);
       decompressed += chunk.length;
       if (decompressed > L.maxDecompressedBytes) throw new ArchiveLimitError("archive expands beyond the size limit");
       buf = buf.length ? Buffer.concat([buf, chunk]) : chunk;
@@ -21545,7 +23979,7 @@ async function extractTarGz(source, dest, keep, opts = {}) {
           continue;
         }
         zeroBlocks = 0;
-        if (!verifyChecksum(header)) throw new ArchiveLimitError("archive header checksum mismatch");
+        if (!verifyChecksum(header)) throw new ArchiveLimitError("archive header checksum mismatch", false);
         await startEntry(header);
         if (remaining === 0 && padding === 0) await finishEntry();
       }
@@ -21577,6 +24011,10 @@ var init_extract = __esm({
       maxWrittenBytes: 200 * 1024 * 1024
     };
     ArchiveLimitError = class extends Error {
+      constructor(message, permanent = true) {
+        super(message);
+        this.permanent = permanent;
+      }
     };
     BLOCK = 512;
   }
@@ -21588,10 +24026,12 @@ __export(ops_exports, {
   CI_LABELS: () => CI_LABELS,
   LABEL: () => LABEL,
   MAX_TARBALL_BYTES: () => MAX_TARBALL_BYTES,
+  PAUSE_FIX_PRS_ENV: () => PAUSE_FIX_PRS_ENV,
   branchSha: () => branchSha,
   ciStatus: () => ciStatus,
   commitFiles: () => commitFiles,
   downloadTree: () => downloadTree,
+  fixPrsPaused: () => fixPrsPaused,
   getRepo: () => getRepo,
   limitBytes: () => limitBytes,
   openActions: () => openActions,
@@ -21600,7 +24040,7 @@ __export(ops_exports, {
   syncIssues: () => syncIssues,
   upsertPr: () => upsertPr
 });
-import { posix as posix7 } from "node:path";
+import { posix as posix13 } from "node:path";
 import { Readable, Transform } from "node:stream";
 async function branchSha(gh, full, branch) {
   const r = await gh.get(`/repos/${full}/git/ref/heads/${encodeURIComponent(branch)}`);
@@ -21623,7 +24063,7 @@ async function downloadTree(gh, full, sha, dest, signal) {
 }
 async function modes(gh, full, sha, paths) {
   const out = /* @__PURE__ */ new Map();
-  for (const dir of new Set(paths.map((p) => posix7.dirname(p)))) {
+  for (const dir of new Set(paths.map((p) => posix13.dirname(p)))) {
     const treeish = dir === "." ? sha : `${sha}:${dir}`;
     try {
       const t = await gh.get(`/repos/${full}/git/trees/${encodeURIComponent(treeish)}`);
@@ -21646,26 +24086,30 @@ async function commitFiles(gh, full, baseSha, files, message) {
   const c = await gh.post(`/repos/${full}/git/commits`, { message, tree: t.sha, parents: [baseSha] });
   return c.sha;
 }
+function fixPrsPaused(env = process.env) {
+  return /^(1|true|yes|on)$/i.test(env[PAUSE_FIX_PRS_ENV]?.trim() ?? "");
+}
 async function upsertPr(gh, repo, baseSha, plan) {
   const full = repo.full_name;
   const owner = full.split("/")[0];
   const branch = `keytate-fix/${plan.category}`;
   const fingerprints = plan.findings.map((f) => f.fingerprint).sort();
-  const body = prBody({ category: plan.category, findings: plan.findings, changes: plan.changes, notes: plan.notes, validations: plan.validations, assisted: plan.assisted, migrations: plan.migrations, formatChanging: plan.formatChanging });
+  if (fixPrsPaused()) return { category: plan.category, action: "skipped", reason: `fix pull requests are paused (${PAUSE_FIX_PRS_ENV})`, fingerprints };
+  const body = prBody({ category: plan.category, findings: plan.findings, changes: plan.changes, notes: plan.notes, validations: plan.validations, assisted: plan.assisted, migrations: plan.migrations, formatChanging: plan.formatChanging, patchCheck: plan.validation });
   const title = prTitle(plan.category);
   const pulls = await gh.get(`/repos/${full}/pulls?state=all&head=${encodeURIComponent(`${owner}:${branch}`)}&per_page=20`);
-  const open2 = pulls.find((p) => p.state === "open");
+  const open3 = pulls.find((p) => p.state === "open");
   const declined = pulls.find((p) => p.state === "closed" && !p.merged_at && sameSet(parseMarker(p.body)?.fingerprints ?? [], fingerprints));
-  if (declined && !open2) return { category: plan.category, action: "skipped", reason: `PR #${declined.number} for these findings was closed without merging`, fingerprints };
-  if (open2) {
-    const marker = parseMarker(open2.body);
-    if (marker && sameSet(marker.fingerprints, fingerprints) && open2.base.sha === baseSha) {
-      if ((open2.body ?? "") !== body || open2.title !== title) await gh.patch(`/repos/${full}/pulls/${open2.number}`, { title, body });
-      return { category: plan.category, action: "unchanged", number: open2.number, url: open2.html_url, headSha: open2.head.sha, fingerprints };
+  if (declined && !open3) return { category: plan.category, action: "skipped", reason: `PR #${declined.number} for these findings was closed without merging`, fingerprints };
+  if (open3) {
+    const marker = parseMarker(open3.body);
+    if (marker && sameSet(marker.fingerprints, fingerprints) && open3.base.sha === baseSha) {
+      if ((open3.body ?? "") !== body || open3.title !== title) await gh.patch(`/repos/${full}/pulls/${open3.number}`, { title, body });
+      return { category: plan.category, action: "unchanged", number: open3.number, url: open3.html_url, headSha: open3.head.sha, fingerprints };
     }
-    const head = await gh.get(`/repos/${full}/commits/${open2.head.sha}`);
+    const head = await gh.get(`/repos/${full}/commits/${open3.head.sha}`);
     if (!head.commit.message.includes(`${TRAILER}: ${plan.category}`)) {
-      return { category: plan.category, action: "skipped", number: open2.number, url: open2.html_url, reason: "the PR branch has commits that Keytate Fix did not make", fingerprints };
+      return { category: plan.category, action: "skipped", number: open3.number, url: open3.html_url, reason: "the PR branch has commits that Keytate Fix did not make", fingerprints };
     }
   }
   const message = `${title}
@@ -21683,10 +24127,10 @@ ${TRAILER}: ${plan.category}`;
     if (!head.commit.message.includes(`${TRAILER}: ${plan.category}`)) return { category: plan.category, action: "skipped", reason: `branch ${branch} exists with commits Keytate Fix did not make`, fingerprints };
     await gh.patch(`/repos/${full}/git/refs/heads/${encodeURIComponent(branch)}`, { sha, force: true });
   }
-  if (open2) {
-    await gh.patch(`/repos/${full}/pulls/${open2.number}`, { title, body });
-    await setCiLabel(gh, full, open2.number, null);
-    return { category: plan.category, action: "updated", number: open2.number, url: open2.html_url, headSha: sha, fingerprints };
+  if (open3) {
+    await gh.patch(`/repos/${full}/pulls/${open3.number}`, { title, body });
+    await setCiLabel(gh, full, open3.number, null);
+    return { category: plan.category, action: "updated", number: open3.number, url: open3.html_url, headSha: sha, fingerprints };
   }
   const pr = await gh.post(`/repos/${full}/pulls`, { title, body, head: branch, base: repo.default_branch, maintainer_can_modify: true });
   await gh.post(`/repos/${full}/issues/${pr.number}/labels`, { labels: [LABEL] }).catch(() => void 0);
@@ -21699,16 +24143,16 @@ async function syncIssues(gh, repo, sha, plans) {
   const wanted = /* @__PURE__ */ new Set();
   for (const plan of plans) {
     const title = issueTitle(plan.category);
-    wanted.add(title);
+    wanted.add(`issue-${plan.category}`);
     const body = issueBody({ category: plan.category, items: plan.items, repoUrl: repo.html_url, sha });
-    const found = existing.find((i) => i.title === title);
+    const found = existing.find((i) => parseMarker(i.body)?.category === `issue-${plan.category}`) ?? existing.find((i) => i.title === title);
     const fps = plan.items.map((i) => i.finding.fingerprint).sort();
     if (found) {
-      if (sameSet(parseMarker(found.body)?.fingerprints ?? [], markerFingerprints(fps))) {
+      if (sameSet(parseMarker(found.body)?.fingerprints ?? [], markerFingerprints(fps)) && found.title === title) {
         out.push({ category: plan.category, action: "unchanged", number: found.number, url: found.html_url });
         continue;
       }
-      await gh.patch(`/repos/${full}/issues/${found.number}`, { body });
+      await gh.patch(`/repos/${full}/issues/${found.number}`, { title, body });
       out.push({ category: plan.category, action: "updated", number: found.number, url: found.html_url });
     } else {
       const i = await gh.post(`/repos/${full}/issues`, { title, body, labels: [LABEL] });
@@ -21716,9 +24160,10 @@ async function syncIssues(gh, repo, sha, plans) {
     }
   }
   for (const i of existing) {
-    if (wanted.has(i.title) || !parseMarker(i.body)?.category.startsWith("issue-")) continue;
+    const cat = parseMarker(i.body)?.category;
+    if (!cat?.startsWith("issue-") || wanted.has(cat)) continue;
     if (isAdvisory({ category: parseMarker(i.body).category.replace(/^issue-/, "") })) continue;
-    await gh.post(`/repos/${full}/issues/${i.number}/comments`, { body: "Keytate Fix no longer finds these issues on the default branch. Closing." });
+    await gh.post(`/repos/${full}/issues/${i.number}/comments`, { body: "Keytate Fix no longer finds these on the default branch. Closing." });
     await gh.patch(`/repos/${full}/issues/${i.number}`, { state: "closed", state_reason: "completed" });
     out.push({ category: parseMarker(i.body).category.replace(/^issue-/, ""), action: "closed", number: i.number, url: i.html_url });
   }
@@ -21748,7 +24193,7 @@ async function setCiLabel(gh, full, number, state) {
 }
 async function reportCi(gh, full, number, ci) {
   await setCiLabel(gh, full, number, ci.state);
-  const text = ci.state === "passed" ? `CI passed on this change (${ci.total} check${ci.total === 1 ? "" : "s"}). Review the "Before you merge" notes, then merge when ready. Keytate Fix never merges on its own.` : ci.state === "failed" ? `CI failed on this change: ${ci.failing.map((f) => `\`${f}\``).join(", ")}. Check the failing jobs before merging. What changed is in the PR description.` : "No CI checks reported on this commit within an hour. Run your tests locally before merging.";
+  const text = ci.state === "passed" ? `CI passed (${ci.total} check${ci.total === 1 ? "" : "s"}). Review the pull request, including any "Before you merge" notes, then merge when ready. Keytate Fix never merges.` : ci.state === "failed" ? `CI failed on this pull request: ${ci.failing.map((f) => `\`${f}\``).join(", ")}. Open the failing job to see whether this change caused it. If the same job also fails on your default branch, it did not.` : "No CI checks reported within an hour. Run your tests before merging.";
   await gh.post(`/repos/${full}/issues/${number}/comments`, { body: `**Keytate Fix CI result:** ${text}` });
 }
 async function openActions(gh, full) {
@@ -21759,7 +24204,7 @@ async function openActions(gh, full) {
     return [{ kind: i.pull_request ? "pr" : "issue", number: i.number, url: i.html_url, state: "open", category: m.category.replace(/^issue-/, ""), fingerprints: m.fingerprints }];
   });
 }
-var LABEL, CI_LABELS, MAX_TARBALL_BYTES, TRAILER, getRepo, sameSet;
+var LABEL, CI_LABELS, MAX_TARBALL_BYTES, TRAILER, getRepo, PAUSE_FIX_PRS_ENV, sameSet;
 var init_ops = __esm({
   "src/github/ops.ts"() {
     "use strict";
@@ -21773,6 +24218,7 @@ var init_ops = __esm({
     MAX_TARBALL_BYTES = 200 * 1024 * 1024;
     TRAILER = "Keytate-Fix-Category";
     getRepo = (gh, full) => gh.get(`/repos/${full}`);
+    PAUSE_FIX_PRS_ENV = "KEYTATE_PAUSE_FIX_PRS";
     sameSet = (a, b) => a.length === b.length && [...a].sort().every((v, i) => v === [...b].sort()[i]);
   }
 });
@@ -21783,40 +24229,41 @@ __export(pipeline_exports, {
   MAX_REPO_KB: () => MAX_REPO_KB,
   runRepo: () => runRepo
 });
-import { mkdtemp as mkdtemp2, rm as rm2 } from "node:fs/promises";
-import { tmpdir as tmpdir2 } from "node:os";
-import { join as join3 } from "node:path";
+import { lstat as lstat2, mkdtemp as mkdtemp2, readFile as readFile2, rm as rm2 } from "node:fs/promises";
+import { tmpdir as tmpdir4 } from "node:os";
+import { join as join5 } from "node:path";
 async function runRepo(opts) {
   const log = opts.log ?? (() => {
   });
   const repo = opts.repo ?? await getRepo(opts.gh, opts.fullName);
   if (repo.archived) throw new Error("repository is archived");
-  if (repo.size > MAX_REPO_KB) throw new Error(`repository is ${Math.round(repo.size / 1024)} MB; the limit is ${MAX_REPO_KB / 1024} MB`);
+  if (repo.size > MAX_REPO_KB) throw new ArchiveLimitError(`repository is ${Math.round(repo.size / 1024)} MB; the limit is ${MAX_REPO_KB / 1024} MB`);
   const sha = await branchSha(opts.gh, repo.full_name, repo.default_branch);
-  const root = await mkdtemp2(join3(tmpdir2(), "kf-"));
+  const root = await mkdtemp2(join5(tmpdir4(), "kf-"));
   try {
-    const dir = join3(root, "src");
+    const dir = join5(root, "src");
     const extracted = await downloadTree(opts.gh, repo.full_name, sha, dir, opts.signal);
     log("download.done", { repo: repo.id, files: extracted.files, bytes: extracted.written, skipped_links: extracted.skipped.links, skipped_unsafe: extracted.skipped.unsafe });
     if (opts.signal?.aborted) throw new Error("job deadline reached");
+    const domains = detectDomains(await readDomainFiles(dir), repo.homepage);
     const engine = opts.inlineEngine ? await (async () => {
       const scan2 = await scanRepo(dir);
-      return { scan: scan2, plan: opts.allowFixes ? await planFixes(scan2, { allowPrs: true, signal: opts.signal }) : null };
-    })() : await runEngine({ dir, allowFixes: opts.allowFixes, assist: Boolean(opts.assist) }, { signal: opts.signal, timeoutMs: opts.engineTimeoutMs });
+      return { scan: scan2, plan: opts.allowFixes ? await planFixes(scan2, { allowPrs: true, signal: opts.signal, validate: opts.validate ? { dir } : void 0 }) : null };
+    })() : await runEngine({ dir, allowFixes: opts.allowFixes, assist: Boolean(opts.assist), validate: Boolean(opts.validate) }, { signal: opts.signal, timeoutMs: opts.engineTimeoutMs });
     const scan = engine.scan;
-    const grade = gradeRepo(scan.findings);
-    const advisory = opts.advisory ? scan.advisory ?? [] : [];
-    const cbom = buildCbom({ repo: repo.full_name, commit: sha, findings: scan.findings, dependencies: scan.facts.dependencies, nonProduction: scan.nonProduction, ...opts.advisory ? { advisory } : {} });
+    const grade = gradeRepo(scan.findings, scan.usage, (scan.advisory?.length ?? 0) + (scan.ignored?.length ?? 0));
+    const advisory = opts.advisory ? scan.advisory ?? [] : (scan.advisory ?? []).filter((f) => f.advisoryReason);
+    const cbom = buildCbom({ repo: repo.full_name, commit: sha, findings: scan.findings, dependencies: scan.facts.dependencies, nonProduction: [...scan.nonProduction ?? [], ...(scan.ignored ?? []).map((f) => ({ ...f, nonProduction: `ignored: ${f.ignored}` }))], ...opts.advisory || advisory.length ? { advisory, advisoryOn: Boolean(opts.advisory) } : {} });
     log("scan.done", { repo: repo.id, findings: scan.findings.length, files: scan.filesScanned, grade: grade.grade });
     const prs = [];
     let issues = [];
     const fixErrors = [];
     if (opts.allowFixes) {
       const plan = engine.plan;
-      for (const p of plan.prs) {
+      for (const p of opts.issuesOnly ? [] : plan.prs) {
         try {
           const r = await upsertPr(opts.gh, repo, sha, p);
-          prs.push({ ...r, detail: prDetail(p), ecosystems: [...new Set(p.findings.map((f) => f.language))].sort() });
+          prs.push({ ...r, detail: prDetail(p), ...p.validation ? { validation: p.validation } : {}, ecosystems: [...new Set(p.findings.map((f) => f.language))].sort() });
           log("pr", { repo: repo.id, category: p.category, action: r.action, number: r.number ?? 0 });
         } catch (e) {
           fixErrors.push(`${p.category}: ${e.message}`);
@@ -21824,15 +24271,25 @@ async function runRepo(opts) {
         }
       }
       try {
-        issues = await syncIssues(opts.gh, repo, sha, plan.issues);
+        issues = await syncIssues(opts.gh, repo, sha, opts.issuesOnly ? issuesWithPrsOff(plan) : plan.issues);
       } catch (e) {
         fixErrors.push(`issues: ${e.message}`);
       }
     }
-    return { repo, sha, findings: scan.findings, advisory, grade, cbom, filesScanned: scan.filesScanned, prs, issues, fixErrors };
+    const fixValidations = engine.plan?.validations?.map((v) => opts.issuesOnly && v.outcome === "pr" ? { ...v, outcome: "issue" } : v);
+    return { repo, sha, findings: scan.findings, advisory, ignored: scan.ignored ?? [], grade, cbom, filesScanned: scan.filesScanned, usage: scan.usage, prs, issues, fixErrors, domains, ...fixValidations ? { fixValidations } : {} };
   } finally {
     await rm2(root, { recursive: true, force: true });
   }
+}
+async function readDomainFiles(dir) {
+  const out = {};
+  for (const p of DOMAIN_FILES) {
+    const path = join5(dir, p);
+    const st = await lstat2(path).catch(() => null);
+    if (st?.isFile() && st.size <= 64 * 1024) out[p] = await readFile2(path, "utf8").catch(() => void 0);
+  }
+  return out;
 }
 var MAX_REPO_KB;
 var init_pipeline = __esm({
@@ -21843,8 +24300,609 @@ var init_pipeline = __esm({
     init_scan();
     init_isolate();
     init_grade();
+    init_domains();
+    init_extract();
     init_ops();
     MAX_REPO_KB = 500 * 1024;
+  }
+});
+
+// src/recorder/detect.ts
+import { existsSync as existsSync4, readFileSync as readFileSync4, statSync as statSync2 } from "node:fs";
+import { join as join6 } from "node:path";
+function exposedPorts(dockerfile) {
+  const joined = dockerfile.replace(/\\\r?\n/g, " ");
+  const ports = /* @__PURE__ */ new Set();
+  for (const line of joined.split(/\r?\n/)) {
+    const m = line.match(/^\s*EXPOSE\s+(.+)$/i);
+    if (!m) continue;
+    for (const tok of m[1].split(/\s+/)) {
+      const p = tok.match(/^(\d+)(?:-(\d+))?(?:\/(tcp|udp))?$/i);
+      if (!p || p[3]?.toLowerCase() === "udp") continue;
+      const lo = Number(p[1]);
+      const hi = p[2] ? Number(p[2]) : lo;
+      if (hi - lo > 16) continue;
+      for (let n = lo; n <= hi; n++) if (n > 0 && n < 65536) ports.add(n);
+    }
+  }
+  return [...ports];
+}
+function detect(root) {
+  for (const f of COMPOSE_FILES) if (isFile(join6(root, f))) return { kind: "compose", file: f };
+  if (isFile(join6(root, "Dockerfile"))) {
+    const ports = exposedPorts(readFileSync4(join6(root, "Dockerfile"), "utf8"));
+    if (!ports.length) return { kind: "none", file: "Dockerfile", note: "Recorder skipped: the Dockerfile has no EXPOSE line with a fixed TCP port, so there is nothing to handshake." };
+    return { kind: "dockerfile", file: "Dockerfile", ports };
+  }
+  return { kind: "none", file: null, note: "Recorder skipped: no compose.yaml, docker-compose.yml or Dockerfile at the repo root, so there is no service to start." };
+}
+var COMPOSE_FILES, isFile;
+var init_detect = __esm({
+  "src/recorder/detect.ts"() {
+    "use strict";
+    COMPOSE_FILES = ["compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml"];
+    isFile = (p) => existsSync4(p) && statSync2(p).isFile();
+  }
+});
+
+// src/recorder/docker.ts
+import { spawn as spawn4 } from "node:child_process";
+function psRows(stdout) {
+  const text = stdout.trim();
+  if (!text) return [];
+  if (text.startsWith("[")) return JSON.parse(text);
+  return text.split("\n").filter((l) => l.trim().startsWith("{")).map((l) => JSON.parse(l));
+}
+function parseComposeStopped(stdout) {
+  return psRows(stdout).filter((r) => /^(?:exited|restarting|dead)$/i.test(String(r.State ?? ""))).map((r) => {
+    const looping = /^restarting$/i.test(String(r.State));
+    const code2 = typeof r.ExitCode === "number" ? r.ExitCode : null;
+    return { service: String(r.Service ?? r.Name ?? ""), exitCode: looping && code2 === 0 ? null : code2, looping };
+  }).filter((s) => s.exitCode !== 0);
+}
+function parseInspectStopped(stdout, service) {
+  const m = stdout.trim().match(/^(exited|restarting|dead) (-?\d+)$/i);
+  return m ? { service, exitCode: Number(m[2]), looping: /^restarting$/i.test(m[1]) } : null;
+}
+function missingVariables(stderr) {
+  return [...new Set([...stderr.matchAll(/required variable ([A-Za-z_]\w*) is missing a value/g)].map((m) => m[1]))];
+}
+function parseComposePs(stdout) {
+  return psRows(stdout).map((r) => {
+    const pubs = Array.isArray(r.Publishers) ? r.Publishers : [];
+    const seen = /* @__PURE__ */ new Set();
+    const ports = [];
+    for (const p of pubs) {
+      if ((p.Protocol ?? "tcp") !== "tcp" || !p.PublishedPort || !p.TargetPort) continue;
+      const k = `${p.TargetPort}:${p.PublishedPort}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      ports.push({ container: p.TargetPort, host: p.PublishedPort });
+    }
+    return { name: String(r.Name ?? ""), service: String(r.Service ?? r.Name ?? ""), ports };
+  });
+}
+function parseDockerPort(stdout) {
+  for (const line of stdout.trim().split("\n")) {
+    const m = line.trim().match(/:(\d+)$/);
+    if (m) return Number(m[1]);
+  }
+  return null;
+}
+var MAX_OUTPUT, dockerExec;
+var init_docker = __esm({
+  "src/recorder/docker.ts"() {
+    "use strict";
+    MAX_OUTPUT = 4 * 1024 * 1024;
+    dockerExec = (args, { cwd, timeoutMs }) => new Promise((resolve4) => {
+      let stdout = "";
+      let stderr = "";
+      let timedOut = false;
+      let child;
+      try {
+        child = spawn4("docker", args, { cwd, stdio: ["ignore", "pipe", "pipe"], env: process.env });
+      } catch (e) {
+        resolve4({ code: null, stdout: "", stderr: e.message, timedOut: false });
+        return;
+      }
+      const timer = setTimeout(() => {
+        timedOut = true;
+        child.kill("SIGKILL");
+      }, timeoutMs);
+      child.stdout.on("data", (d) => {
+        if (stdout.length < MAX_OUTPUT) stdout += d.toString("utf8");
+      });
+      child.stderr.on("data", (d) => {
+        if (stderr.length < MAX_OUTPUT) stderr += d.toString("utf8");
+      });
+      child.on("error", (e) => {
+        clearTimeout(timer);
+        resolve4({ code: null, stdout, stderr: stderr || e.message, timedOut });
+      });
+      child.on("close", (code2) => {
+        clearTimeout(timer);
+        resolve4({ code: code2, stdout, stderr, timedOut });
+      });
+    });
+  }
+});
+
+// src/recorder/types.ts
+var types_exports = {};
+__export(types_exports, {
+  OFFERED_GROUPS: () => OFFERED_GROUPS,
+  RECORDER_SCHEMA_VERSION: () => RECORDER_SCHEMA_VERSION
+});
+var RECORDER_SCHEMA_VERSION, OFFERED_GROUPS;
+var init_types3 = __esm({
+  "src/recorder/types.ts"() {
+    "use strict";
+    RECORDER_SCHEMA_VERSION = 1;
+    OFFERED_GROUPS = ["X25519MLKEM768", "X25519", "P-256", "P-384"];
+  }
+});
+
+// src/recorder/probe.ts
+import { connect as netConnect } from "node:net";
+import { connect as tlsConnect } from "node:tls";
+function runnerCanOfferMlkem(versions = process.versions) {
+  const m = versions.node.match(/^(\d+)\.(\d+)/);
+  return !!m && nodeSupportsPq(nodeVersionCode(Number(m[1]), Number(m[2])));
+}
+function probeInfo() {
+  return { client: "node", version: `v${process.versions.node}`, tlsLibrary: `OpenSSL ${process.versions.openssl}`, offered: [...OFFERED_GROUPS], canOfferMlkem: runnerCanOfferMlkem() };
+}
+function ready(port, holdMs = 400) {
+  return new Promise((resolve4) => {
+    let done = false;
+    const finish = (ok2, s2) => {
+      if (done) return;
+      done = true;
+      s2?.destroy();
+      resolve4(ok2);
+    };
+    const s = netConnect({ host: HOST, port });
+    s.setTimeout(3e3, () => finish(false, s));
+    s.on("error", () => finish(false, s));
+    s.on("data", () => finish(true, s));
+    s.on("close", () => finish(false));
+    s.on("connect", () => setTimeout(() => finish(true, s), holdMs));
+  });
+}
+async function waitReady(port, deadline) {
+  for (let wait = 250; ; wait = Math.min(wait * 2, 3e3)) {
+    if (await ready(port)) return true;
+    if (Date.now() + wait > deadline) return false;
+    await sleep2(wait);
+  }
+}
+function handshake2(port, groups) {
+  return new Promise((resolve4) => {
+    let done = false;
+    const finish = (r) => {
+      if (done) return;
+      done = true;
+      s.destroy();
+      resolve4(r);
+    };
+    const s = tlsConnect({ host: HOST, port, servername: "localhost", rejectUnauthorized: false, ecdhCurve: groups, ALPNProtocols: ["h2", "http/1.1"], minVersion: "TLSv1.2" }, () => {
+      const k = s.getEphemeralKeyInfo();
+      finish({ ok: true, version: s.getProtocol() ?? "unknown", cipher: s.getCipher()?.standardName ?? s.getCipher()?.name ?? "unknown", keyName: k?.name ?? null, keyType: k?.type ?? null, keySize: k?.size ?? null });
+    });
+    s.setTimeout(8e3, () => finish({ ok: false, code: "TIMEOUT", gotData: false }));
+    s.on("error", (e) => finish({ ok: false, code: e.code ?? e.message, gotData: /^ERR_SSL_/.test(e.code ?? "") }));
+  });
+}
+function httpAnswer(port) {
+  return new Promise((resolve4) => {
+    let buf = "";
+    let done = false;
+    const finish = (r) => {
+      if (done) return;
+      done = true;
+      s.destroy();
+      resolve4(r);
+    };
+    const s = netConnect({ host: HOST, port }, () => s.write("HEAD / HTTP/1.0\r\nHost: localhost\r\n\r\n"));
+    s.setTimeout(3e3, () => finish(buf ? "other" : "none"));
+    s.on("data", (d) => {
+      buf += d.toString("latin1");
+      if (buf.length >= 5) finish(buf.startsWith("HTTP/") ? "http" : "other");
+    });
+    s.on("end", () => finish(buf.startsWith("HTTP/") ? "http" : buf ? "other" : "none"));
+    s.on("error", () => finish(buf ? "other" : "none"));
+  });
+}
+var HOST, BROWSER_GROUPS, sleep2, GROUP_NAMES, isPostQuantumGroup, NOT_TLS, tlsFailure, probePort;
+var init_probe = __esm({
+  "src/recorder/probe.ts"() {
+    "use strict";
+    init_pq();
+    init_types3();
+    HOST = "127.0.0.1";
+    BROWSER_GROUPS = "*X25519MLKEM768:*X25519:P-256:P-384";
+    sleep2 = (ms) => new Promise((r) => setTimeout(r, ms));
+    GROUP_NAMES = { prime256v1: "P-256", secp256r1: "P-256", secp384r1: "P-384", secp521r1: "P-521", X25519: "X25519", X448: "X448" };
+    isPostQuantumGroup = (group) => /MLKEM/i.test(group);
+    NOT_TLS = /WRONG_VERSION_NUMBER|PACKET_LENGTH_TOO_LONG|HTTP_REQUEST|RECORD_LAYER_FAILURE|UNEXPECTED_RECORD|RECORD_TOO_LARGE|ECONNRESET|EPIPE|SOCKET_HANG|disconnected/i;
+    tlsFailure = (code2) => /HANDSHAKE_FAILURE|NO_SHARED|INSUFFICIENT_SECURITY/i.test(code2) ? "TLS handshake refused: the server shares no protocol version, cipher or group with a current browser." : /PROTOCOL_VERSION|UNSUPPORTED_PROTOCOL/i.test(code2) ? "TLS handshake refused: the server offers only TLS 1.1 or older." : /CERTIFICATE_REQUIRED|HANDSHAKE_FAILURE_ON_CLIENT_CERT/i.test(code2) ? "TLS handshake refused: the server requires a client certificate." : /UNRECOGNIZED_NAME|ALERT_INTERNAL_ERROR/i.test(code2) ? "TLS handshake refused: most likely the server has no certificate for the name the recorder asks for (localhost)." : `TLS handshake failed (${code2}).`;
+    probePort = async (port, deadline) => {
+      if (!await waitReady(port, deadline)) return { protocol: "no-answer", tls: null, note: "Nothing answered on this port before the timeout." };
+      let hs = await handshake2(port, BROWSER_GROUPS);
+      if (!hs.ok && !hs.gotData && NOT_TLS.test(hs.code)) {
+        await sleep2(1500);
+        hs = await handshake2(port, BROWSER_GROUPS);
+      }
+      if (!hs.ok) {
+        if (NOT_TLS.test(hs.code) || hs.code === "TIMEOUT") {
+          const http = await httpAnswer(port);
+          if (http === "http") return { protocol: "plain-http", tls: null, note: "No TLS on this port (plain HTTP)." };
+          if (http === "other" || hs.gotData) return { protocol: "not-tls", tls: null, note: "No TLS on this port (it answered, but not with TLS or HTTP)." };
+          return { protocol: "no-answer", tls: null, note: "The port accepted a connection but sent nothing back." };
+        }
+        return { protocol: "tls-failed", tls: null, note: tlsFailure(hs.code) };
+      }
+      let group;
+      if (hs.keyName) group = GROUP_NAMES[hs.keyName] ?? hs.keyName;
+      else if (hs.keyType === "DH" && hs.keySize) group = `DH-${hs.keySize}`;
+      else {
+        const only = await handshake2(port, "X25519MLKEM768");
+        group = only.ok ? "X25519MLKEM768" : "unknown";
+      }
+      return { protocol: "tls", tls: { version: hs.version, group, cipher: hs.cipher, postQuantum: isPostQuantumGroup(group) }, note: null };
+    };
+  }
+});
+
+// src/recorder/summary.ts
+var summary_exports = {};
+__export(summary_exports, {
+  COMMENT_MARKER: () => COMMENT_MARKER,
+  RUNTIME_NEED: () => RUNTIME_NEED,
+  compare: () => compare,
+  compareSentences: () => compareSentences,
+  markdown: () => markdown,
+  parseRuntimeVersion: () => parseRuntimeVersion,
+  portSentence: () => portSentence,
+  portState: () => portState,
+  runtimeSentence: () => runtimeSentence,
+  runtimeSupportsMlkem: () => runtimeSupportsMlkem,
+  summarize: () => summarize
+});
+function runtimeSupportsMlkem(runtime, version) {
+  if (runtime === "node") {
+    const m2 = version.match(/^v?(\d+)\.(\d+)/);
+    return m2 ? nodeSupportsPq(nodeVersionCode(Number(m2[1]), Number(m2[2]))) : null;
+  }
+  if (runtime === "go") {
+    const m2 = version.match(/go(\d+)\.(\d+)/);
+    return m2 ? Number(m2[1]) > 1 || Number(m2[2]) >= 24 : null;
+  }
+  const m = version.match(/^OpenSSL (\d+)\.(\d+)/);
+  return m ? Number(m[1]) > 3 || Number(m[1]) === 3 && Number(m[2]) >= 5 : null;
+}
+function parseRuntimeVersion(runtime, stdout) {
+  const line = stdout.trim().split("\n")[0]?.trim() ?? "";
+  const m = runtime === "node" ? line.match(/^v\d+\.\d+\.\d+\S*$/) : runtime === "go" ? line.match(/\bgo\d+\.\d+(?:\.\d+)?\S*/) : line.match(/^OpenSSL \d+\.\d+\.\d+\S*/);
+  return m ? m[0] : null;
+}
+function portState(p) {
+  if (!p) return "not running";
+  if (p.protocol === "tls" && p.tls) return p.tls.postQuantum ? p.tls.group : `${p.tls.group} only`;
+  if (p.protocol === "plain-http" || p.protocol === "not-tls") return "no TLS";
+  if (p.protocol === "tls-failed") return "handshake refused";
+  return "no answer";
+}
+function portSentence(p) {
+  if (p.protocol === "tls" && p.tls) {
+    const g = p.tls.group;
+    return p.tls.postQuantum ? `${where(p)} negotiates ${g} (post-quantum).` : `${where(p)} negotiates ${g} only (not post-quantum).`;
+  }
+  if (p.protocol === "plain-http") return `${where(p)}: no TLS on this port (plain HTTP).`;
+  if (p.protocol === "not-tls") return `${where(p)}: no TLS on this port.`;
+  return `${where(p)}: ${p.note ?? "no answer."}`;
+}
+function runtimeSentence(r) {
+  if (r.supportsMlkem !== false) return null;
+  const named = r.runtime === "openssl" ? r.version : r.runtime === "go" ? `Go ${r.version.replace(/^go/, "")}` : `Node ${r.version}`;
+  return `${named} in ${r.service} is too old for ML-KEM; ${RUNTIME_NEED[r.runtime]}.`;
+}
+function summarize(r) {
+  if (r.status !== "recorded") return [r.note ?? (r.status === "skipped" ? "Recorder skipped." : "Recorder failed.")];
+  const lines7 = [];
+  if (!r.probe.canOfferMlkem) lines7.push(`This runner's Node ${r.probe.version} cannot offer X25519MLKEM768, so no port can show post-quantum here. Run the recorder on Node 24.5+ or 22.20+.`);
+  if (!r.ports.length && !r.note) lines7.push("The services started, but none publishes a TCP port to the runner, so nothing was handshaked.");
+  for (const p of r.ports) lines7.push(portSentence(p));
+  const withNode = new Set(r.runtimes.filter((x) => x.runtime === "node").map((x) => x.service));
+  for (const x of r.runtimes) {
+    if (x.runtime === "openssl" && withNode.has(x.service)) continue;
+    const s = runtimeSentence(x);
+    if (s) lines7.push(s);
+  }
+  if (r.note) lines7.push(r.note);
+  return lines7;
+}
+function compare(before, after) {
+  const key2 = (p) => where(p);
+  const b = new Map(before.ports.map((p) => [key2(p), p]));
+  const a = new Map(after.ports.map((p) => [key2(p), p]));
+  const keys = [.../* @__PURE__ */ new Set([...a.keys(), ...b.keys()])];
+  return keys.map((k) => {
+    const x = portState(b.get(k));
+    const y = portState(a.get(k));
+    return { port: k, before: x, after: y, changed: x !== y };
+  });
+}
+function compareSentences(before, after) {
+  return compare(before, after).filter((c) => c.changed).map((c) => `${c.port}. Before: ${c.before}. After: ${c.after}.`);
+}
+function markdown(after, before, artifact) {
+  const out = [COMMENT_MARKER, "### Keytate Fix: TLS measured in CI", ""];
+  out.push(...after.summary.map((s) => `- ${s}`), "");
+  if (before && after.status === "recorded" && before.status === "recorded") {
+    const rows = compare(before, after);
+    const changed = rows.filter((r) => r.changed);
+    out.push(changed.length ? "**Changed by this pull request**" : "No port changed against the base branch.", "");
+    if (changed.length) out.push(...changed.map((c) => `- \`${c.port}\`. Before: ${c.before}. After: ${c.after}.`), "");
+    out.push("| Port | Before (base) | After (this PR) |", "| --- | --- | --- |", ...rows.map((r) => `| \`${cell(r.port)}\` | ${cell(r.before)} | ${cell(r.after)} |`), "");
+  } else if (before) {
+    out.push(`Base branch: ${before.summary[0] ?? before.status}`, "");
+  }
+  if (after.ports.some((p) => p.tls)) {
+    out.push("| Port | TLS | Key exchange | Cipher | Post-quantum |", "| --- | --- | --- | --- | --- |");
+    for (const p of after.ports) out.push(p.tls ? `| \`${where(p)}\` | ${p.tls.version} | ${p.tls.group} | ${p.tls.cipher} | ${p.tls.postQuantum ? "yes" : "no"} |` : `| \`${where(p)}\` | none | | | no |`);
+    out.push("");
+  }
+  out.push(
+    `Measured on this runner: each port was handshaked on localhost, offering X25519MLKEM768 first as current browsers do.${artifact ? ` The full results are in the \`${artifact}\` artifact.` : ""} Nothing was sent anywhere else.`,
+    ""
+  );
+  return out.join("\n");
+}
+var COMMENT_MARKER, RUNTIME_NEED, where, cell;
+var init_summary = __esm({
+  "src/recorder/summary.ts"() {
+    "use strict";
+    init_pq();
+    COMMENT_MARKER = "<!-- keytate-fix-recorder -->";
+    RUNTIME_NEED = {
+      node: "Node 24.5+ (or 22.20+) is needed",
+      go: "Go 1.24+ is needed",
+      openssl: "OpenSSL 3.5+ is needed"
+    };
+    where = (p) => `${p.service}:${p.containerPort}`;
+    cell = (s) => s.replace(/\|/g, "\\|");
+  }
+});
+
+// src/recorder/record.ts
+var record_exports = {};
+__export(record_exports, {
+  NAME_PREFIX: () => NAME_PREFIX,
+  record: () => record
+});
+async function runtimesIn(exec, cwd, container, service) {
+  const out = [];
+  for (const [runtime, cmd] of RUNTIME_COMMANDS) {
+    const r = await exec(["exec", container, ...cmd], { cwd, timeoutMs: 15e3 }).catch(() => null);
+    if (!r || r.code !== 0) continue;
+    const version = parseRuntimeVersion(runtime, r.stdout);
+    if (version) out.push({ service, runtime, version, supportsMlkem: runtimeSupportsMlkem(runtime, version) });
+  }
+  return out;
+}
+async function record(root, o) {
+  const exec = o.exec ?? dockerExec;
+  const prober = o.prober ?? probePort;
+  const now2 = o.now ?? (() => /* @__PURE__ */ new Date());
+  const name2 = `${NAME_PREFIX}${o.id.toLowerCase().replace(/[^a-z0-9-]/g, "-")}`;
+  const d = detect(root);
+  const ports = [];
+  const runtimes = [];
+  let status = "recorded";
+  let note = null;
+  const finish = () => {
+    const probe = o.probe ?? probeInfo();
+    const base = { status, note, ports, runtimes, probe };
+    return {
+      schemaVersion: RECORDER_SCHEMA_VERSION,
+      tool: { name: "keytate-fix", version: o.cliVersion, command: "record" },
+      recordedAt: now2().toISOString(),
+      repo: o.repo,
+      commit: o.commit,
+      role: o.role,
+      source: { kind: d.kind, file: d.file },
+      ...base,
+      summary: summarize(base)
+    };
+  };
+  if (d.kind === "none") {
+    status = "skipped";
+    note = d.note;
+    return finish();
+  }
+  const ver = await exec(["version", "--format", "{{.Server.Version}}"], { cwd: root, timeoutMs: 3e4 }).catch(() => null);
+  if (!ver || ver.code !== 0) {
+    status = "skipped";
+    note = "Recorder skipped: Docker is not available on this runner (GitHub's ubuntu-latest runners have it).";
+    return finish();
+  }
+  const probeAll = async (targets) => {
+    const deadline = Date.now() + o.startTimeoutMs;
+    for (const t of targets) {
+      const r = await prober(t.host, deadline);
+      ports.push({ service: t.service, containerPort: t.container, hostPort: t.host, ...r });
+    }
+  };
+  const explainStopped = (stopped) => {
+    const lost = [];
+    for (const s of stopped) {
+      const own2 = ports.filter((p) => p.service === s.service);
+      for (const p of own2) if (p.protocol === "no-answer") p.note = `Nothing answered on this port: the container ${howStopped(s)}.`;
+      if (!own2.length) lost.push(`${s.service} ${howStopped(s)}, so any port it publishes was not handshaked.`);
+    }
+    if (stopped.length) note = [...lost, "Run it on your machine to see why a container stopped; the recorder does not print its log, which can carry secrets."].join(" ");
+  };
+  if (d.kind === "compose") {
+    const base = ["compose", "-f", d.file, "-p", name2];
+    try {
+      const up = await exec([...base, "up", "-d", "--build"], { cwd: root, timeoutMs: o.buildTimeoutMs });
+      if (up.code !== 0 || up.timedOut) {
+        status = "failed";
+        const missing = up.timedOut ? [] : missingVariables(up.stderr);
+        note = missing.length ? `Recorder failed: ${d.file} requires ${missing.join(", ")}, which ${missing.length > 1 ? "are" : "is"} not set. Set it as an environment variable of the workflow job; a test value is enough. Compose names one missing variable at a time, so there can be more.` : failedNote("docker compose up", up, o.buildTimeoutMs);
+        return finish();
+      }
+      const ps = await exec([...base, "ps", "--format", "json"], { cwd: root, timeoutMs: 3e4 });
+      const containers = ps.code === 0 ? parseComposePs(ps.stdout) : [];
+      containers.sort((a, b) => a.service.localeCompare(b.service));
+      await probeAll(containers.flatMap((c) => c.ports.sort((a, b) => a.container - b.container).map((p) => ({ service: c.service, ...p }))));
+      const after = await exec([...base, "ps", "-a", "--format", "json"], { cwd: root, timeoutMs: 3e4 });
+      if (after.code === 0) explainStopped(parseComposeStopped(after.stdout));
+      for (const c of containers) runtimes.push(...await runtimesIn(exec, root, c.name, c.service));
+      return finish();
+    } finally {
+      await exec([...base, "down", "-v", "--remove-orphans", "-t", "10"], { cwd: root, timeoutMs: 12e4 }).catch(() => null);
+    }
+  }
+  try {
+    const build = await exec(["build", "-t", name2, "-f", d.file, "."], { cwd: root, timeoutMs: o.buildTimeoutMs });
+    if (build.code !== 0 || build.timedOut) {
+      status = "failed";
+      note = failedNote("docker build", build, o.buildTimeoutMs);
+      return finish();
+    }
+    const run5 = await exec(["run", "-d", "--name", name2, ...d.ports.flatMap((p) => ["-p", `127.0.0.1::${p}/tcp`]), name2], { cwd: root, timeoutMs: 12e4 });
+    if (run5.code !== 0 || run5.timedOut) {
+      status = "failed";
+      note = failedNote("docker run", run5, 12e4);
+      return finish();
+    }
+    const targets = [];
+    for (const p of d.ports) {
+      const r = await exec(["port", name2, `${p}/tcp`], { cwd: root, timeoutMs: 3e4 });
+      const host = r.code === 0 ? parseDockerPort(r.stdout) : null;
+      if (host) targets.push({ service: "app", container: p, host });
+    }
+    await probeAll(targets);
+    const state = await exec(["inspect", "-f", "{{.State.Status}} {{.State.ExitCode}}", name2], { cwd: root, timeoutMs: 3e4 });
+    const stopped = state.code === 0 ? parseInspectStopped(state.stdout, "app") : null;
+    if (stopped) explainStopped([stopped]);
+    runtimes.push(...await runtimesIn(exec, root, name2, "app"));
+    return finish();
+  } finally {
+    await exec(["rm", "-f", "-v", name2], { cwd: root, timeoutMs: 6e4 }).catch(() => null);
+    await exec(["rmi", "-f", name2], { cwd: root, timeoutMs: 6e4 }).catch(() => null);
+  }
+}
+var NAME_PREFIX, RUNTIME_COMMANDS, failedNote, howStopped;
+var init_record = __esm({
+  "src/recorder/record.ts"() {
+    "use strict";
+    init_detect();
+    init_docker();
+    init_probe();
+    init_summary();
+    init_types3();
+    NAME_PREFIX = "keytate-rec-";
+    RUNTIME_COMMANDS = [
+      ["node", ["node", "-v"]],
+      ["go", ["go", "version"]],
+      ["openssl", ["openssl", "version"]]
+    ];
+    failedNote = (what, r, timeoutMs) => r.timedOut ? `Recorder stopped: ${what} took longer than ${Math.round(timeoutMs / 1e3)} seconds.` : `Recorder failed: ${what} exited with code ${r.code ?? "unknown"}. Run it on your machine to see why; the recorder does not print build or start-up logs, which can carry secrets.`;
+    howStopped = (s) => `${s.looping ? "keeps stopping and restarting" : "stopped"}${s.exitCode == null ? "" : ` with exit code ${s.exitCode}`}`;
+  }
+});
+
+// src/recorder/comment.ts
+var comment_exports = {};
+__export(comment_exports, {
+  pullRequestNumber: () => pullRequestNumber,
+  upsertComment: () => upsertComment
+});
+import { readFileSync as readFileSync5 } from "node:fs";
+function pullRequestNumber(env) {
+  if (env.GITHUB_EVENT_NAME !== "pull_request" || !env.GITHUB_EVENT_PATH) return null;
+  try {
+    const n = JSON.parse(readFileSync5(env.GITHUB_EVENT_PATH, "utf8")).pull_request?.number;
+    return typeof n === "number" ? n : null;
+  } catch {
+    return null;
+  }
+}
+async function upsertComment(gh, repo, pr, body) {
+  const comments = await gh.paginate(`/repos/${repo}/issues/${pr}/comments`);
+  const mine = comments.find((c) => c.body?.includes(COMMENT_MARKER));
+  if (mine) {
+    await gh.patch(`/repos/${repo}/issues/comments/${mine.id}`, { body });
+    return "updated";
+  }
+  await gh.post(`/repos/${repo}/issues/${pr}/comments`, { body });
+  return "created";
+}
+var init_comment = __esm({
+  "src/recorder/comment.ts"() {
+    "use strict";
+    init_summary();
+  }
+});
+
+// src/recorder/upload.ts
+var upload_exports = {};
+__export(upload_exports, {
+  UPLOAD_AUDIENCE: () => UPLOAD_AUDIENCE,
+  requestOidcToken: () => requestOidcToken,
+  uploadRecording: () => uploadRecording
+});
+async function requestOidcToken(env, fetchImpl) {
+  const url = env.ACTIONS_ID_TOKEN_REQUEST_URL;
+  const bearer = env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+  if (!url || !bearer) return null;
+  const u = new URL(url);
+  u.searchParams.set("audience", UPLOAD_AUDIENCE);
+  const res = await fetchImpl(u, { headers: { authorization: `Bearer ${bearer}` }, signal: AbortSignal.timeout(1e4) });
+  if (!res.ok) return null;
+  const body = await res.json();
+  return typeof body.value === "string" ? body.value : null;
+}
+async function uploadRecording(target, result, env, fetchImpl = fetch) {
+  let endpoint;
+  try {
+    endpoint = new URL("/api/v1/recordings", target);
+  } catch {
+    return { ok: false, message: "--upload needs the Keytate app's address, such as https://fix.keytate.com" };
+  }
+  if (endpoint.protocol !== "https:" && endpoint.hostname !== "localhost" && endpoint.hostname !== "127.0.0.1") {
+    return { ok: false, message: "--upload needs an https address" };
+  }
+  let token;
+  try {
+    token = await requestOidcToken(env, fetchImpl);
+  } catch {
+    token = null;
+  }
+  if (!token) return { ok: false, message: "no GitHub Actions OIDC token: give the job `permissions: id-token: write`" };
+  try {
+    const res = await fetchImpl(endpoint, {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify(result),
+      signal: AbortSignal.timeout(15e3)
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.status === 201) return { ok: true, url: typeof body.url === "string" ? body.url : null };
+    const why = typeof body.error === "string" ? body.error.slice(0, 200) : `status ${res.status}`;
+    return { ok: false, message: `the Keytate app refused it (${why})` };
+  } catch {
+    return { ok: false, message: "the Keytate app did not answer" };
+  }
+}
+var UPLOAD_AUDIENCE;
+var init_upload = __esm({
+  "src/recorder/upload.ts"() {
+    "use strict";
+    UPLOAD_AUDIENCE = "keytate";
   }
 });
 
@@ -21853,9 +24911,10 @@ init_cbom();
 init_plan();
 init_text();
 init_grade();
+init_rule_gate();
 import { execFileSync } from "node:child_process";
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname as dirname3, join as join4, resolve as resolve2 } from "node:path";
+import { appendFileSync, mkdirSync as mkdirSync3, readFileSync as readFileSync6, writeFileSync as writeFileSync4 } from "node:fs";
+import { dirname as dirname4, join as join7, resolve as resolve3 } from "node:path";
 
 // src/engine/pdf.ts
 var FONT_RES = { regular: "F1", bold: "F2", mono: "F3" };
@@ -22080,15 +25139,15 @@ function wrap(text, font, size, max) {
   const lines7 = [];
   for (const para of text.split("\n")) {
     let line = "";
-    for (const word of para.split(/ +/)) {
-      const cand = line ? `${line} ${word}` : word;
+    for (const word2 of para.split(/ +/)) {
+      const cand = line ? `${line} ${word2}` : word2;
       if (textWidth(cand, font, size) <= max) {
         line = cand;
         continue;
       }
       if (line) lines7.push(line);
       line = "";
-      let rest = word;
+      let rest = word2;
       while (textWidth(rest, font, size) > max) {
         let cut = rest.length;
         while (cut > 1 && textWidth(rest.slice(0, cut), font, size) > max) cut--;
@@ -22210,16 +25269,16 @@ var REPORT_INFO = {
   }
 };
 function family(c) {
-  const name = c.name ?? "";
+  const name2 = c.name ?? "";
   const cp = c.cryptoProperties ?? {};
   const prim = cp.algorithmProperties?.primitive;
   if (cp.assetType === "related-crypto-material") return "cert";
   if (cp.assetType === "protocol") {
-    if (/^TLS key exchange/i.test(name)) return "tls-groups";
-    if (/^TLS cipher suite/i.test(name)) return "tls-suites";
+    if (/^TLS key exchange/i.test(name2)) return "tls-groups";
+    if (/^TLS cipher suite/i.test(name2)) return "tls-suites";
     return "tls-version";
   }
-  if (/^JWT/.test(name)) return prim === "signature" ? "jwt-asym" : "jwt-hmac";
+  if (/^JWT/.test(name2)) return prim === "signature" ? "jwt-asym" : "jwt-hmac";
   switch (prim) {
     case "key-agree":
       return "kex";
@@ -22253,9 +25312,9 @@ function keySize(c, fam) {
   if (/3DES/.test(c.name ?? "")) return `${p}-bit (112-bit effective)`;
   return `${p}-bit`;
 }
-var kemParam = (name) => /ML-?KEM-?(512|768|1024)/i.exec(name ?? "")?.[1];
-function hybridClassical(name) {
-  const n = name ?? "";
+var kemParam = (name2) => /ML-?KEM-?(512|768|1024)/i.exec(name2 ?? "")?.[1];
+function hybridClassical(name2) {
+  const n = name2 ?? "";
   if (/^SecP256r1/i.test(n)) return "P-256";
   if (/^SecP384r1/i.test(n)) return "P-384";
   if (/^X448/i.test(n)) return "X448";
@@ -22360,11 +25419,11 @@ function statusOf(o, scope, ref, actions) {
   if (scope === "advisory") return { status: "not actioned", reference: "Advisory: informational, never a PR or issue" };
   if (scope === "non-production") return { status: "not actioned", reference: "Non-production code" };
   if (!ref) return { status: "not actioned", reference: "" };
-  const open2 = actions.filter((a) => a.state === "open");
-  const pr = open2.find((a) => a.kind === "pr" && sameCategory(a.category, ref.category) && a.fingerprints?.includes(ref.fingerprint));
+  const open3 = actions.filter((a) => a.state === "open");
+  const pr = open3.find((a) => a.kind === "pr" && sameCategory(a.category, ref.category) && a.fingerprints?.includes(ref.fingerprint));
   if (pr) return { status: "PR open", reference: `#${pr.number}`, pr };
-  const issue2 = open2.find((a) => a.kind === "issue" && sameCategory(a.category, ref.category) && a.fingerprints?.includes(ref.fingerprint)) ?? // Issues whose fingerprints are not known (hosted rows, or a marker that collapsed a very large set) match by category.
-  open2.find((a) => a.kind === "issue" && a.category === ref.category && (!a.fingerprints || a.fingerprints.some((f) => f.startsWith("set"))));
+  const issue2 = open3.find((a) => a.kind === "issue" && sameCategory(a.category, ref.category) && a.fingerprints?.includes(ref.fingerprint)) ?? // Issues whose fingerprints are not known (hosted rows, or a marker that collapsed a very large set) match by category.
+  open3.find((a) => a.kind === "issue" && a.category === ref.category && (!a.fingerprints || a.fingerprints.some((f) => f.startsWith("set"))));
   if (issue2) return { status: "issue open", reference: `#${issue2.number}` };
   return { status: "not actioned", reference: "No PR or issue (fixes off for this repo, or not yet run)" };
 }
@@ -22402,12 +25461,12 @@ function buildReport(kind, input) {
   if (input.baseline) {
     const baseRefs = new Map((input.baseline.findings ?? []).map((f) => [`${f.file}\0${f.line}\0${f.ruleId}`, f]));
     const hybridFiles = new Set(current.filter((o) => hybridNote(o.c)).map((o) => o.location));
-    const now = /* @__PURE__ */ new Map();
-    for (const o of current) now.set(occKey(o), (now.get(occKey(o)) ?? 0) + 1);
+    const now2 = /* @__PURE__ */ new Map();
+    for (const o of current) now2.set(occKey(o), (now2.get(occKey(o)) ?? 0) + 1);
     for (const o of occurrences(input.baseline.cbom)) {
-      const left = now.get(occKey(o)) ?? 0;
+      const left = now2.get(occKey(o)) ?? 0;
       if (left > 0) {
-        now.set(occKey(o), left - 1);
+        now2.set(occKey(o), left - 1);
         continue;
       }
       if (scopeOf3(o.c) !== "production") continue;
@@ -22633,7 +25692,1019 @@ function reportPdf(r) {
 init_scan();
 init_scope();
 init_types();
-init_rubric();
+
+// src/readiness/command.ts
+import { existsSync as existsSync3, mkdirSync as mkdirSync2, readFileSync as readFileSync3, writeFileSync as writeFileSync3 } from "node:fs";
+import { dirname as dirname2, isAbsolute, relative as relative2, resolve } from "node:path";
+
+// src/readiness/probe.ts
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
+import tls from "node:tls";
+
+// src/readiness/wire.ts
+import { randomBytes } from "node:crypto";
+import net from "node:net";
+var GROUPS = {
+  MLKEM512: 512,
+  MLKEM768: 513,
+  MLKEM1024: 514,
+  SecP256r1MLKEM768: 4587,
+  X25519MLKEM768: 4588,
+  SecP384r1MLKEM1024: 4589,
+  X25519Kyber768Draft00: 25497,
+  X25519: 29,
+  "P-256": 23,
+  "P-384": 24,
+  "P-521": 25,
+  X448: 30,
+  ffdhe2048: 256,
+  ffdhe3072: 257
+};
+var CIPHERS = { TLS_AES_128_GCM_SHA256: 4865, TLS_AES_256_GCM_SHA384: 4866, TLS_CHACHA20_POLY1305_SHA256: 4867 };
+var CIPHERS_12 = [49195, 49199, 49196, 49200, 52393, 52392, 158, 159, 49161, 49171, 49162, 49172, 49187, 49191, 49188, 49192, 51, 57, 103, 107, 156, 157, 47, 53, 60, 61, 10];
+var SIGNATURES = [2308, 2309, 2310, 1027, 1283, 1539, 2055, 2056, 2052, 2053, 2054, 2057, 2058, 2059, 1025, 1281, 1537, 515, 513];
+var CLASSICAL = ["X25519", "P-256", "P-384", "P-521", "X448", "ffdhe2048", "ffdhe3072"];
+var u8 = (n) => Buffer.from([n]);
+var u16 = (n) => Buffer.from([n >> 8, n & 255]);
+var vec8 = (b) => Buffer.concat([u8(b.length), b]);
+var vec16 = (b) => Buffer.concat([u16(b.length), b]);
+var ext = (type, body) => Buffer.concat([u16(type), vec16(body)]);
+function clientHello(o) {
+  const is13 = o.version === "1.3";
+  const extensions = [
+    ...o.servername ? [ext(0, vec16(Buffer.concat([u8(0), vec16(Buffer.from(o.servername, "ascii"))])))] : [],
+    ext(10, vec16(Buffer.concat(o.groups.map((g) => u16(GROUPS[g]))))),
+    ext(13, vec16(Buffer.concat(SIGNATURES.map(u16)))),
+    ...is13 ? [ext(43, vec8(u16(772))), ext(51, vec16(Buffer.alloc(0))), ext(45, vec8(u8(1)))] : [ext(11, vec8(u8(0))), ext(23, Buffer.alloc(0)), ext(65281, u8(0))]
+  ];
+  const suites = is13 ? (o.ciphers ?? Object.keys(CIPHERS)).map((c) => CIPHERS[c]) : CIPHERS_12;
+  const body = Buffer.concat([u16(771), randomBytes(32), vec8(is13 ? randomBytes(32) : Buffer.alloc(0)), vec16(Buffer.concat(suites.map(u16))), vec8(u8(0)), vec16(Buffer.concat(extensions))]);
+  const handshake3 = Buffer.concat([u8(1), u8(body.length >> 16), u16(body.length & 65535), body]);
+  return Buffer.concat([u8(22), u16(769), vec16(handshake3)]);
+}
+var RETRY = Buffer.from("cf21ad74e59a6111be1d8c021e65b891c2a211167abb8c5e079e09e2c8a8339c", "hex");
+var name = (table2, n) => Object.keys(table2).find((k) => table2[k] === n) ?? `0x${n.toString(16).padStart(4, "0")}`;
+function readReply(record2) {
+  try {
+    const type = record2.readUInt8(0);
+    const body = record2.subarray(5);
+    if (type === 21) return { kind: "alert", code: body.readUInt8(1) };
+    if (type !== 22 || body.readUInt8(0) !== 2) return { kind: "other", why: "not a TLS reply" };
+    let o = 4;
+    let version = body.readUInt16BE(o);
+    const random = body.subarray(o + 2, o + 34);
+    o += 34;
+    o += 1 + body.readUInt8(o);
+    const cipher = body.readUInt16BE(o);
+    o += 3;
+    let group = null;
+    if (o + 2 <= body.length) {
+      const end = Math.min(body.length, o + 2 + body.readUInt16BE(o));
+      o += 2;
+      while (o + 4 <= end) {
+        const t = body.readUInt16BE(o);
+        const len = body.readUInt16BE(o + 2);
+        if (t === 43 && len === 2) version = body.readUInt16BE(o + 4);
+        if (t === 51 && len >= 2) group = body.readUInt16BE(o + 4);
+        o += 4 + len;
+      }
+    }
+    return { kind: "hello", version: version === 772 ? "1.3" : version === 771 ? "1.2" : "older", cipher: name(CIPHERS, cipher), group: group === null ? null : name(GROUPS, group), retry: random.equals(RETRY) };
+  } catch {
+    return { kind: "other", why: "a reply that could not be read" };
+  }
+}
+function open(address, port, protocol, ms) {
+  return new Promise((resolve4, reject) => {
+    const s = net.connect({ host: address, port });
+    const fail2 = (why, connected2, plaintext = false) => {
+      clearTimeout(timer);
+      s.destroy();
+      reject(Object.assign(new Error(why), { connected: connected2, plaintext }));
+    };
+    let connected = false;
+    const timer = setTimeout(() => fail2(connected ? "the server did not agree to start TLS in time" : "no answer", connected), ms);
+    const onError = (e) => fail2(e.code === "ECONNREFUSED" ? "nothing is listening on the port" : "the connection failed", connected);
+    const onClose = () => fail2("the server closed the connection", connected);
+    s.once("error", onError);
+    s.once("close", onClose);
+    const ready2 = () => {
+      clearTimeout(timer);
+      s.off("error", onError);
+      s.off("close", onClose);
+      s.removeAllListeners("data");
+      s.pause();
+      resolve4(s);
+    };
+    s.once("connect", () => {
+      connected = true;
+      if (protocol === "tls" || protocol === "ssh") return ready2();
+      startTls(s, protocol, ready2, (why) => fail2(why, true, why === NO_TLS));
+    });
+  });
+}
+var LDAP_START = Buffer.concat([Buffer.from("301d02010177188016", "hex"), Buffer.from("1.3.6.1.4.1.1466.20037", "ascii")]);
+var PG_START = Buffer.from("0000000804d2162f", "hex");
+var NO_TLS = "the port offers no TLS, so traffic to it is not encrypted";
+function startTls(s, protocol, ready2, fail2) {
+  if (protocol === "ldap" || protocol === "postgres") {
+    s.write(protocol === "ldap" ? LDAP_START : PG_START);
+    s.once("data", (d) => {
+      if (protocol === "postgres") return d[0] === 83 ? ready2() : fail2(NO_TLS);
+      const at2 = d.indexOf(120);
+      return at2 > 0 && d.indexOf(Buffer.from([10, 1, 0]), at2) > 0 ? ready2() : fail2(NO_TLS);
+    });
+    return;
+  }
+  const steps = {
+    smtp: [{ until: /^220 .*\r?\n/m, send: "EHLO readiness.invalid\r\n" }, { until: /^250 .*\r?\n/m, send: "STARTTLS\r\n" }, { until: /^220[ -].*\r?\n/m }],
+    imap: [{ until: /^\* (OK|PREAUTH).*\r?\n/im, send: "a1 STARTTLS\r\n" }, { until: /^a1 OK.*\r?\n/im }],
+    pop3: [{ until: /^\+OK.*\r?\n/im, send: "STLS\r\n" }, { until: /^\+OK.*\r?\n/im }]
+  };
+  const todo = steps[protocol];
+  let i = 0;
+  let text = "";
+  s.on("data", (d) => {
+    text += d.toString("latin1");
+    if (text.length > 65536) return fail2("the server sent too much text");
+    if (/^(5\d\d|4\d\d) .*\r?\n/m.test(text) || /^a1 (NO|BAD)/im.test(text) || /^-ERR/m.test(text)) return fail2(NO_TLS);
+    if (!todo[i].until.test(text)) return;
+    const { send } = todo[i++];
+    text = "";
+    if (i === todo.length) return ready2();
+    s.write(send);
+  });
+}
+async function exchange(address, port, protocol, hello, ms) {
+  const s = await open(address, port, protocol, ms);
+  return new Promise((resolve4) => {
+    let buf = Buffer.alloc(0);
+    const end = (r) => {
+      clearTimeout(timer);
+      s.removeAllListeners();
+      s.on("error", () => {
+      });
+      s.destroy();
+      resolve4(r);
+    };
+    const timer = setTimeout(() => end({ reply: null, why: "timeout" }), ms);
+    s.on("data", (d) => {
+      buf = Buffer.concat([buf, d]);
+      if (buf.length < 5) return;
+      if (buf[0] !== 21 && buf[0] !== 22) return end({ reply: null, why: buf.subarray(0, 5).toString("latin1") === "HTTP/" ? NO_TLS : "not TLS" });
+      const need = 5 + buf.readUInt16BE(3);
+      if (buf.length >= need) end({ reply: buf.subarray(0, need), why: "" });
+      else if (buf.length > 65536) end({ reply: null, why: "not TLS" });
+    });
+    s.on("error", () => end({ reply: null, why: "closed" }));
+    s.on("close", () => end({ reply: null, why: "closed" }));
+    s.resume();
+    s.write(clientHello(hello));
+  });
+}
+async function sshOffer(address, port, ms) {
+  const s = await open(address, port, "ssh", ms);
+  return new Promise((resolve4, reject) => {
+    let buf = Buffer.alloc(0);
+    let software = "";
+    const end = (fn) => {
+      clearTimeout(timer);
+      s.removeAllListeners();
+      s.on("error", () => {
+      });
+      s.destroy();
+      fn();
+    };
+    const no = (why) => end(() => reject(Object.assign(new Error(why), { connected: true })));
+    const timer = setTimeout(() => no("no SSH answer in time"), ms);
+    s.on("data", (d) => {
+      buf = Buffer.concat([buf, d]);
+      if (buf.length > 65536) return no("not an SSH server");
+      if (!software) {
+        for (let nl = buf.indexOf(10); nl >= 0; nl = buf.indexOf(10)) {
+          const line = buf.subarray(0, nl).toString("latin1").trim();
+          buf = buf.subarray(nl + 1);
+          if (line.startsWith("SSH-")) {
+            software = line;
+            s.write("SSH-2.0-KeytateReadiness\r\n");
+            break;
+          }
+        }
+        if (!software) return;
+      }
+      if (buf.length < 5) return;
+      const len = buf.readUInt32BE(0);
+      if (len > 35e3) return no("not an SSH server");
+      if (buf.length < 4 + len) return;
+      const raw = buf.subarray(0, 4 + len);
+      const lists = readKexInit(raw);
+      if (!lists) return no("the SSH server sent no algorithm list");
+      end(() => resolve4({ software, ...lists, raw }));
+    });
+    s.on("error", () => no("the connection failed"));
+    s.on("close", () => no("the server closed the connection"));
+    s.resume();
+  });
+}
+function readKexInit(packet) {
+  try {
+    if (packet.readUInt8(5) !== 20) return null;
+    let o = 6 + 16;
+    const next = () => {
+      const n = packet.readUInt32BE(o);
+      const v = packet.subarray(o + 4, o + 4 + n).toString("latin1");
+      o += 4 + n;
+      return v ? v.split(",") : [];
+    };
+    return { keyExchange: next(), hostKeys: next(), ciphers: next() };
+  } catch {
+    return null;
+  }
+}
+var OIDS = {
+  "1.2.840.113549.1.1.1": "RSA",
+  "1.2.840.113549.1.1.5": "RSA with SHA-1",
+  "1.2.840.113549.1.1.10": "RSA-PSS",
+  "1.2.840.113549.1.1.11": "RSA with SHA-256",
+  "1.2.840.113549.1.1.12": "RSA with SHA-384",
+  "1.2.840.113549.1.1.13": "RSA with SHA-512",
+  "1.2.840.10045.2.1": "Elliptic curve",
+  "1.2.840.10045.4.3.2": "ECDSA with SHA-256",
+  "1.2.840.10045.4.3.3": "ECDSA with SHA-384",
+  "1.2.840.10045.4.3.4": "ECDSA with SHA-512",
+  "1.3.101.112": "Ed25519",
+  "1.3.101.113": "Ed448",
+  "2.16.840.1.101.3.4.3.17": "ML-DSA-44",
+  "2.16.840.1.101.3.4.3.18": "ML-DSA-65",
+  "2.16.840.1.101.3.4.3.19": "ML-DSA-87"
+};
+function der(b, at2) {
+  let n = b.readUInt8(at2 + 1);
+  let o = at2 + 2;
+  if (n & 128) {
+    const k = n & 127;
+    n = b.readUIntBE(o, k);
+    o += k;
+  }
+  return { tag: b[at2], body: b.subarray(o, o + n), end: o + n };
+}
+var children = (b) => {
+  const out = [];
+  for (let o = 0; o < b.length; o = out[out.length - 1].end) out.push(der(b, o));
+  return out;
+};
+function oid(b) {
+  const parts = [Math.floor(b[0] / 40), b[0] % 40];
+  if (b[0] >= 80) parts.splice(0, 2, 2, b[0] - 80);
+  let v = 0;
+  for (const x of b.subarray(1)) {
+    v = v * 128 + (x & 127);
+    if (!(x & 128)) {
+      parts.push(v);
+      v = 0;
+    }
+  }
+  return parts.join(".");
+}
+var algorithm = (d) => {
+  const id = oid(children(d.body)[0].body);
+  return OIDS[id] ?? id;
+};
+function certAlgorithms(raw) {
+  const [tbs, sig] = children(der(raw, 0).body);
+  const fields = children(tbs.body);
+  const spki = fields[(fields[0].tag === 160 ? 1 : 0) + 5];
+  return { key: algorithm(children(spki.body)[0]), signature: algorithm(sig) };
+}
+
+// src/readiness/probe.ts
+var PQ_GROUPS = ["X25519MLKEM768", "SecP256r1MLKEM768", "SecP384r1MLKEM1024", "MLKEM512", "MLKEM768", "MLKEM1024"];
+var PQ_SSH = /^(mlkem\d+|sntrup761)/;
+var isPq = (group) => PQ_GROUPS.includes(group);
+var BROWSER = "*X25519MLKEM768:*X25519:P-256:P-384";
+var BROWSER_SIGNATURES = "ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512";
+var CNSA = { groups: "MLKEM1024", ciphers: "TLS_AES_256_GCM_SHA384", sigalgs: "mldsa87" };
+function canTest() {
+  try {
+    tls.createSecureContext({ ecdhCurve: CNSA.groups, sigalgs: CNSA.sigalgs });
+    return true;
+  } catch {
+    return false;
+  }
+}
+var now = () => (/* @__PURE__ */ new Date()).toISOString();
+async function handshake(address, e, servername, o, ms) {
+  const none2 = (outcome, why) => ({ outcome, version: "", cipher: "", group: "", chain: [], why });
+  let socket;
+  try {
+    socket = await open(address, e.port, e.protocol, ms);
+  } catch (err) {
+    return none2("no-answer", err.message);
+  }
+  return new Promise((resolve4) => {
+    const s = tls.connect({ socket, servername, ecdhCurve: o.groups, minVersion: o.only13 ? "TLSv1.3" : "TLSv1.2", rejectUnauthorized: false, ...o.ciphers ? { ciphers: o.ciphers } : {}, ...o.sigalgs ? { sigalgs: o.sigalgs } : {} });
+    const end = (r) => {
+      clearTimeout(timer);
+      s.removeAllListeners();
+      s.on("error", () => {
+      });
+      s.destroy();
+      socket.destroy();
+      resolve4(r);
+    };
+    const timer = setTimeout(() => end(none2("no-answer", "timeout")), ms);
+    s.once("secureConnect", () => {
+      const version = s.getProtocol() ?? "";
+      const named = s.getEphemeralKeyInfo()?.name;
+      const chain = [];
+      for (let c = s.getPeerCertificate(true); c?.raw && !chain.some((r) => r.equals(c.raw)); c = c.issuerCertificate) chain.push(c.raw);
+      const short = { prime256v1: "P-256", secp384r1: "P-384", secp521r1: "P-521" };
+      const pq = o.groups.split(":").map((g) => g.replace("*", "")).find(isPq) ?? "";
+      end({ outcome: "accepted", version, cipher: s.getCipher()?.standardName ?? s.getCipher()?.name ?? "", group: named ? short[named] ?? named : version === "TLSv1.3" ? pq : "none (RSA key exchange)", chain, why: "" });
+    });
+    s.once("error", (err) => {
+      const code2 = err.code ?? "";
+      end(/^ERR_SSL|^ECONNRESET|^EPROTO|^EPIPE/.test(code2) ? none2("declined", code2 === "ECONNRESET" ? "the server closed the connection" : "the server refused the offer") : none2("no-answer", "the connection failed"));
+    });
+    s.once("close", () => end(none2("declined", "the server closed the connection")));
+  });
+}
+function settle(outcomes) {
+  const yes = outcomes.includes("accepted");
+  const no = outcomes.includes("declined");
+  if (yes) return no ? "mixed" : "yes";
+  return no && !outcomes.includes("no-answer") ? "no" : "unknown";
+}
+function shuffled(list2, random) {
+  const a = [...list2];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+async function pool(jobs, limit) {
+  const out = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, jobs.length) }, async () => {
+    while (next < jobs.length) {
+      const i = next++;
+      out[i] = await jobs[i]();
+    }
+  }));
+  return out;
+}
+async function testEndpoint(input, o = {}) {
+  const protocol = input.protocol ?? (input.port === 22 ? "ssh" : "tls");
+  const endpoint = { host: input.host, port: input.port, protocol, ...input.servername ? { servername: input.servername } : {} };
+  const startedAt = now();
+  const result = (r) => ({ endpoint, startedAt, finishedAt: now(), addresses: [], failure: null, facts: null, exchanges: [], ...r });
+  const ms = o.timeoutMs ?? 5e3;
+  let addresses;
+  try {
+    addresses = isIP(input.host) ? [input.host] : [...new Set((await lookup(input.host, { all: true })).map((a) => a.address))];
+  } catch {
+    return result({ failure: "the name does not resolve from this machine" });
+  }
+  const all2 = addresses.slice(0, o.maxAddresses ?? 4);
+  const reach = await Promise.all(all2.map((a) => open(a, input.port, protocol, ms).then((s) => (s.destroy(), null), (e) => e)));
+  const up = all2.filter((_, i) => reach[i] === null);
+  if (!up.length) {
+    const why = reach.find((e) => e?.connected) ?? reach[0];
+    return result({ addresses: all2, failure: why.message, ...why.plaintext ? { plaintext: true } : {} });
+  }
+  if (protocol === "ssh") return result({ addresses: up, ...await testSsh(up, input.port, ms, o) });
+  return result({ addresses: up, ...await testTls(up, { port: input.port, protocol }, input.servername ?? (isIP(input.host) ? "" : input.host), ms, o) });
+}
+async function testSsh(addresses, port, ms, o) {
+  const exchanges = [];
+  const seen = [];
+  const outcomes = [];
+  let failure = null;
+  for (const address of addresses)
+    for (let i = 0; i < (o.rounds ?? 8); i++) {
+      const base = { test: "ssh", at: now(), address, offer: {} };
+      try {
+        const r = await sshOffer(address, port, ms);
+        const pq = r.keyExchange.some((k) => PQ_SSH.test(k));
+        exchanges.push({ ...base, outcome: "accepted", detail: r.software, reply: r.raw.toString("hex") });
+        outcomes.push(pq ? "accepted" : "declined");
+        seen.push({ kind: "ssh", software: r.software, keyExchange: r.keyExchange, hostKeys: r.hostKeys, ciphers: r.ciphers, pq: pq ? "yes" : "no" });
+      } catch (e) {
+        failure = e.message;
+        exchanges.push({ ...base, outcome: "no-answer", detail: failure });
+      }
+    }
+  if (!seen.length) return { failure, facts: null, exchanges };
+  const common = (k) => seen[0][k].filter((x) => seen.every((s) => s[k].includes(x)));
+  return { failure: null, exchanges, facts: { kind: "ssh", software: [...new Set(seen.map((s) => s.software))].join(", "), keyExchange: common("keyExchange"), hostKeys: common("hostKeys"), ciphers: common("ciphers"), pq: settle(outcomes) } };
+}
+async function testTls(addresses, e, servername, ms, o) {
+  const rounds = o.rounds ?? 8;
+  const random = o.random ?? Math.random;
+  const exchanges = [];
+  const negotiated = {};
+  let chain = [];
+  let spare = [];
+  const ask = (test, address, hello, ok2) => async () => {
+    const at2 = now();
+    const offer = { version: hello.version, groups: hello.groups, ...hello.ciphers ? { ciphers: hello.ciphers } : {} };
+    let x;
+    try {
+      const { reply, why } = await exchange(address, e.port, e.protocol, { ...hello, servername }, ms);
+      if (!reply) x = { test, at: at2, address, offer, outcome: why === "closed" ? "declined" : "no-answer", detail: why };
+      else {
+        const r = readReply(reply);
+        const said = r.kind === "hello" ? `TLS ${r.version}, ${r.cipher}${r.group ? `, ${r.group}` : ""}` : r.kind === "alert" ? `alert ${r.code}` : r.why;
+        const outcome = r.kind === "hello" ? ok2(r) ? "accepted" : "declined" : r.kind === "alert" && r.code !== 80 && r.code !== 90 ? "declined" : "no-answer";
+        x = { test, at: at2, address, offer, outcome, detail: said, reply: reply.toString("hex") };
+      }
+    } catch (err) {
+      x = { test, at: at2, address, offer, outcome: "no-answer", detail: err.message };
+    }
+    exchanges.push(x);
+  };
+  const full = (test, address, h, ok2, then) => async () => {
+    const at2 = now();
+    const r = await handshake(address, e, servername, h, ms);
+    exchanges.push({
+      test,
+      at: at2,
+      address,
+      offer: { ...h.only13 ? { version: "1.3" } : {}, groups: h.groups.split(":").map((g) => g.replace("*", "")), ...h.ciphers ? { ciphers: [h.ciphers] } : {}, ...h.sigalgs ? { signatures: h.sigalgs.split(":") } : {} },
+      outcome: r.outcome === "accepted" && !ok2(r) ? "declined" : r.outcome,
+      detail: r.outcome === "accepted" ? `${r.version}, ${r.cipher}, ${r.group}` : r.why
+    });
+    if (r.outcome === "accepted") then?.(r);
+  };
+  const everything = Object.keys(GROUPS).filter((g) => g !== "X25519Kyber768Draft00");
+  const jobs = (address) => [
+    ask("tls1.3", address, { version: "1.3", groups: everything }, (r) => r.version === "1.3"),
+    ask("tls1.2", address, { version: "1.2", groups: CLASSICAL }, (r) => r.version !== "1.3"),
+    ask("aes256", address, { version: "1.3", groups: everything, ciphers: ["TLS_AES_256_GCM_SHA384"] }, (r) => r.version === "1.3" && r.cipher === "TLS_AES_256_GCM_SHA384"),
+    ask("other-ciphers", address, { version: "1.3", groups: everything, ciphers: ["TLS_AES_128_GCM_SHA256", "TLS_CHACHA20_POLY1305_SHA256"] }, (r) => r.version === "1.3"),
+    ...PQ_GROUPS.map((g) => ask(`group:${g}`, address, { version: "1.3", groups: [g], ciphers: Object.keys(CIPHERS) }, (r) => r.version === "1.3" && r.group === g)),
+    ask("classical", address, { version: "1.3", groups: CLASSICAL }, (r) => r.version === "1.3" && CLASSICAL.includes(r.group ?? "")),
+    full("browser", address, { groups: BROWSER, sigalgs: BROWSER_SIGNATURES }, () => true, (r) => {
+      negotiated[r.group] = (negotiated[r.group] ?? 0) + 1;
+      if (r.chain.length > chain.length) chain = r.chain;
+    }),
+    full("cnsa", address, { ...CNSA, only13: true }, () => true),
+    full("mldsa87", address, { groups: `${CNSA.groups}:${BROWSER.replaceAll("*", "")}`, sigalgs: CNSA.sigalgs, only13: true }, () => true, (r) => {
+      if (!chain.length) spare = r.chain;
+    })
+  ];
+  for (let i = 0; i < rounds; i++) await pool(shuffled(addresses.flatMap(jobs), random), o.parallel ?? 4);
+  const got = (test) => settle(exchanges.filter((x) => x.test === test).map((x) => x.outcome));
+  const tls13 = got("tls1.3");
+  const olderTls = got("tls1.2");
+  const spoke = [tls13, olderTls].some((s) => s === "yes" || s === "mixed") || Object.keys(negotiated).length > 0;
+  if (!spoke && exchanges.some((x) => x.detail === NO_TLS)) return { failure: NO_TLS, plaintext: true, facts: null, exchanges };
+  if (!spoke) return { failure: "something answered, but not with TLS we could read", facts: null, exchanges };
+  const facts = {
+    kind: "tls",
+    tls13,
+    olderTls,
+    aes256: got("aes256"),
+    otherCiphers: got("other-ciphers"),
+    classical: got("classical"),
+    groups: Object.fromEntries(PQ_GROUPS.map((g) => [g, got(`group:${g}`)])),
+    negotiated,
+    cnsa: got("cnsa"),
+    chain: (chain.length ? chain : spare).map(certAlgorithms),
+    mldsa87: got("mldsa87")
+  };
+  return { failure: null, facts, exchanges };
+}
+
+// src/readiness/types.ts
+var PROTOCOLS2 = ["tls", "smtp", "imap", "pop3", "ldap", "postgres", "ssh"];
+var QUESTIONS = ["pq-key-exchange", "ml-kem-1024", "aes-256", "tls-1.3", "ml-dsa-87", "cnsa-connection", "validated-module", "migration-date"];
+
+// src/readiness/answers.ts
+var QUESTION_TEXT = {
+  "pq-key-exchange": "Connections use post-quantum key exchange",
+  "ml-kem-1024": "Accepts ML-KEM-1024 key exchange",
+  "aes-256": "Accepts AES-256 with SHA-384",
+  "tls-1.3": "Accepts TLS 1.3",
+  "ml-dsa-87": "Presents an ML-DSA-87 certificate",
+  "cnsa-connection": "Uses CNSA 2.0 algorithms and nothing weaker",
+  "validated-module": "Cryptography runs in a FIPS-validated module",
+  "migration-date": "The vendor has published a post-quantum date"
+};
+var NOT_TESTABLE = ["validated-module", "migration-date"];
+var at = (e) => `${e.endpoint.host}:${e.endpoint.port}`;
+var plain = { yes: "yes", mixed: "partial", no: "no", unknown: "unknown" };
+var SOME = "on some connections and not others, so more than one kind of server is answering";
+var list = (l) => l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0] ?? "";
+function tlsAnswer(q, f) {
+  const simple = (s, yes, no) => ({ answer: plain[s], detail: s === "yes" ? yes : s === "no" ? no : s === "mixed" ? `${yes.replace(/\.$/, "")} ${SOME}.` : "The server did not answer this consistently enough to say." });
+  switch (q) {
+    case "pq-key-exchange": {
+      const got = Object.keys(f.negotiated);
+      const pq = got.filter(isPq);
+      const accepted = Object.keys(f.groups).filter((g) => f.groups[g] === "yes" || f.groups[g] === "mixed");
+      const unsettled = Object.values(f.groups).includes("unknown");
+      if (got.length && pq.length === got.length) return { answer: "yes", detail: `A current browser's offer gets ${list(pq)}.` };
+      if (pq.length) return { answer: "partial", detail: `A current browser's offer gets ${list(pq)} ${SOME}.` };
+      if (accepted.length && got.length) return { answer: "partial", detail: `Accepts ${list(accepted)}, but a current browser's offer gets ${list(got)}.` };
+      if (accepted.length && f.classical === "no" && f.olderTls === "no") return { answer: "yes", detail: `Accepts only ${list(accepted)}. A current browser cannot connect.` };
+      if (accepted.length) return { answer: "partial", detail: `Accepts ${list(accepted)}, but classical key exchange too. A current browser cannot connect.` };
+      if (unsettled) return { answer: "unknown", detail: "The server did not answer this consistently enough to say." };
+      return { answer: "no", detail: got.length ? `A current browser's offer gets ${list(got)}. No post-quantum group is accepted.` : "No post-quantum group is accepted." };
+    }
+    case "ml-kem-1024": {
+      const alone = f.groups.MLKEM1024;
+      const hybrid = f.groups.SecP384r1MLKEM1024;
+      if (alone === "no" && (hybrid === "yes" || hybrid === "mixed")) return { answer: "partial", detail: "Accepts ML-KEM-1024 only combined with P-384. NSA's draft TLS profile names ML-KEM-1024 on its own." };
+      return simple(alone, "Accepts ML-KEM-1024 on its own.", "Turns down ML-KEM-1024.");
+    }
+    case "aes-256":
+      return simple(f.aes256, "Accepts TLS_AES_256_GCM_SHA384.", "Turns down TLS_AES_256_GCM_SHA384.");
+    case "tls-1.3":
+      return simple(f.tls13, f.olderTls === "yes" ? "Accepts TLS 1.3. TLS 1.2 is accepted too." : "Accepts TLS 1.3.", "Turns down TLS 1.3.");
+    case "ml-dsa-87": {
+      const now2 = f.chain[0] ? ` Its certificate key: ${f.chain[0].key}. Signed with: ${f.chain[0].signature}.` : "";
+      return simple(f.mldsa87, "Presents an ML-DSA-87 certificate when asked for one.", `Has no ML-DSA-87 certificate.${now2}`);
+    }
+    case "cnsa-connection": {
+      const s = simple(f.cnsa, "Completes a connection with ML-KEM-1024, AES-256, SHA-384 and ML-DSA-87.", "Does not complete a connection with ML-KEM-1024, AES-256, SHA-384 and ML-DSA-87.");
+      const seen = (x) => x === "yes" || x === "mixed";
+      const weaker = [...Object.keys(f.groups).filter((g) => g !== "MLKEM1024" && seen(f.groups[g])), ...seen(f.classical) ? ["classical key exchange"] : [], ...seen(f.otherCiphers) ? ["other ciphers"] : [], ...seen(f.olderTls) ? ["TLS 1.2"] : []];
+      if (s.answer !== "yes") return s;
+      if (weaker.length) return { answer: "partial", detail: `${s.detail} It also accepts ${list(weaker)}, which CNSA 2.0 leaves out.` };
+      if ([f.classical, f.otherCiphers, f.olderTls, ...Object.values(f.groups)].includes("unknown")) return { answer: "partial", detail: `${s.detail} Whether it also accepts weaker choices could not be settled.` };
+      return { answer: "yes", detail: `${s.detail} It turned down everything weaker we offered.` };
+    }
+    default:
+      return { answer: "unknown", detail: "" };
+  }
+}
+function endpointAnswer(q, e) {
+  if (e.plaintext) return { answer: "no", detail: "The port offers no TLS, so traffic to it is not encrypted." };
+  if (!e.facts) return { answer: "unknown", detail: `Could not be tested: ${e.failure}.` };
+  if (e.facts.kind === "tls") return tlsAnswer(q, e.facts);
+  if (q === "pq-key-exchange") {
+    const pq = e.facts.keyExchange.filter((k) => PQ_SSH.test(k));
+    if (e.facts.pq === "mixed") return { answer: "partial", detail: `SSH offers post-quantum key exchange ${SOME}.` };
+    if (e.facts.pq === "yes") return { answer: "yes", detail: `SSH offers ${list(pq)}. A client that supports it will use it.` };
+    return e.facts.pq === "no" ? { answer: "no", detail: "SSH offers no post-quantum key exchange." } : { answer: "unknown", detail: "The SSH server did not answer consistently enough to say." };
+  }
+  return null;
+}
+function tested(q, endpoints) {
+  if (NOT_TESTABLE.includes(q) || !endpoints.length) return null;
+  const all2 = endpoints.map((e) => ({ e, a: endpointAnswer(q, e) }));
+  const apply2 = all2.filter((x) => x.a !== null);
+  const date = endpoints.map((e) => e.finishedAt.slice(0, 10)).sort().at(-1);
+  if (!apply2.length) return { answer: "n/a", detail: "Every endpoint listed is SSH, so this TLS question does not apply.", date };
+  const known = apply2.filter((x) => x.a.answer !== "unknown");
+  if (!known.length) return null;
+  const answers = new Set(apply2.map((x) => x.a.answer));
+  const answer = answers.size === 1 ? known[0].a.answer : "partial";
+  const detail = apply2.length === 1 ? apply2[0].a.detail : apply2.map((x) => `${at(x.e)}: ${x.a.detail}`).join("\n");
+  return { answer, detail, date };
+}
+var squash = (s) => s.replace(/\s+/g, " ").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').trim().toLowerCase();
+function documentProblem(d, copies) {
+  const text = copies(d.file);
+  if (text === null) return `"${d.title}" was left out: the saved copy (${d.file}) was not found.`;
+  if (squash(d.quote).length < 12) return `"${d.title}" was left out: the quote is too short to check.`;
+  if (!squash(text).includes(squash(d.quote))) return `"${d.title}" was left out: the quoted words are not in the saved copy.`;
+  return null;
+}
+var yearOlder = (date, now2) => now2.getTime() - new Date(date).getTime() > 366 * 864e5;
+var word = (a) => a === "partial" ? "partly" : a;
+var disagrees = (a, b) => a !== "unknown" && a !== "n/a" && a !== b;
+function buildReadiness(inv, results, copies, now2 = /* @__PURE__ */ new Date()) {
+  return inv.systems.map((system) => {
+    const ran = results?.systems.find((s) => s.id === system.id)?.endpoints ?? [];
+    const missing = ran.length ? (system.endpoints ?? []).filter((e) => !ran.some((r) => r.endpoint.host === e.host && r.endpoint.port === e.port)) : [];
+    const endpoints = [...ran, ...missing.map((e) => ({ endpoint: { protocol: "tls", ...e }, startedAt: ran[0].startedAt, finishedAt: ran[0].finishedAt, addresses: [], failure: "it was not in the test run", facts: null, exchanges: [] }))];
+    const notes = [];
+    if (!ran.length && system.endpoints?.length) notes.push("None of its endpoints were tested.");
+    for (const e of endpoints) if (e.plaintext) notes.push(`${at(e)} is not encrypted at all. Fix that first.`);
+    else if (e.failure) notes.push(`${at(e)} could not be tested: ${e.failure}.`);
+    const docs = (system.documents ?? []).filter((d) => {
+      const problem = documentProblem(d, copies);
+      if (problem) notes.push(problem);
+      return !problem;
+    });
+    const rows = QUESTIONS.map((question) => {
+      const t = tested(question, endpoints);
+      const doc = docs.filter((d) => d.question === question).sort((a, b) => b.retrieved.localeCompare(a.retrieved))[0];
+      const said = (system.statements ?? []).filter((s) => s.question === question).sort((a, b) => b.date.localeCompare(a.date))[0];
+      const docLine = doc && `${doc.title}${doc.version ? `, version ${doc.version}` : ""}`;
+      const who = said && `${said.who}${said.role ? `, ${said.role}` : ""}`;
+      const conflicts = [];
+      const base = { question, conflicts };
+      if (doc && t && disagrees(t.answer, doc.answer)) conflicts.push(`${docLine} says ${word(doc.answer)}. The test found ${word(t.answer)}.`);
+      if (said && t && disagrees(t.answer, said.answer)) conflicts.push(`${who} said ${word(said.answer)}. The test found ${word(t.answer)}.`);
+      if (said && !t && doc && disagrees(doc.answer, said.answer)) conflicts.push(`${who} said ${word(said.answer)}. The document says ${word(doc.answer)}.`);
+      if (doc && system.version && doc.version && doc.version !== system.version) conflicts.push(`The document covers version ${doc.version}. The system runs ${system.version}.`);
+      if (t) return { ...base, answer: t.answer, label: "Tested", detail: t.detail, source: "Keytate connection test", date: t.date, old: yearOlder(t.date, now2) };
+      if (doc) return { ...base, answer: doc.answer, label: "Documented", detail: `"${doc.quote.trim()}"`, source: `${docLine}${doc.url ? `, ${doc.url}` : ""}`, date: doc.retrieved, old: yearOlder(doc.retrieved, now2) };
+      if (said) return { ...base, answer: said.answer, label: "Stated", detail: `"${said.words.trim()}"`, source: who, date: said.date, old: yearOlder(said.date, now2) };
+      return { ...base, answer: "unknown", label: "Unknown", detail: endpoints.length && !NOT_TESTABLE.includes(question) ? "The test could not settle this, and nothing else was provided." : "Nothing was provided.", source: "", date: "", old: false };
+    });
+    return { system, rows, endpoints, notes };
+  });
+}
+function summary(reports) {
+  const rows = reports.flatMap((r) => r.rows).filter((r) => r.answer !== "n/a");
+  const by = (l) => rows.filter((r) => r.label === l).length;
+  const count = (q, a) => reports.filter((r) => r.rows.find((x) => x.question === q).answer === a).length;
+  return { systems: reports.length, answers: rows.length, tested: by("Tested"), documented: by("Documented"), stated: by("Stated"), unknown: by("Unknown"), conflicts: rows.reduce((n, r) => n + r.conflicts.length, 0), pqYes: count("pq-key-exchange", "yes"), cnsaYes: count("cnsa-connection", "yes"), cnsaPartly: count("cnsa-connection", "partial") };
+}
+function reproduce(e) {
+  const { host, port, protocol, servername } = e.endpoint;
+  if (protocol === "ssh") return [`ssh -v -o KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512 -p ${port} ${host}`];
+  const base = `openssl s_client -connect ${host}:${port}${servername ? ` -servername ${servername}` : ""}${protocol === "tls" ? "" : ` -starttls ${protocol}`}`;
+  return [`${base} -tls1_3 -groups X25519MLKEM768`, `${base} -tls1_3 -groups MLKEM1024`, `${base} -tls1_3 -groups MLKEM1024 -sigalgs mldsa87 -ciphersuites TLS_AES_256_GCM_SHA384`];
+}
+
+// src/readiness/inventory.ts
+var TEMPLATE = {
+  company: "Your company",
+  preparedFor: "The customer who asked",
+  systems: [
+    {
+      id: "customer-portal",
+      name: "Customer portal",
+      vendor: "In house",
+      version: "2026.12",
+      purpose: "Customers sign in and exchange files",
+      endpoints: [{ host: "portal.example.com", port: 443 }, { host: "10.0.4.12", port: 5432, protocol: "postgres" }],
+      documents: [{ title: "Vendor post-quantum roadmap", url: "https://vendor.example.com/pqc", retrieved: "2026-12-23", file: "copies/vendor-roadmap.txt", quote: "the exact words from the saved copy", question: "migration-date", answer: "yes" }],
+      statements: [{ who: "Name of the person", role: "Security lead", date: "2026-12-23", question: "validated-module", answer: "no", words: "What they said, in their words" }]
+    }
+  ]
+};
+var DATE = /^\d{4}-\d{2}-\d{2}$/;
+function readInventory(json) {
+  let v;
+  try {
+    v = JSON.parse(json);
+  } catch (e) {
+    throw new Error(`The inventory is not valid JSON: ${e.message}`);
+  }
+  const problems = [];
+  const obj = (x) => x && typeof x === "object" && !Array.isArray(x) ? x : {};
+  const arr = (x) => Array.isArray(x) ? x : [];
+  const text = (x, where2) => {
+    if (typeof x !== "string" || !x.trim()) problems.push(`${where2} is missing.`);
+  };
+  const optional = (x, where2) => {
+    if (x !== void 0 && typeof x !== "string") problems.push(`${where2} must be text.`);
+  };
+  const oneOf = (x, allowed, where2) => {
+    if (!allowed.includes(x)) problems.push(`${where2} must be one of: ${allowed.join(", ")}.`);
+  };
+  const day = (x, where2) => {
+    if (typeof x !== "string" || !DATE.test(x) || Number.isNaN(Date.parse(x))) problems.push(`${where2} must be a date like 2026-12-23.`);
+  };
+  const root = obj(v);
+  text(root.company, "company");
+  optional(root.preparedFor, "preparedFor");
+  if (!arr(root.systems).length) problems.push("systems must list at least one system.");
+  const ids = /* @__PURE__ */ new Set();
+  let endpoints = 0;
+  arr(root.systems).forEach((x, i) => {
+    const s = obj(x);
+    const w = `systems[${i}]`;
+    text(s.id, `${w}.id`);
+    text(s.name, `${w}.name`);
+    for (const k of ["vendor", "version", "purpose"]) optional(s[k], `${w}.${k}`);
+    if (ids.has(s.id)) problems.push(`${w}.id "${String(s.id)}" is used twice.`);
+    ids.add(s.id);
+    arr(s.endpoints).forEach((y, j) => {
+      const e = obj(y);
+      endpoints++;
+      if (typeof e.host !== "string" || !/^[a-z0-9]([a-z0-9._:-]*[a-z0-9])?$|^::1$/i.test(e.host)) problems.push(`${w}.endpoints[${j}].host must be one host name or IP address, not a URL or a range.`);
+      if (!Number.isInteger(e.port) || e.port < 1 || e.port > 65535) problems.push(`${w}.endpoints[${j}].port must be a number from 1 to 65535.`);
+      if (e.protocol !== void 0) oneOf(e.protocol, PROTOCOLS2, `${w}.endpoints[${j}].protocol`);
+      if (e.servername !== void 0 && (typeof e.servername !== "string" || !/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i.test(e.servername))) problems.push(`${w}.endpoints[${j}].servername must be a host name.`);
+    });
+    arr(s.documents).forEach((y, j) => {
+      const d = obj(y);
+      const p = `${w}.documents[${j}]`;
+      for (const k of ["title", "file", "quote"]) text(d[k], `${p}.${k}`);
+      for (const k of ["url", "version"]) optional(d[k], `${p}.${k}`);
+      day(d.retrieved, `${p}.retrieved`);
+      oneOf(d.question, QUESTIONS, `${p}.question`);
+      oneOf(d.answer, ["yes", "partial", "no"], `${p}.answer`);
+    });
+    arr(s.statements).forEach((y, j) => {
+      const d = obj(y);
+      const p = `${w}.statements[${j}]`;
+      for (const k of ["who", "words"]) text(d[k], `${p}.${k}`);
+      optional(d.role, `${p}.role`);
+      day(d.date, `${p}.date`);
+      oneOf(d.question, QUESTIONS, `${p}.question`);
+      oneOf(d.answer, ["yes", "partial", "no"], `${p}.answer`);
+    });
+  });
+  if (endpoints > 500) problems.push("At most 500 endpoints in one file.");
+  if (problems.length) throw new Error(`The inventory needs fixing:
+${problems.map((p) => `  ${p}`).join("\n")}`);
+  return v;
+}
+
+// src/readiness/report.ts
+var PROFILE = { title: "NSA authors, CNSA 2.0 Profile for TLS 1.3, draft-becker-cnsa2-tls-profile-06, 30 October 2026", url: "https://www.ietf.org/archive/id/draft-becker-cnsa2-tls-profile-06.html" };
+var LABEL_TEXT = {
+  Tested: "Keytate connected to the running system and recorded what it did.",
+  Documented: "A saved vendor document says so, and the quoted words are in the saved copy.",
+  Stated: "A named person said so, on the date shown. Nobody checked it.",
+  Unknown: "None of the above. The report says so instead of guessing."
+};
+var ANSWER_TEXT = { yes: "Yes", partial: "Partly", no: "No", unknown: "Unknown", "n/a": "Does not apply" };
+var DISCLAIMER2 = "This is a record of evidence, not an audit, a certification or a compliance decision. It covers only the systems and endpoints listed, on the dates shown. Your customer or accrediting authority decides whether a system meets its requirements.";
+function methodology2(r) {
+  return [
+    ...r.results ? [
+      `Testing: each endpoint was asked every question several times in a random order, from a machine the company chose. Tests ran from ${stamp(r.results.startedAt)} to ${stamp(r.results.finishedAt)}. No request, login or data was sent after a connection opened.`,
+      "No means the server answered and turned the offer down. A server that stayed silent is Unknown. Partly means it was true on some connections or endpoints, or supported but not what an ordinary client gets.",
+      `Checking it: the results file holds each server's own first reply. Run keytate-fix readiness verify on it to read those replies again. Its SHA-256 is ${r.results.sha256}. The full connections with ML-DSA-87 are recorded as outcomes only.`
+    ] : ["Testing: no connection tests were provided for this report, so no answer is labelled Tested."],
+    "Not covered: data stored on disk, backups, firmware and software signing, traffic between parts of a system that were not listed, and which cryptographic library or module a server uses unless a document or person says so.",
+    `CNSA 2.0: the algorithms come from ${SOURCES.cnsaFaq.title} (${SOURCES.cnsaFaq.url}). The rules for TLS come from ${PROFILE.title} (${PROFILE.url}). That profile is a draft, not a standard. Completing such a connection does not make a system CNSA 2.0 compliant: that also needs validated modules and approved configurations.`,
+    "Dates for US National Security Systems, from the same FAQ: CNSA 2.0 is required in new acquisitions from 1 January 2027. Equipment that cannot support it is phased out by 31 December 2030 unless granted an exception, and its use is mandated by 31 December 2031. Other customers set their own dates."
+  ];
+}
+var stamp = (iso) => `${iso.slice(0, 16).replace("T", " ")} UTC`;
+var evidence = (row2) => [row2.detail, row2.source ? `${row2.source}, ${row2.date}${row2.old ? " (more than a year old)" : ""}.` : ""].filter(Boolean).join("\n");
+var stop = (s) => s.endsWith(".") ? s : `${s}.`;
+function readinessCsv(r) {
+  const lines7 = [["System", "Version", "Question", "Answer", "Label", "Detail", "Source", "Date", "Conflicts"].map(csvField).join(",")];
+  for (const s of r.reports) for (const row2 of s.rows) lines7.push([s.system.name, s.system.version ?? "", QUESTION_TEXT[row2.question], ANSWER_TEXT[row2.answer], row2.label, row2.detail, row2.source, row2.date, row2.conflicts.join(" ")].map(csvField).join(","));
+  lines7.push("");
+  const note = (k, v) => lines7.push(`${csvField(k)},${csvField(v)}`);
+  note("Company", r.inventory.company);
+  if (r.inventory.preparedFor) note("Prepared for", r.inventory.preparedFor);
+  note("Generated", r.generatedAt.toISOString());
+  note("Disclaimer", DISCLAIMER2);
+  for (const s of r.reports) for (const n of s.notes) note(`Note: ${s.system.name}`, n);
+  for (const m of methodology2(r)) note("Method", m);
+  return `${lines7.join("\r\n")}\r
+`;
+}
+var PAGE2 = { width: 612, height: 792 };
+var M = 48;
+var INK2 = 0.1;
+var MUTED2 = 0.4;
+function readinessPdf(r) {
+  const doc = new PdfDoc(PAGE2);
+  const W = PAGE2.width - 2 * M;
+  let y = 0;
+  const page = () => {
+    doc.addPage();
+    y = PAGE2.height - M;
+  };
+  const room = (h) => {
+    if (y - h < M + 14) page();
+  };
+  const para = (text, o = {}) => {
+    const size = o.size ?? 9.5;
+    for (const l of wrap(text, o.font ?? "regular", size, W - (o.indent ?? 0))) {
+      room(size * 1.4);
+      doc.text(M + (o.indent ?? 0), y - size, l, { font: o.font, size, gray: o.gray ?? INK2 });
+      y -= size * 1.4;
+    }
+    y -= o.gap ?? 6;
+  };
+  const heading = (text, size = 13, keep = 60) => {
+    room(size + keep);
+    y -= 8;
+    doc.text(M, y - size, text, { font: "bold", size, gray: INK2 });
+    y -= size + 9;
+  };
+  const table2 = (cols, rows, size = 8.5) => {
+    const lineH = size * 1.3;
+    const total = cols.reduce((n, c) => n + c.width, 0);
+    const widths = cols.map((c) => c.width / total * W);
+    const head = () => {
+      const cells = cols.map((c, i) => wrap(c.header, "bold", size, widths[i] - 8));
+      const h = Math.max(...cells.map((c) => c.length)) * lineH + 7;
+      doc.rect(M, y - h, W, h, 0.92);
+      let x = M;
+      cells.forEach((lines7, i) => {
+        lines7.forEach((l, j) => doc.text(x + 4, y - size - 2 - j * lineH, l, { font: "bold", size, gray: INK2 }));
+        x += widths[i];
+      });
+      y -= h;
+    };
+    const measured = rows.map((row2) => row2.cells.map((c, i) => wrap(c, row2.bold?.includes(i) ? "bold" : cols[i].font ?? "regular", size, widths[i] - 8)));
+    room(lineH * (2 + Math.max(...(measured[0] ?? [[]]).map((c) => c.length))) + 20);
+    head();
+    rows.forEach((row2, n) => {
+      const h = Math.max(...measured[n].map((c) => c.length)) * lineH + 7;
+      if (y - h < M + 14) {
+        page();
+        head();
+      }
+      let x = M;
+      measured[n].forEach((lines7, i) => {
+        lines7.forEach((l, j) => doc.text(x + 4, y - size - 2 - j * lineH, l, { font: row2.bold?.includes(i) ? "bold" : cols[i].font, size, gray: INK2 }));
+        x += widths[i];
+      });
+      y -= h;
+      doc.line(M, y, M + W, y, { gray: 0.82, width: 0.4 });
+    });
+    y -= 10;
+  };
+  const s = summary(r.reports);
+  page();
+  doc.text(M, y - 20, "Post-quantum readiness", { font: "bold", size: 21, gray: INK2 });
+  y -= 32;
+  para(`${r.inventory.company}${r.inventory.preparedFor ? `, prepared for ${r.inventory.preparedFor}` : ""}, ${r.generatedAt.toISOString().slice(0, 10)}.`, { size: 11, gap: 10 });
+  para(`${s.systems} ${s.systems === 1 ? "system" : "systems"}. ${s.pqYes} fully ${s.pqYes === 1 ? "uses" : "use"} post-quantum key exchange. ${s.cnsaYes} ${s.cnsaYes === 1 ? "uses" : "use"} CNSA 2.0 algorithms and nothing weaker.`, { font: "bold", size: 11, gap: 4 });
+  para(`Of ${s.answers} answers, ${s.tested} are tested, ${s.documented} documented, ${s.stated} stated and ${s.unknown} unknown.${s.conflicts ? ` ${s.conflicts} ${s.conflicts === 1 ? "conflict is" : "conflicts are"} marked below.` : ""}`, { size: 11, gap: 10 });
+  const main = ["pq-key-exchange", "ml-kem-1024", "aes-256", "tls-1.3", "ml-dsa-87", "cnsa-connection"];
+  const short = { "pq-key-exchange": "Key exchange", "ml-kem-1024": "ML-KEM-1024", "aes-256": "AES-256", "tls-1.3": "TLS 1.3", "ml-dsa-87": "ML-DSA-87", "cnsa-connection": "CNSA 2.0" };
+  const cell2 = (row2) => row2.answer === "unknown" ? "Unknown" : row2.answer === "n/a" ? "n/a" : `${ANSWER_TEXT[row2.answer]}${row2.conflicts.length ? " *" : ""}
+${row2.label}`;
+  table2([{ header: "System", width: 22 }, ...main.map((q) => ({ header: short[q], width: 14 }))], r.reports.map((x) => ({ cells: [x.system.name, ...main.map((q) => cell2(x.rows.find((w) => w.question === q)))], bold: [0] })));
+  if (s.conflicts) para("* Another source disagrees. See the system's own table.", { size: 8.5, gray: MUTED2 });
+  heading("What the labels mean");
+  for (const [l, t] of Object.entries(LABEL_TEXT)) para(`${l}: ${t}`, { gap: 2 });
+  y -= 6;
+  para(DISCLAIMER2, { gray: MUTED2 });
+  for (const x of r.reports) {
+    const { system } = x;
+    heading(system.name, 13, 130);
+    const about = [system.vendor && stop(`Vendor: ${system.vendor}`), system.version && stop(`Version: ${system.version}`), system.purpose && stop(system.purpose)].filter(Boolean).join(" ");
+    if (about) para(about, { gray: MUTED2 });
+    if (x.rows.every((row2) => row2.answer === "unknown")) {
+      para("Every answer for this system is Unknown.", { gap: 4 });
+      for (const n of x.notes) para(`Note: ${n}`, { size: 8.5, gap: 2 });
+      continue;
+    }
+    const apply2 = x.rows.filter((row2) => row2.answer !== "n/a");
+    table2(
+      [{ header: "Question", width: 29 }, { header: "Answer", width: 12 }, { header: "Label", width: 15 }, { header: "Evidence", width: 60 }],
+      apply2.map((row2) => ({ cells: [QUESTION_TEXT[row2.question], ANSWER_TEXT[row2.answer], row2.label, [evidence(row2), ...row2.conflicts.map((c) => `Conflict: ${c}`)].join("\n")], bold: [1] }))
+    );
+    if (apply2.length < x.rows.length) para("Every endpoint listed is SSH, so the TLS questions do not apply.", { size: 8.5, gap: 2 });
+    for (const n of x.notes) para(`Note: ${n}`, { size: 8.5, gap: 2 });
+  }
+  heading("How this was done");
+  for (const m of methodology2(r)) para(m, { size: 9 });
+  const tested2 = r.reports.flatMap((x) => x.endpoints).filter((e) => e.facts);
+  if (tested2.length) {
+    heading("Check a result yourself");
+    para("With OpenSSL 3.5 or later, or OpenSSH 10. A connection that completes is a yes, and a handshake failure is a no. Behind a load balancer, run each one several times.", { size: 9 });
+    for (const e of tested2) for (const c of reproduce(e)) para(c, { font: "mono", size: 7.5, gap: 2 });
+  }
+  for (let p = 0; p < doc.pageCount; p++) {
+    doc.text(M, M - 22, `Post-quantum readiness, ${stop(r.inventory.company)} Evidence, not a certification.`, { size: 7.5, gray: MUTED2, page: p });
+    const n = `Page ${p + 1} of ${doc.pageCount}`;
+    doc.text(M + W - textWidth(n, "regular", 7.5), M - 22, n, { size: 7.5, gray: MUTED2, page: p });
+  }
+  return doc.bytes({ title: `Post-quantum readiness: ${r.inventory.company}`, subject: "Post-quantum readiness", author: "Keytate", date: r.generatedAt });
+}
+
+// src/readiness/results.ts
+import { createHash as createHash3 } from "node:crypto";
+var TOOL2 = "keytate-readiness 1";
+var hashOf = (r) => {
+  const { sha256: _, ...rest } = r;
+  return createHash3("sha256").update(JSON.stringify(rest)).digest("hex");
+};
+async function testInventory(inv, o = {}) {
+  const startedAt = (/* @__PURE__ */ new Date()).toISOString();
+  const systems = [];
+  for (const s of inv.systems) {
+    const endpoints = [];
+    for (const e of s.endpoints ?? []) {
+      o.onEndpoint?.(`Testing ${s.name}: ${e.host}:${e.port}`);
+      endpoints.push(await testEndpoint(e, o));
+    }
+    systems.push({ id: s.id, endpoints });
+  }
+  const body = { format: "keytate-readiness-results", version: 1, tool: TOOL2, openssl: process.versions.openssl, startedAt, finishedAt: (/* @__PURE__ */ new Date()).toISOString(), systems };
+  return { ...body, sha256: hashOf(body) };
+}
+function verifyResults(r) {
+  const problems = [];
+  let replies = 0;
+  if (hashOf(r) !== r.sha256) problems.push("The file has changed since the tests ran: its hash does not match.");
+  for (const s of r.systems)
+    for (const e of s.endpoints)
+      for (const x of e.exchanges) {
+        if (!x.reply) continue;
+        replies++;
+        const where2 = `${s.id} ${e.endpoint.host}:${e.endpoint.port} ${x.test} at ${x.at}`;
+        const raw = Buffer.from(x.reply, "hex");
+        if (x.test === "ssh") {
+          const k = readKexInit(raw);
+          if (!k) problems.push(`${where2}: the saved SSH reply cannot be read.`);
+          else if (e.facts?.kind === "ssh" && !e.facts.keyExchange.every((a2) => k.keyExchange.includes(a2))) problems.push(`${where2}: the saved reply does not list what the file says it does.`);
+          continue;
+        }
+        const a = readReply(raw);
+        const want = x.test.startsWith("group:") ? x.test.slice(6) : null;
+        const accepted = a.kind === "hello" && (want ? a.version === "1.3" && a.group === want : x.test === "classical" ? a.version === "1.3" && CLASSICAL.includes(a.group ?? "") : x.test === "tls1.2" ? a.version !== "1.3" : x.test === "aes256" ? a.version === "1.3" && a.cipher === "TLS_AES_256_GCM_SHA384" : a.version === "1.3");
+        if (accepted !== (x.outcome === "accepted")) problems.push(`${where2}: the saved reply does not match the recorded outcome.`);
+      }
+  return { ok: !problems.length, replies, problems };
+}
+
+// src/readiness/command.ts
+var READINESS_HELP = `keytate-fix readiness: evidence for a customer who asks about post-quantum readiness.
+
+  readiness init                    Write readiness.json, an example inventory to edit.
+  readiness test <inventory>        Connect to the listed hosts and record what they do. Free.
+  readiness verify <results>        Read the saved server replies again and compare. Free. Works offline.
+  readiness report <inventory>      Write the report as PDF and CSV. Needs a license.
+
+  --results <file>   the results file (default readiness-results.json)
+  --out <path>       report: output path without extension (default readiness-report)
+  --rounds <n>       test: times to ask each question, 1 to 50 (default 8)
+
+test connects only to the hosts in your file, private addresses included. Nothing is sent to Keytate.
+Test only systems you run or have permission to test.`;
+var copiesFrom = (dir) => (file) => {
+  const path = resolve(dir, file);
+  const rel = relative2(dir, path);
+  if (rel.startsWith("..") || isAbsolute(rel) || !existsSync3(path)) return null;
+  return readFileSync3(path, "utf8");
+};
+function readResults(path) {
+  const r = JSON.parse(readFileSync3(path, "utf8"));
+  if (r?.format !== "keytate-readiness-results" || r.version !== 1 || !Array.isArray(r.systems)) throw new Error(`${path} is not a readiness results file.`);
+  return r;
+}
+async function readinessCommand(pos, flags, io, licensed) {
+  const [action, file] = pos;
+  const path = (v, fallback) => resolve(io.cwd, typeof v === "string" ? v : fallback);
+  const resultsPath = path(flags.results, "readiness-results.json");
+  try {
+    if (action === "init") {
+      const to = resolve(io.cwd, "readiness.json");
+      if (existsSync3(to)) throw new Error("readiness.json already exists. Nothing was changed.");
+      writeFileSync3(to, `${JSON.stringify(TEMPLATE, null, 2)}
+`);
+      io.out(`Wrote ${to}. List your servers in it, then run: node keytate-fix.mjs readiness test readiness.json`);
+      return 0;
+    }
+    if (action === "verify") {
+      const v = verifyResults(readResults(file ? resolve(io.cwd, file) : resultsPath));
+      for (const p of v.problems.slice(0, 20)) io.err(p);
+      io.out(v.ok ? `The hash matches, and all ${v.replies} saved replies say what the file says they do.` : `${v.problems.length} ${v.problems.length === 1 ? "problem" : "problems"} found.`);
+      return v.ok ? 0 : 1;
+    }
+    if (action !== "test" && action !== "report") {
+      io.out(READINESS_HELP);
+      return action ? 2 : 0;
+    }
+    if (!file) throw new Error(`${action} needs an inventory file. Run node keytate-fix.mjs readiness init for an example.`);
+    const from = resolve(io.cwd, file);
+    const inventory = readInventory(readFileSync3(from, "utf8"));
+    if (action === "test") {
+      if (!canTest()) throw new Error(`This Node.js uses OpenSSL ${process.versions.openssl}, which has no post-quantum support. Use Node.js 24 or later.`);
+      const rounds = flags.rounds === void 0 ? 8 : Number(flags.rounds);
+      if (!Number.isInteger(rounds) || rounds < 1 || rounds > 50) throw new Error("--rounds must be a whole number from 1 to 50.");
+      const results2 = await testInventory(inventory, { rounds, onEndpoint: io.err });
+      mkdirSync2(dirname2(resultsPath), { recursive: true });
+      writeFileSync3(resultsPath, JSON.stringify(results2));
+      const all2 = results2.systems.flatMap((s2) => s2.endpoints);
+      for (const e of all2.filter((x) => x.plaintext)) io.out(`Not encrypted: ${e.endpoint.host}:${e.endpoint.port}.`);
+      for (const e of all2.filter((x) => x.failure && !x.plaintext)) io.out(`Not tested: ${e.endpoint.host}:${e.endpoint.port}, ${e.failure}.`);
+      io.out(`Tested ${all2.filter((e) => e.facts || e.plaintext).length} of ${all2.length} endpoints. Results: ${resultsPath}`);
+      io.out("The file names your hosts and holds their replies. Nothing was sent to Keytate.");
+      io.out(`Next: node keytate-fix.mjs readiness report ${file}`);
+      return 0;
+    }
+    const why = licensed();
+    if (why) {
+      io.err(why);
+      return 3;
+    }
+    if (typeof flags.results === "string" && !existsSync3(resultsPath)) throw new Error(`${resultsPath} was not found.`);
+    const results = existsSync3(resultsPath) ? readResults(resultsPath) : null;
+    if (results) {
+      const v = verifyResults(results);
+      if (!v.ok) throw new Error(`The results file does not check out, so no report was written. ${v.problems[0]}`);
+    } else io.err("No results file, so nothing in this report is labelled Tested.");
+    const reports = buildReadiness(inventory, results, copiesFrom(dirname2(from)));
+    const base = path(flags.out, "readiness-report").replace(/\.(pdf|csv)$/i, "");
+    mkdirSync2(dirname2(base), { recursive: true });
+    const r = { inventory, reports, results, generatedAt: /* @__PURE__ */ new Date() };
+    writeFileSync3(`${base}.pdf`, readinessPdf(r));
+    writeFileSync3(`${base}.csv`, readinessCsv(r));
+    const s = summary(reports);
+    for (const x of reports) for (const n of x.notes) io.err(`${x.system.name}: ${n}`);
+    io.out(`${s.answers} answers: ${s.tested} tested, ${s.documented} documented, ${s.stated} stated, ${s.unknown} unknown. ${s.conflicts} ${s.conflicts === 1 ? "conflict" : "conflicts"}.`);
+    io.out(`PDF: ${base}.pdf`);
+    io.out(`CSV: ${base}.csv`);
+    return 0;
+  } catch (e) {
+    io.err(e.message);
+    return 2;
+  }
+}
 
 // src/cli/license.ts
 import { createPublicKey, verify } from "node:crypto";
@@ -22644,8 +26715,8 @@ MCowBQYDK2VwAyEAwHT6BvYvlQd2trFBPPlPwqrcMYFEXfnV3hG+sLvheOc=
 var IMPLIED = { report: ["fix"] };
 var PREFIX = "KFX1";
 var b64url = (s) => Buffer.from(s, "base64url");
-function parseLicense(key) {
-  const parts = key.trim().split(".");
+function parseLicense(key2) {
+  const parts = key2.trim().split(".");
   if (parts.length !== 3 || parts[0] !== PREFIX || !/^[A-Za-z0-9_-]+$/.test(parts[1]) || !/^[A-Za-z0-9_-]+$/.test(parts[2])) return null;
   try {
     const payload = JSON.parse(b64url(parts[1]).toString("utf8"));
@@ -22654,9 +26725,9 @@ function parseLicense(key) {
     return null;
   }
 }
-function verifyLicense(key, need, owner, opts = {}) {
-  if (!key) return { ok: false, reason: `"${need}" needs a license key (KEYTATE_FIX_LICENSE or --license). Scanning and the CBOM are free.` };
-  const parsed = parseLicense(key);
+function verifyLicense(key2, need, owner, opts = {}) {
+  if (!key2) return { ok: false, reason: `"${need}" needs a license key (KEYTATE_FIX_LICENSE or --license). Scanning and the CBOM are free.` };
+  const parsed = parseLicense(key2);
   if (!parsed) return { ok: false, reason: "The license key is not in KFX1.<payload>.<signature> form." };
   const pub = createPublicKey(opts.publicKey ?? LICENSE_PUBLIC_KEY);
   if (!verify(null, Buffer.from(parsed.signed, "ascii"), pub, parsed.signature)) return { ok: false, reason: "The license key signature is not valid." };
@@ -22704,7 +26775,7 @@ function toSarif(findings, version, advisoryFindings = []) {
           ruleId: f.ruleId,
           ruleIndex: ruleIds.indexOf(f.ruleId),
           level: advisory.has(f) ? "note" : LEVEL[f.tier],
-          message: { text: advisory.has(f) ? `${f.title}. Advisory: outside the post-quantum scope, not graded.` : `${f.title}. ${TIER_LABEL[f.tier]}, risk ${f.score}/100.` },
+          message: { text: advisory.has(f) ? `${f.title}. Advisory: outside the post-quantum scope, not counted.` : `${f.title}. ${TIER_LABEL[f.tier]}, risk ${f.score}/100.` },
           locations: [{ physicalLocation: { artifactLocation: { uri: f.file, uriBaseId: "%SRCROOT%" }, region: { startLine: f.line } } }],
           partialFingerprints: { "keytateFinding/v1": f.fingerprint },
           properties: advisory.has(f) ? { scope: "advisory", category: f.category } : { tier: f.tier, severity: f.severity, score: f.score, contexts: f.contexts, fix: f.fix.kind }
@@ -22715,24 +26786,28 @@ function toSarif(findings, version, advisoryFindings = []) {
 }
 
 // src/cli/main.ts
-var CLI_VERSION = "0.1.0";
+var CLI_VERSION = "0.2.0";
 var HELP = `keytate-fix ${CLI_VERSION}: post-quantum readiness for your code. Finds TLS key exchange without a
-hybrid ML-KEM group, inventories RSA and elliptic-curve cryptography, flags broken ciphers, and fixes what it safely can.
+hybrid ML-KEM group, inventories RSA and elliptic-curve cryptography, flags broken ciphers, and applies the fixes that pass its checks.
 
 Usage
   keytate-fix scan [path]   Rank findings by risk and write a CycloneDX 1.6 CBOM. Free.
-  keytate-fix fix  [path]   Apply safe fixes to the working tree. Never commits. Needs a license.
+  keytate-fix fix  [path]   Apply fixes that parse and clear their finding. Never commits. Needs a license.
   keytate-fix pr            Open fix pull requests with GITHUB_TOKEN. Needs a license.
   keytate-fix report <pci-dss|cnsa-2> [path]
                             PCI DSS 12.3.3 inventory or CNSA 2.0 readiness report, CSV and PDF. Needs a license.
   keytate-fix license [key] Show what a license key enables.
+  keytate-fix record [path] Start the repo's service with docker (compose file or Dockerfile), handshake each
+                            published port on localhost as a browser would, and record what it negotiates. Free.
+  keytate-fix readiness     Test the servers you list, private ones included, and write a post-quantum readiness
+                            report for a customer. Run it alone for its own help.
 
 Options
   --cbom <file>        CBOM path (default keytate-cbom.json; "-" to skip)
   --sarif <file>       Also write SARIF 2.1.0 for GitHub code scanning
   --json               Print findings as JSON instead of a table
   --advisory           Also list Advisory findings outside the post-quantum scope (weak hashes, randomness,
-                       TLS verification bypasses, JWT, RSA key sizes). Informational: never graded, fixed or failed on
+                       TLS verification bypasses, JWT, RSA key sizes). Informational: never counted, fixed or failed on
   --summary <file>     Append a Markdown summary (for $GITHUB_STEP_SUMMARY)
   --fail-on <tier>     Exit 1 if any finding is at this tier or worse: broken, exposed or quantum
   --categories <list>  fix/pr: only these categories (pq-key-exchange,weak-cipher)
@@ -22746,12 +26821,21 @@ Options
   --baseline <file>    report: an earlier keytate-cbom.json; uses it lists that are gone are marked fixed
                        report status (PR open, issue open) is read from GitHub when GITHUB_TOKEN and --repo
                        (or GITHUB_REPOSITORY) are set
+  record options:
+  --out <file>         results JSON (default keytate-recorder.json)
+  --base <path>        also record this checkout of the base branch first, and show before and after
+  --baseline <file>    compare with an earlier keytate-recorder.json instead
+  --comment            on a pull_request run, post or update one PR comment (needs GITHUB_TOKEN)
+  --upload <url>       send the results to the Keytate app at <url> with the run's OIDC token
+                       (needs permissions: id-token: write; a failed upload only warns)
+  --timeout <s>        seconds for the ports to start answering (default 120)
+  --build-timeout <s>  seconds for docker compose up or docker build (default 900)
 
 Exit codes: 0 ok, 1 --fail-on reached, 2 error, 3 license required or invalid.`;
 function parseArgs(argv) {
   const flags = {};
   const pos = [];
-  const takesValue = /* @__PURE__ */ new Set(["cbom", "sarif", "fail-on", "categories", "report", "license", "owner", "repo", "limit", "summary", "format", "out", "baseline"]);
+  const takesValue = /* @__PURE__ */ new Set(["cbom", "sarif", "fail-on", "categories", "report", "license", "owner", "repo", "limit", "summary", "format", "out", "baseline", "base", "timeout", "build-timeout", "artifact", "upload", "results", "rounds"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith("--")) {
@@ -22786,52 +26870,53 @@ function table(findings, limit) {
   const rows = findings.filter((f) => f.severity !== "info");
   const shown = limit > 0 ? rows.slice(0, limit) : rows;
   const out = ["", " RISK  TIER      SEVERITY  FINDING" + " ".repeat(40) + "LOCATION"];
-  for (const f of shown) out.push(` ${String(f.score).padStart(4)}  ${f.tier.padEnd(8)}  ${f.severity.padEnd(8)}  ${f.title.slice(0, 46).padEnd(46)} ${f.file}:${f.line}`);
+  for (const f of shown) out.push(` ${String(f.score).padStart(4)}  ${f.tier.padEnd(8)}  ${f.severity.padEnd(8)}  ${f.title.slice(0, 46).padEnd(46)} ${f.file}:${f.line}`, `${" ".repeat(34)}${ruleAccuracy(f.ruleId).text}`);
   if (shown.length < rows.length) out.push(` ... ${rows.length - shown.length} more (--limit 0 for all, --json for everything)`);
   return out;
 }
 async function scanCommand(a, io) {
-  const root = resolve2(io.cwd, a.path);
+  const root = resolve3(io.cwd, a.path);
   const scan = await scanRepo(root);
-  const grade = gradeRepo(scan.findings);
-  const counts = grade.counts;
-  const cbomPath = a.flags.cbom === "-" ? null : resolve2(io.cwd, typeof a.flags.cbom === "string" ? a.flags.cbom : "keytate-cbom.json");
-  const advisory = a.flags.advisory ? scan.advisory ?? [] : null;
+  const counts = severityCounts([...scan.findings, ...scan.advisory ?? []]);
+  const listed = [...scan.findings, ...(scan.advisory ?? []).filter((f) => f.advisoryReason === UNPROVEN_REASON)].sort((x, y) => y.score - x.score);
+  const otherAdvisory = (scan.advisory ?? []).filter((f) => f.advisoryReason !== UNPROVEN_REASON);
+  const cbomPath = a.flags.cbom === "-" ? null : resolve3(io.cwd, typeof a.flags.cbom === "string" ? a.flags.cbom : "keytate-cbom.json");
+  const advisory = a.flags.advisory ? otherAdvisory : null;
   const cbom = buildCbom({ repo: root, commit: gitHead(root) ?? "working-tree", findings: scan.findings, dependencies: scan.facts.dependencies, nonProduction: scan.nonProduction, ...advisory ? { advisory } : {} });
   if (cbomPath) writeJson(cbomPath, cbom);
-  if (typeof a.flags.sarif === "string") writeJson(resolve2(io.cwd, a.flags.sarif), toSarif(scan.findings, CLI_VERSION, advisory ?? []));
+  if (typeof a.flags.sarif === "string") writeJson(resolve3(io.cwd, a.flags.sarif), toSarif(listed, CLI_VERSION, advisory ?? []));
   if (typeof a.flags.summary === "string") {
-    const top = scan.findings.filter((f) => f.severity !== "info").slice(0, 15);
+    const top = listed.filter((f) => f.severity !== "info").slice(0, 15);
     const md = [
-      `## Keytate Fix: grade ${grade.grade}`,
+      `## Keytate Fix: ${severityHeadline(counts)}`,
       ``,
-      `${REPO_RUBRIC.meaning[grade.grade]} ${counts.broken} broken, ${counts.exposed} exposed, ${counts.quantum} quantum exposed across ${scan.filesScanned} files.`,
+      `${counts.broken} broken, ${counts.exposed} exposed, ${counts.quantum} quantum exposed across ${scan.filesScanned} files.`,
       ``,
-      `| Risk | Tier | Finding | Location |`,
-      `| ---: | --- | --- | --- |`,
-      ...top.map((f) => `| ${f.score} | ${TIER_LABEL[f.tier]} | ${f.title.replace(/\|/g, "\\|")} | \`${f.file}:${f.line}\` |`),
+      `| Risk | Tier | Finding | Location | Rule accuracy |`,
+      `| ---: | --- | --- | --- | --- |`,
+      ...top.map((f) => `| ${f.score} | ${TIER_LABEL[f.tier]} | ${f.title.replace(/\|/g, "\\|")} | \`${f.file}:${f.line}\` | ${ruleAccuracy(f.ruleId).text} |`),
       ``,
       `Scanned on this runner. No code left it.`,
       ``
     ].join("\n");
-    appendFileSync(resolve2(io.cwd, a.flags.summary), md);
+    appendFileSync(resolve3(io.cwd, a.flags.summary), md);
   }
   if (a.flags.json) {
-    io.out(JSON.stringify({ version: CLI_VERSION, grade: grade.grade, counts, filesScanned: scan.filesScanned, findings: scan.findings, ...advisory ? { advisory } : {} }, null, 2));
+    io.out(JSON.stringify({ version: CLI_VERSION, counts, filesScanned: scan.filesScanned, findings: listed.map((f) => ({ ...f, accuracy: ruleAccuracy(f.ruleId).text })), ...advisory ? { advisory } : {} }, null, 2));
   } else {
-    io.out(`Grade ${grade.grade}: ${REPO_RUBRIC.meaning[grade.grade]}`);
+    io.out(severityHeadline(counts));
     io.out(`${scan.filesScanned} files, ${counts.broken} broken, ${counts.exposed} exposed, ${counts.quantum} quantum exposed.`);
-    for (const l of table(scan.findings, typeof a.flags.limit === "string" ? Number(a.flags.limit) : 25)) io.out(l);
-    const nAdvisory = scan.advisory?.length ?? 0;
+    for (const l of table(listed, typeof a.flags.limit === "string" ? Number(a.flags.limit) : 25)) io.out(l);
+    const nAdvisory = otherAdvisory.length;
     if (advisory?.length) {
       io.out(`
-Advisory (${advisory.length}, outside the post-quantum scope; not graded, never fixed):`);
+Advisory (${advisory.length}, outside the post-quantum scope; not counted, never fixed):`);
       for (const f of advisory) io.out(`  ${f.category.padEnd(13)} ${f.title.slice(0, 46).padEnd(46)} ${f.file}:${f.line}`);
     } else if (nAdvisory && !advisory) io.out(`
 ${nAdvisory} Advisory finding(s) outside the post-quantum scope are hidden (--advisory to list them).`);
     if (cbomPath) io.out(`
 CBOM: ${cbomPath} (CycloneDX ${cbom.specVersion}, ${cbom.components.length} components)`);
-    if (typeof a.flags.sarif === "string") io.out(`SARIF: ${resolve2(io.cwd, a.flags.sarif)}`);
+    if (typeof a.flags.sarif === "string") io.out(`SARIF: ${resolve3(io.cwd, a.flags.sarif)}`);
   }
   const bad = failing(scan.findings, a.flags["fail-on"]);
   if (bad.length) io.err(`
@@ -22840,16 +26925,16 @@ ${bad.length} finding(s) at or above --fail-on ${a.flags["fail-on"]}.`);
 }
 function categoriesFilter(a) {
   if (typeof a.flags.categories !== "string") return null;
-  const list = a.flags.categories.split(",").map((s) => s.trim()).filter(Boolean).map((c) => c === "pq-kex" ? "pq-key-exchange" : c);
-  for (const c of list) if (!(c in CATEGORY)) throw new Usage(`unknown category ${c}`);
-  for (const c of list) if (isAdvisory({ category: c })) throw new Usage(`${c} is Advisory (outside the post-quantum scope) and is never fixed; fixable categories: ${PR_CATEGORIES.join(", ")}`);
-  return new Set(list);
+  const list2 = a.flags.categories.split(",").map((s) => s.trim()).filter(Boolean).map((c) => c === "pq-kex" ? "pq-key-exchange" : c);
+  for (const c of list2) if (!(c in CATEGORY)) throw new Usage(`unknown category ${c}`);
+  for (const c of list2) if (isAdvisory({ category: c })) throw new Usage(`${c} is Advisory (outside the post-quantum scope) and is never fixed; fixable categories: ${PR_CATEGORIES.join(", ")}`);
+  return new Set(list2);
 }
 function license(a, io, need, owner) {
   return verifyLicense(typeof a.flags.license === "string" ? a.flags.license : io.env.KEYTATE_FIX_LICENSE, need, owner, { publicKey: io.licensePublicKey });
 }
 async function fixCommand(a, io) {
-  const root = resolve2(io.cwd, a.path);
+  const root = resolve3(io.cwd, a.path);
   const lic = license(a, io, "fix", repoOwner(root, a.flags, io.env));
   if (!lic.ok) {
     io.err(lic.reason);
@@ -22872,7 +26957,7 @@ async function fixCommand(a, io) {
     }
   }
   const report = [`# Keytate Fix: changes applied to the working tree`, ``, `Nothing was committed. Review with \`git diff\`.`, ``];
-  for (const f of files.values()) if (f.content !== scan.files.find((o) => o.path === f.path).content) writeFileSync(join4(root, f.path), f.content);
+  for (const f of files.values()) if (f.content !== scan.files.find((o) => o.path === f.path).content) writeFileSync4(join7(root, f.path), f.content);
   for (const p of prs) {
     io.out(`${CATEGORY[p.category].short}: ${p.files.length} file(s), ${p.findings.length} finding(s)${p.formatChanging ? ", format-changing" : ""}`);
     for (const m of p.migrations) io.out(`  Data migration, ${m.subject}: ${m.compat}`);
@@ -22885,8 +26970,8 @@ async function fixCommand(a, io) {
   }
   if (!prs.length) io.out("Nothing to fix automatically.");
   if (typeof a.flags.report === "string") {
-    writeFileSync(resolve2(io.cwd, a.flags.report), report.join("\n"));
-    io.out(`Report: ${resolve2(io.cwd, a.flags.report)}`);
+    writeFileSync4(resolve3(io.cwd, a.flags.report), report.join("\n"));
+    io.out(`Report: ${resolve3(io.cwd, a.flags.report)}`);
   }
   io.out(`
 Applied to the working tree. Nothing was committed.`);
@@ -22916,7 +27001,7 @@ async function reportCommand(a, io) {
   if (!isReportKind(kind)) throw new Usage(`report needs a kind: ${REPORT_KINDS.join(" or ")}`);
   const format = typeof a.flags.format === "string" ? a.flags.format : "both";
   if (!["csv", "pdf", "both"].includes(format)) throw new Usage("--format must be csv, pdf or both");
-  const root = resolve2(io.cwd, path ?? ".");
+  const root = resolve3(io.cwd, path ?? ".");
   const full = typeof a.flags.repo === "string" ? a.flags.repo : io.env.GITHUB_REPOSITORY;
   const lic = license(a, io, "report", full ? full.split("/")[0] : repoOwner(root, a.flags, io.env));
   if (!lic.ok) {
@@ -22937,31 +27022,92 @@ async function reportCommand(a, io) {
   } else io.err("No GITHUB_TOKEN and --repo: status shows only what is fixed against --baseline, not open PRs or issues.");
   let baseline;
   if (typeof a.flags.baseline === "string") {
-    const b = JSON.parse(readFileSync(resolve2(io.cwd, a.flags.baseline), "utf8"));
+    const b = JSON.parse(readFileSync6(resolve3(io.cwd, a.flags.baseline), "utf8"));
     if (!Array.isArray(b.components)) throw new Usage("--baseline must be a CycloneDX CBOM written by keytate-fix scan");
     baseline = { cbom: b, commit: b.metadata?.component?.version ?? "baseline", date: b.metadata?.timestamp ?? "" };
   }
   const refs = [...scan.findings, ...scan.nonProduction ?? [], ...advisory ?? []];
   const report = buildReport(kind, { repo: full ?? root.split("/").pop() ?? root, commit, generatedAt: /* @__PURE__ */ new Date(), cbom, findings: refs, actions, baseline, advisoryIncluded: !!advisory });
-  const base = resolve2(io.cwd, typeof a.flags.out === "string" ? a.flags.out.replace(/\.(csv|pdf)$/i, "") : `keytate-${REPORT_INFO[kind].file}`);
-  mkdirSync(dirname3(base), { recursive: true });
-  if (format !== "pdf") writeFileSync(`${base}.csv`, reportCsv(report));
-  if (format !== "csv") writeFileSync(`${base}.pdf`, reportPdf(report));
+  const base = resolve3(io.cwd, typeof a.flags.out === "string" ? a.flags.out.replace(/\.(csv|pdf)$/i, "") : `keytate-${REPORT_INFO[kind].file}`);
+  mkdirSync3(dirname4(base), { recursive: true });
+  if (format !== "pdf") writeFileSync4(`${base}.csv`, reportCsv(report));
+  if (format !== "csv") writeFileSync4(`${base}.pdf`, reportPdf(report));
   const s = report.summary;
   io.out(`${report.title}: ${s.uses} uses, ${s.quantumVulnerable} quantum-vulnerable; ${s.byStatus["PR open"]} PR open, ${s.byStatus["issue open"]} issue open, ${s.byStatus.fixed} fixed, ${s.byStatus["not actioned"]} not actioned.`);
   if (s.cnsa) io.out(`CNSA 2.0: ${s.cnsa.approved} CNSA 2.0 algorithm uses; ${s.cnsa.hybrid} hybrid post-quantum (ML-KEM-768), not CNSA 2.0 compliant.`);
-  for (const ext of format === "both" ? ["csv", "pdf"] : [format]) io.out(`${ext.toUpperCase()}: ${base}.${ext}`);
+  for (const ext2 of format === "both" ? ["csv", "pdf"] : [format]) io.out(`${ext2.toUpperCase()}: ${base}.${ext2}`);
   io.out("Automated inventory, not an audit or certification.");
   return 0;
 }
+function seconds(v, fallback, flag) {
+  if (v === void 0) return fallback * 1e3;
+  const n = Number(v);
+  if (v === true || !Number.isFinite(n) || n <= 0) throw new Usage(`--${flag} must be a number of seconds`);
+  return n * 1e3;
+}
+async function recordCommand(a, io) {
+  if (io.env.GITHUB_EVENT_NAME === "pull_request_target") throw new Usage("record does not run on pull_request_target: it would build and start the pull request's code with a write token. Use the pull_request event.");
+  const { record: record2 } = await Promise.resolve().then(() => (init_record(), record_exports));
+  const { compareSentences: compareSentences2, markdown: markdown2 } = await Promise.resolve().then(() => (init_summary(), summary_exports));
+  const { RECORDER_SCHEMA_VERSION: RECORDER_SCHEMA_VERSION2 } = await Promise.resolve().then(() => (init_types3(), types_exports));
+  const root = resolve3(io.cwd, a.path);
+  const out = resolve3(io.cwd, typeof a.flags.out === "string" ? a.flags.out : "keytate-recorder.json");
+  const runId = io.env.GITHUB_RUN_ID ? `${io.env.GITHUB_RUN_ID}-${io.env.GITHUB_RUN_ATTEMPT ?? "1"}` : `${process.pid}-${Date.now().toString(36)}`;
+  const common = { cliVersion: CLI_VERSION, repo: io.env.GITHUB_REPOSITORY ?? null, startTimeoutMs: seconds(a.flags.timeout, 120, "timeout"), buildTimeoutMs: seconds(a.flags["build-timeout"], 900, "build-timeout"), exec: io.recorderExec, prober: io.recorderProber };
+  let before = null;
+  if (typeof a.flags.base === "string") {
+    const baseRoot = resolve3(io.cwd, a.flags.base);
+    before = await record2(baseRoot, { ...common, role: "base", commit: gitHead(baseRoot), id: `${runId}-base` });
+    writeJson(out.replace(/(\.json)?$/, "-base.json"), before);
+  } else if (typeof a.flags.baseline === "string") {
+    const b = JSON.parse(readFileSync6(resolve3(io.cwd, a.flags.baseline), "utf8"));
+    if (b.schemaVersion !== RECORDER_SCHEMA_VERSION2) throw new Usage(`--baseline must be a keytate-recorder.json with schemaVersion ${RECORDER_SCHEMA_VERSION2}`);
+    before = b;
+  }
+  const after = await record2(root, { ...common, role: "head", commit: gitHead(root), id: `${runId}-head` });
+  writeJson(out, after);
+  for (const l of after.summary) io.out(l);
+  const changes = before && before.status === "recorded" && after.status === "recorded" ? compareSentences2(before, after) : [];
+  if (changes.length) io.out(["", "Against the base branch:", ...changes].join("\n"));
+  io.out(`
+Results: ${out}`);
+  const artifact = typeof a.flags.artifact === "string" ? a.flags.artifact : null;
+  const md = markdown2(after, before, artifact);
+  if (typeof a.flags.summary === "string") appendFileSync(resolve3(io.cwd, a.flags.summary), md.replace(/^<!--.*-->\n/, "") + "\n");
+  if (a.flags.comment) {
+    const { pullRequestNumber: pullRequestNumber2, upsertComment: upsertComment2 } = await Promise.resolve().then(() => (init_comment(), comment_exports));
+    const pr = pullRequestNumber2(io.env);
+    const repo = io.env.GITHUB_REPOSITORY;
+    const token = io.env.GITHUB_TOKEN;
+    if (pr && repo && token && after.status !== "skipped") {
+      try {
+        const { GitHub: GitHub2 } = await Promise.resolve().then(() => (init_client(), client_exports));
+        const gh = io.recorderGitHub ?? new GitHub2(async () => token);
+        io.out(`Pull request comment ${await upsertComment2(gh, repo, pr, md)}.`);
+      } catch (e) {
+        io.err(`Could not post the pull request comment (${e.message.split("\n")[0]}). It needs pull-requests: write; a pull request from a fork gets a read-only token.`);
+      }
+    }
+  }
+  if (typeof a.flags.upload === "string") {
+    const { uploadRecording: uploadRecording2 } = await Promise.resolve().then(() => (init_upload(), upload_exports));
+    for (const r of before && typeof a.flags.base === "string" ? [before, after] : [after]) {
+      if (r.status === "skipped") continue;
+      const up = await uploadRecording2(a.flags.upload, r, io.env, io.recorderFetch);
+      if (up.ok) io.out(`Uploaded the ${r.role} results to Keytate${up.url ? `: ${up.url}` : "."}`);
+      else io.err(`Could not upload the ${r.role} results: ${up.message}.`);
+    }
+  }
+  return 0;
+}
 function licenseCommand(a, io) {
-  const key = a.path !== "." ? a.path : typeof a.flags.license === "string" ? a.flags.license : io.env.KEYTATE_FIX_LICENSE;
-  const parsed = key ? parseLicense(key) : null;
+  const key2 = a.path !== "." ? a.path : typeof a.flags.license === "string" ? a.flags.license : io.env.KEYTATE_FIX_LICENSE;
+  const parsed = key2 ? parseLicense(key2) : null;
   if (!parsed) {
     io.err("No license key, or not in KFX1.<payload>.<signature> form.");
     return 3;
   }
-  const check2 = verifyLicense(key, "fix", null, { publicKey: io.licensePublicKey });
+  const check2 = verifyLicense(key2, "fix", null, { publicKey: io.licensePublicKey });
   io.out(JSON.stringify(parsed.payload, null, 2));
   io.out(check2.ok || /owner/.test(check2.reason) ? "Signature valid." : check2.reason);
   return check2.ok || /owner/.test(check2.reason) ? 0 : 3;
@@ -22974,10 +27120,10 @@ function gitHead(root) {
   }
 }
 function writeJson(path, value) {
-  mkdirSync(dirname3(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
+  mkdirSync3(dirname4(path), { recursive: true });
+  writeFileSync4(path, JSON.stringify(value, null, 2) + "\n");
 }
-async function run2(argv, io) {
+async function run4(argv, io) {
   const a = parseArgs(argv);
   try {
     if (a.flags.version || a.cmd === "version") {
@@ -22995,6 +27141,14 @@ async function run2(argv, io) {
         return await reportCommand(a, io);
       case "license":
         return licenseCommand(a, io);
+      case "record":
+        return await recordCommand(a, io);
+      case "readiness":
+        return await readinessCommand(a.pos, a.flags, io, () => {
+          const lic = license(a, io, "report", null);
+          if (lic.ok || /owner/.test(lic.reason)) return null;
+          return /needs a license key/.test(lic.reason) ? "The report needs a key. To get one, email hello@keytate.com. Then add --license <key>." : lic.reason;
+        });
       case "help":
         io.out(HELP);
         return 0;
@@ -23010,4 +27164,4 @@ ${HELP}` : `error: ${e.message.split("\n")[0]}`);
 }
 
 // src/cli/bin.ts
-run2(process.argv.slice(2), { out: (s) => process.stdout.write(s + "\n"), err: (s) => process.stderr.write(s + "\n"), env: process.env, cwd: process.cwd() }).then((code2) => process.exit(code2));
+run4(process.argv.slice(2), { out: (s) => process.stdout.write(s + "\n"), err: (s) => process.stderr.write(s + "\n"), env: process.env, cwd: process.cwd() }).then((code2) => process.exit(code2));
