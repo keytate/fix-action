@@ -1,7 +1,7 @@
 {
   "name": "keytate-fix",
-  "version": "0.1.0",
-  "description": "Find weak and quantum-vulnerable crypto, write a CycloneDX CBOM, and apply safe fixes. Runs locally.",
+  "version": "0.2.0",
+  "description": "Test your servers for post-quantum TLS and write a report for a customer. Scan code for quantum-vulnerable crypto. Runs locally.",
   "keywords": ["cryptography", "crypto", "post-quantum", "cbom", "cyclonedx", "sarif", "security", "static-analysis", "codemod", "github-action"],
   "homepage": "https://github.com/keytate/fix-action#readme",
   "repository": { "type": "git", "url": "git+https://github.com/keytate/fix-action.git" },

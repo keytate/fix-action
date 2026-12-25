@@ -3,15 +3,17 @@ Keytate Fix License
 Copyright (c) 2026 Keytate. All rights reserved.
 
 1. Free use. You may install and run this software (the CLI and the GitHub
-   Action) to scan code you are allowed to scan, and to produce findings,
+   Action) to scan code you are allowed to scan, to test servers you run or
+   have permission to test (`readiness test`), and to produce findings,
    SARIF files and CycloneDX CBOMs, at no cost, for any purpose, including
    commercial use.
 
-2. Licensed features. The `fix` and `pr` commands, and the Action's `pr`
-   input, may be used only with a valid Keytate Fix license key. A key is
+2. Licensed features. The `fix`, `pr`, `report` and `readiness report`
+   commands, and the Action's `pr` input, may be used only with a valid Keytate Fix license key. A key is
    licensed per organization: it covers the repositories owned by the one
    GitHub organization or user account it names, for the features and the
-   period (normally one year) it states.
+   period (normally one year) it states. A key sold for a readiness report
+   covers the company it names instead.
 
 3. Restrictions. You may not remove, disable or work around the license
    check; you may not sell, sublicense or offer this software as a hosted
@@ -19,7 +21,7 @@ Copyright (c) 2026 Keytate. All rights reserved.
    unmodified copies, for example by vendoring the package or pinning the
    Action, is allowed.
 
-4. Output. Findings, CBOMs, SARIF files, code changes and pull requests the
+4. Output. Findings, CBOMs, SARIF files, reports, code changes and pull requests the
    software produces for you are yours.
 
 5. No warranty. The software is provided "as is", without warranty of any
